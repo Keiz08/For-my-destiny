@@ -58,8 +58,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(18, 10, 18, 0.58);
-      border: 1px solid rgba(250, 128, 179, 0.42);
+      background: rgba(18, 10, 18, 0.56);
+      border: 1px solid rgba(250, 128, 179, 0.38);
       color: #ffe6f2;
       font-family: inherit;
       font-size: 13px;
@@ -67,14 +67,14 @@
       cursor: pointer;
       backdrop-filter: blur(6px);
       z-index: 25;
-      opacity: 0.55;
+      opacity: 0.52;
       transition: opacity 0.3s ease, border-color 0.2s, background 0.2s;
     }
 
     #audioHint:hover {
       opacity: 0.96;
       border-color: rgba(255, 224, 240, 0.85);
-      background: rgba(78, 18, 48, 0.85);
+      background: rgba(78, 18, 48, 0.82);
     }
 
     #audioHint.hidden {
@@ -155,139 +155,141 @@
   <script>
     (() => {
       // ================================================================
-      // 1. CẤU HÌNH CHÍNH (KHỚP TỶ LỆ 68/32 CỦA VIDEO GỐC)
+      // 1. CẤU HÌNH CHÍNH (TỶ LỆ 68/32 KHỚP VIDEO GỐC)
       // ================================================================
       const CONFIG = {
-        SURFACE_CHAR: 'Ý',            // Ký tự duy nhất phủ toàn bộ hoa, lá, giấy gói & nơ
+        SURFACE_CHAR: 'Ý',            // Ký tự duy nhất cấu tạo bó hoa
         HANDLE: '',                   // Đã xóa @kinet.dev
         TAG_TEXT: 'for my destiny',   // Thẻ treo nghiêng bên phải nơ
         AUDIO_SRC: 'music.mp3',       // Đặt cùng thư mục với index.html
         THEME: 'pink',                // 'pink' | 'red' | 'white'
         DURATION: 15.0,
         HOLD_TAIL: 2.5,
-        SHOW_CODE_PANEL: true,        // Đổi thành false nếu muốn hoa chiếm trọn 100% màn hình
-        TOP_RATIO: 0.68,              // Khớp chính xác line 49 video gốc
+        SHOW_CODE_PANEL: true,        // Đổi thành false nếu muốn hoa chiếm 100% màn hình
+        TOP_RATIO: 0.68,
       };
 
       // ================================================================
-      // 2. BẢNG MÀU CÓ NỀN SẮC ĐỘ petal_bg + VIỀN SÁNG + GIẤY NGỌC TRAI
+      // 2. BẢNG MÀU TƯƠNG PHẢN NHUNG TỐI – HỒNG PHẤN – BẠC NGỌC TRAI
       // ================================================================
       const THEMES = {
         pink: {
-          // Nền nhung hồng dưới từng cánh hoa (giúp cánh đầy đặc, không hở lỗ đen)
-          petalBgBase: [42, 4, 24],
-          petalBgMid:  [158, 22, 82],
-          petalBgTip:  [234, 92, 152],
-          petalBgCore: [214, 28, 108],
-          // Chữ Ý dày & phát sáng trên cánh hoa
-          deep:   [98, 8, 52],
-          shadow: [176, 18, 88],
-          core:   [236, 52, 128],
-          mid:    [255, 146, 198],
-          outer:  [255, 236, 248],
-          rim:    [255, 240, 250],
-          aura:   [228, 34, 114],
-          auraLo: [120, 10, 62],
-          // Giấy gói xếp ly xám ngọc trai (phân biệt rõ với nơ kem ấm)
-          wrapBgLo: [24, 20, 24],
-          wrapBgMd: [82, 72, 78],
-          wrapBgHi: [148, 134, 140],
-          wrapLo:   [92, 82, 88],
-          wrapMid:  [184, 170, 176],
-          wrapHi:   [248, 238, 244],
-          // Nơ satin kem ấm bản phồng dày
-          ribBgDk:  [68, 58, 58],
-          ribBgMd:  [156, 142, 138],
-          ribBgHi:  [222, 208, 198],
-          ribLo:    [142, 128, 126],
-          ribMid:   [222, 208, 200],
-          ribHi:    [255, 244, 234],
-          // Đệm lá xanh rêu đậm ôm sát dưới vòm hoa
-          leafBgLo: [8, 26, 16],
-          leafBgMd: [24, 66, 42],
-          leafBgHi: [52, 108, 74],
-          leafLo:   [26, 68, 44],
-          leafMid:  [66, 126, 88],
-          leafHi:   [142, 194, 158],
-          sparkle:  [255, 250, 244],
-          text:     [250, 244, 248],
-          codeAccent: '#ff70ae',
+          // Nền nhung tối sâu tạo khối tách cánh rõ ràng
+          bgDeep:      [26, 2, 14],
+          bgShadow:    [98, 10, 50],
+          bgCore:      [186, 26, 94],
+          bgMid:       [222, 92, 152],
+          bgTip:       [242, 168, 206],
+          // Thang màu chữ Ý trên hoa (êm dịu, không cháy trắng sọc ngang)
+          deep:        [82, 8, 42],
+          shadow:      [168, 20, 82],
+          core:        [226, 48, 122],
+          mid:         [250, 142, 194],
+          outer:       [255, 224, 240],
+          rim:         [255, 232, 244],
+          aura:        [182, 24, 92],
+          auraLo:      [82, 8, 42],
+          // Giấy lụa xám ngọc trai (phớt hồng nhẹ gần hoa)
+          wrapBgDk:    [14, 12, 16],
+          wrapBgMd:    [58, 52, 60],
+          wrapBgHi:    [118, 106, 114],
+          wrapTint:    [108, 68, 86],
+          wrapLo:      [84, 78, 86],
+          wrapMid:     [168, 158, 166],
+          wrapHi:      [238, 230, 236],
+          // Nơ lụa kem ấm mỏng mịn
+          ribBgBack:   [40, 34, 34],
+          ribBgMd:     [112, 102, 100],
+          ribBgHi:     [188, 176, 168],
+          ribLo:       [126, 116, 114],
+          ribMid:      [208, 196, 188],
+          ribHi:       [252, 242, 232],
+          // Cành lá khuynh diệp mảnh xanh rêu trầm
+          leafBgLo:    [6, 20, 13],
+          leafBgHi:    [26, 62, 42],
+          leafLo:      [22, 56, 38],
+          leafMid:     [58, 110, 80],
+          leafHi:      [130, 176, 146],
+          sparkle:     [255, 248, 240],
+          text:        [248, 242, 246],
+          codeAccent:  '#fa7db5',
         },
         red: {
-          petalBgBase: [34, 2, 8],
-          petalBgMid:  [136, 12, 30],
-          petalBgTip:  [212, 54, 72],
-          petalBgCore: [188, 16, 40],
-          deep:   [84, 6, 18],
-          shadow: [152, 12, 30],
-          core:   [216, 28, 48],
-          mid:    [248, 102, 114],
-          outer:  [255, 222, 222],
-          rim:    [255, 232, 230],
-          aura:   [192, 18, 42],
-          auraLo: [92, 6, 20],
-          wrapBgLo: [24, 20, 20],
-          wrapBgMd: [82, 70, 68],
-          wrapBgHi: [148, 132, 128],
-          wrapLo:   [90, 78, 76],
-          wrapMid:  [182, 166, 160],
-          wrapHi:   [248, 234, 226],
-          ribBgDk:  [66, 56, 54],
-          ribBgMd:  [154, 138, 132],
-          ribBgHi:  [222, 206, 194],
-          ribLo:    [140, 124, 120],
-          ribMid:   [222, 206, 196],
-          ribHi:    [255, 243, 232],
-          leafBgLo: [8, 24, 14],
-          leafBgMd: [22, 62, 38],
-          leafBgHi: [48, 102, 68],
-          leafLo:   [24, 64, 40],
-          leafMid:  [62, 118, 82],
-          leafHi:   [136, 186, 148],
-          sparkle:  [255, 248, 238],
-          text:     [252, 236, 236],
-          codeAccent: '#f05268',
+          bgDeep:      [22, 2, 6],
+          bgShadow:    [86, 8, 22],
+          bgCore:      [164, 16, 38],
+          bgMid:       [210, 56, 74],
+          bgTip:       [236, 128, 138],
+          deep:        [72, 6, 16],
+          shadow:      [142, 12, 30],
+          core:        [204, 24, 46],
+          mid:         [242, 92, 106],
+          outer:       [255, 212, 214],
+          rim:         [255, 226, 226],
+          aura:        [152, 16, 36],
+          auraLo:      [68, 6, 16],
+          wrapBgDk:    [14, 12, 12],
+          wrapBgMd:    [58, 52, 52],
+          wrapBgHi:    [118, 106, 104],
+          wrapTint:    [102, 58, 60],
+          wrapLo:      [84, 76, 74],
+          wrapMid:     [168, 156, 152],
+          wrapHi:      [238, 228, 222],
+          ribBgBack:   [38, 32, 32],
+          ribBgMd:     [110, 100, 96],
+          ribBgHi:     [186, 174, 164],
+          ribLo:       [124, 114, 110],
+          ribMid:      [206, 194, 184],
+          ribHi:       [252, 240, 228],
+          leafBgLo:    [6, 18, 11],
+          leafBgHi:    [24, 58, 36],
+          leafLo:      [20, 52, 32],
+          leafMid:     [54, 104, 72],
+          leafHi:      [124, 168, 138],
+          sparkle:     [255, 246, 236],
+          text:        [250, 234, 234],
+          codeAccent:  '#ea566c',
         },
         white: {
-          // Tham chiếu trực tiếp thông số màu sáng từ code video gốc
-          petalBgBase: [44, 40, 46],
-          petalBgMid:  [136, 126, 132],
-          petalBgTip:  [212, 202, 208],
-          petalBgCore: [188, 178, 186],
-          deep:   [118, 110, 118],
-          shadow: [176, 166, 174],
-          core:   [224, 210, 218],
-          mid:    [246, 238, 242],
-          outer:  [255, 250, 252],
-          rim:    [255, 244, 248],
-          aura:   [236, 218, 230],
-          auraLo: [112, 102, 112],
-          wrapBgLo: [24, 22, 22],
-          wrapBgMd: [82, 74, 72],
-          wrapBgHi: [148, 136, 132],
-          wrapLo:   [178, 162, 156],
-          wrapMid:  [212, 198, 192],
-          wrapHi:   [236, 222, 214],
-          ribBgDk:  [68, 62, 62],
-          ribBgMd:  [160, 150, 146],
-          ribBgHi:  [226, 216, 208],
-          ribLo:    [146, 136, 132],
-          ribMid:   [226, 214, 206],
-          ribHi:    [255, 243, 232],
-          leafBgLo: [8, 26, 16],
-          leafBgMd: [24, 64, 42],
-          leafBgHi: [52, 104, 72],
-          leafLo:   [26, 66, 44],
-          leafMid:  [64, 122, 86],
-          leafHi:   [140, 190, 154],
-          sparkle:  [255, 252, 248],
-          text:     [248, 244, 246],
-          codeAccent: '#e6dce2',
+          bgDeep:      [30, 28, 34],
+          bgShadow:    [86, 80, 90],
+          bgCore:      [148, 140, 150],
+          bgMid:       [196, 188, 198],
+          bgTip:       [226, 220, 228],
+          deep:        [96, 90, 98],
+          shadow:      [158, 150, 158],
+          core:        [208, 198, 206],
+          mid:         [238, 232, 238],
+          outer:       [255, 250, 252],
+          rim:         [255, 248, 250],
+          aura:        [188, 174, 184],
+          auraLo:      [82, 74, 82],
+          wrapBgDk:    [14, 14, 16],
+          wrapBgMd:    [58, 56, 60],
+          wrapBgHi:    [118, 112, 116],
+          wrapTint:    [102, 92, 98],
+          wrapLo:      [108, 102, 104],
+          wrapMid:     [186, 178, 178],
+          wrapHi:      [242, 236, 234],
+          ribBgBack:   [38, 36, 38],
+          ribBgMd:     [112, 106, 106],
+          ribBgHi:     [192, 184, 180],
+          ribLo:       [132, 126, 124],
+          ribMid:      [212, 204, 198],
+          ribHi:       [255, 246, 238],
+          leafBgLo:    [6, 20, 13],
+          leafBgHi:    [26, 60, 42],
+          leafLo:      [22, 56, 38],
+          leafMid:     [56, 106, 78],
+          leafHi:      [126, 172, 142],
+          sparkle:     [255, 252, 248],
+          text:        [248, 244, 246],
+          codeAccent:  '#e2d8de',
         },
       };
 
       // ================================================================
-      // 3. TIỆN ÍCH TOÁN HỌC
+      // 3. TIỆN ÍCH TOÁN HỌC & VECTOR 3D
       // ================================================================
       const GOLDEN_ANGLE = 2.399963229728653;
       const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
@@ -303,7 +305,7 @@
       };
       const easeOutBack = (t) => {
         t = clamp(t, 0, 1);
-        const c1 = 1.45;
+        const c1 = 1.35;
         return 1 + (c1 + 1) * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
       };
 
@@ -349,44 +351,47 @@
         ];
       }
 
+      function normalize3(v) {
+        const len = Math.hypot(v[0], v[1], v[2]) || 1;
+        return [v[0] / len, v[1] / len, v[2] / len];
+      }
+
+      const LIGHT_DIR = normalize3([-0.14, 0.72, 0.68]);
+
       // ================================================================
-      // 4. PRE-BAKED BỘ CHỮ "Ý" ĐẬM, SẮC, CÓ QUẦNG SÁNG NHẸ
+      // 4. BỘ CHỮ "Ý" MẢNH SẮC TỰ NHIÊN (KHÔNG BỊ DÀY CỤC HAY BỆT DẤU)
       // ================================================================
-      const ATLAS_SIZES = [6, 8, 10, 13, 17, 22];
-      const ROSE_SHADES = 14;
-      const WRAP_SHADES = 10;
-      const RIB_SHADES  = 8;
+      const ATLAS_SIZES = [5, 7, 9, 12, 16, 22];
+      const ROSE_SHADES = 16;
+      const WRAP_SHADES = 12;
+      const RIB_SHADES  = 10;
       const LEAF_SHADES = 8;
 
       let atlas = { rose: [], wrap: [], rib: [], leaf: [] };
 
-      function makeGlyphList(colors, sizes, ch, glowThreshold, glowBlurMul) {
-        const fontFamily = "'Arial Black', 'Segoe UI', 'Roboto', 'Arial', sans-serif";
+      function makeGlyphList(colors, sizes, ch, glowStart, glowAmt) {
+        const fontFamily = "'Segoe UI', 'Roboto', 'Arial', sans-serif";
         return colors.map((col, sIdx) => {
-          const isGlow = sIdx >= glowThreshold;
+          const isGlow = sIdx >= glowStart;
           const colCss = rgbStr(col);
           return sizes.map((sz) => {
-            const pad = Math.ceil(sz * (isGlow ? 0.52 : 0.25));
+            const pad = Math.ceil(sz * (isGlow ? 0.42 : 0.20));
             const side = Math.ceil(sz * 1.15) + pad * 2;
             const c = document.createElement('canvas');
             c.width = side;
             c.height = side;
             const cx = c.getContext('2d');
             cx.save();
-            cx.translate(side * 0.5, side * 0.5 + sz * 0.36);
-            cx.scale(1.06, 0.84); // Giữ nét chữ Ý đậm, chắc, dấu sắc gọn không dính hàng
-            cx.font = `900 ${sz}px ${fontFamily}`;
+            cx.translate(side * 0.5, side * 0.5 + sz * 0.35);
+            cx.scale(0.96, 0.85);
+            cx.font = `700 ${sz}px ${fontFamily}`;
             cx.textAlign = 'center';
             cx.textBaseline = 'alphabetic';
             if (isGlow) {
               cx.shadowColor = colCss;
-              cx.shadowBlur = sz * glowBlurMul;
+              cx.shadowBlur = sz * glowAmt;
             }
-            cx.strokeStyle = colCss;
-            cx.lineWidth = Math.max(0.55, sz * 0.055);
-            cx.lineJoin = 'round';
             cx.fillStyle = colCss;
-            cx.strokeText(ch, 0, 0);
             cx.fillText(ch, 0, 0);
             cx.restore();
             return { canvas: c, half: side * 0.5, sz };
@@ -401,37 +406,37 @@
         const roseCols = [];
         for (let i = 0; i < ROSE_SHADES; i++) {
           const u = i / (ROSE_SHADES - 1);
-          if (u < 0.24) roseCols.push(mixRGB(th.deep, th.shadow, u / 0.24));
-          else if (u < 0.52) roseCols.push(mixRGB(th.shadow, th.core, (u - 0.24) / 0.28));
-          else if (u < 0.80) roseCols.push(mixRGB(th.core, th.mid, (u - 0.52) / 0.28));
-          else roseCols.push(mixRGB(th.mid, th.outer, (u - 0.80) / 0.20));
+          if (u < 0.25) roseCols.push(mixRGB(th.deep, th.shadow, u / 0.25));
+          else if (u < 0.54) roseCols.push(mixRGB(th.shadow, th.core, (u - 0.25) / 0.29));
+          else if (u < 0.82) roseCols.push(mixRGB(th.core, th.mid, (u - 0.54) / 0.28));
+          else roseCols.push(mixRGB(th.mid, th.outer, (u - 0.82) / 0.18));
         }
 
         const wrapCols = [];
         for (let i = 0; i < WRAP_SHADES; i++) {
           const u = i / (WRAP_SHADES - 1);
-          if (u < 0.50) wrapCols.push(mixRGB(th.wrapLo, th.wrapMid, u / 0.50));
-          else wrapCols.push(mixRGB(th.wrapMid, th.wrapHi, (u - 0.50) / 0.50));
+          if (u < 0.52) wrapCols.push(mixRGB(th.wrapLo, th.wrapMid, u / 0.52));
+          else wrapCols.push(mixRGB(th.wrapMid, th.wrapHi, (u - 0.52) / 0.48));
         }
 
         const ribCols = [];
         for (let i = 0; i < RIB_SHADES; i++) {
           const u = i / (RIB_SHADES - 1);
-          if (u < 0.48) ribCols.push(mixRGB(th.ribLo, th.ribMid, u / 0.48));
-          else ribCols.push(mixRGB(th.ribMid, th.ribHi, (u - 0.48) / 0.52));
+          if (u < 0.50) ribCols.push(mixRGB(th.ribLo, th.ribMid, u / 0.50));
+          else ribCols.push(mixRGB(th.ribMid, th.ribHi, (u - 0.50) / 0.50));
         }
 
         const leafCols = [];
         for (let i = 0; i < LEAF_SHADES; i++) {
           const u = i / (LEAF_SHADES - 1);
-          if (u < 0.50) leafCols.push(mixRGB(th.leafLo, th.leafMid, u / 0.50));
-          else leafCols.push(mixRGB(th.leafMid, th.leafHi, (u - 0.50) / 0.50));
+          if (u < 0.52) leafCols.push(mixRGB(th.leafLo, th.leafMid, u / 0.52));
+          else leafCols.push(mixRGB(th.leafMid, th.leafHi, (u - 0.52) / 0.48));
         }
 
-        atlas.rose = makeGlyphList(roseCols, ATLAS_SIZES, ch, 10, 0.34);
-        atlas.wrap = makeGlyphList(wrapCols, ATLAS_SIZES, ch, 8, 0.22);
-        atlas.rib  = makeGlyphList(ribCols,  ATLAS_SIZES, ch, 5, 0.32);
-        atlas.leaf = makeGlyphList(leafCols, ATLAS_SIZES, ch, 6, 0.18);
+        atlas.rose = makeGlyphList(roseCols, ATLAS_SIZES, ch, 12, 0.26);
+        atlas.wrap = makeGlyphList(wrapCols, ATLAS_SIZES, ch, 9,  0.18);
+        atlas.rib  = makeGlyphList(ribCols,  ATLAS_SIZES, ch, 7,  0.24);
+        atlas.leaf = makeGlyphList(leafCols, ATLAS_SIZES, ch, 6,  0.14);
       }
 
       function stampGlyph(ctx, groupArr, shade, targetPx, x, y, rot = 0, alpha = 1) {
@@ -457,46 +462,38 @@
       }
 
       // ================================================================
-      // 5. DỰNG 12 BÔNG HỒNG NỞ CĂNG XẾP KHÍT (ĐA LỚP + Z-SORT TỪNG DẢI CÁNH)
+      // 5. VÒM 12 BÔNG HỒNG CÓ TÁCH KHỐI 3D & BỐ CỤC TỰ NHIÊN NHƯ BÓ THẬT
       // ================================================================
-      const WAIST_Y = -96;
+      const WAIST_Y = -78; // Eo nơ nâng/hạ đúng tỷ lệ để lộ rõ cổ giấy chữ V cao phía trên
 
-      // Tọa độ vòm hoa tròn dày đặc đúng bố cục ảnh toàn bó gốc
       const ROSE_SPECS = [
-        // 0: Hero center (chiếm macro đầu video + trung tâm vòm hoa)
-        { x:    0, y:  56, z:  82, r: 73, rx: -0.46, ry:  0.00, rz:  0.00, spawn: -2.0, dur: 1.0, petals: 52, hero: true },
-        // 1: Crown top-center
-        { x:    0, y: 132, z:   8, r: 62, rx: -0.58, ry:  0.00, rz:  0.05, spawn:  2.2, dur: 1.5, petals: 42 },
+        // 0: Hero center-upper (đóng vai bông macro mở màn ở t=0s)
+        { x:    0, y: 138, z:  76, r: 54, rx: -0.52, ry:  0.00, rz:  0.02, spawn: -2.0, dur: 1.0, petals: 46, hero: true },
+        // 1: Front-lower center (cánh trước rủ rộng mềm mại sát cổ lá)
+        { x:   -2, y:  76, z:  84, r: 51, rx: -0.34, ry:  0.00, rz: -0.02, spawn:  2.2, dur: 1.5, petals: 40 },
         // 2: Upper-left
-        { x:  -72, y: 112, z:  22, r: 60, rx: -0.50, ry: -0.26, rz:  0.10, spawn:  2.9, dur: 1.5, petals: 40 },
+        { x:  -58, y: 158, z:  28, r: 46, rx: -0.58, ry: -0.26, rz:  0.14, spawn:  2.8, dur: 1.5, petals: 38 },
         // 3: Upper-right
-        { x:   72, y: 112, z:  20, r: 60, rx: -0.50, ry:  0.26, rz: -0.10, spawn:  3.4, dur: 1.5, petals: 40 },
-        // 4: Mid-left
-        { x:  -98, y:  48, z:  36, r: 58, rx: -0.38, ry: -0.44, rz:  0.14, spawn:  4.2, dur: 1.5, petals: 40 },
-        // 5: Mid-right
-        { x:   98, y:  48, z:  34, r: 58, rx: -0.38, ry:  0.44, rz: -0.14, spawn:  4.7, dur: 1.5, petals: 40 },
-        // 6: Lower-front-left (sát trên đệm lá xanh rêu)
-        { x:  -56, y:   6, z:  56, r: 52, rx: -0.26, ry: -0.28, rz:  0.12, spawn:  5.4, dur: 1.5, petals: 36 },
-        // 7: Lower-front-right
-        { x:   56, y:   6, z:  54, r: 52, rx: -0.26, ry:  0.28, rz: -0.12, spawn:  5.9, dur: 1.5, petals: 36 },
-        // 8: Back-crown-left
-        { x:  -52, y: 146, z: -22, r: 48, rx: -0.66, ry: -0.22, rz:  0.08, spawn:  6.5, dur: 1.5, petals: 34 },
-        // 9: Back-crown-right
-        { x:   52, y: 146, z: -22, r: 48, rx: -0.66, ry:  0.22, rz: -0.08, spawn:  7.0, dur: 1.5, petals: 34 },
-        // 10: Outer far-left
-        { x: -146, y:  82, z:  -4, r: 50, rx: -0.42, ry: -0.62, rz:  0.22, spawn:  7.5, dur: 1.5, petals: 34 },
-        // 11: Outer far-right
-        { x:  146, y:  82, z:  -6, r: 50, rx: -0.42, ry:  0.62, rz: -0.22, spawn:  8.0, dur: 1.5, petals: 34 },
+        { x:   58, y: 158, z:  26, r: 46, rx: -0.58, ry:  0.26, rz: -0.14, spawn:  3.3, dur: 1.5, petals: 38 },
+        // 4: Crown back-left
+        { x:  -24, y: 186, z: -12, r: 40, rx: -0.70, ry: -0.14, rz:  0.08, spawn:  3.9, dur: 1.5, petals: 34 },
+        // 5: Crown back-right
+        { x:   28, y: 184, z: -14, r: 40, rx: -0.70, ry:  0.14, rz: -0.08, spawn:  4.4, dur: 1.5, petals: 34 },
+        // 6: Mid-left
+        { x:  -96, y: 120, z:  34, r: 47, rx: -0.48, ry: -0.44, rz:  0.22, spawn:  5.0, dur: 1.5, petals: 38 },
+        // 7: Mid-right
+        { x:   98, y: 120, z:  32, r: 47, rx: -0.48, ry:  0.44, rz: -0.22, spawn:  5.5, dur: 1.5, petals: 38 },
+        // 8: Lower-left
+        { x:  -64, y:  82, z:  56, r: 45, rx: -0.34, ry: -0.28, rz:  0.16, spawn:  6.1, dur: 1.5, petals: 36 },
+        // 9: Lower-right
+        { x:   66, y:  82, z:  54, r: 45, rx: -0.34, ry:  0.28, rz: -0.16, spawn:  6.6, dur: 1.5, petals: 36 },
+        // 10: Outer side-left nestled in leaves
+        { x: -122, y:  88, z:   4, r: 38, rx: -0.42, ry: -0.60, rz:  0.28, spawn:  7.2, dur: 1.5, petals: 32 },
+        // 11: Outer side-right nestled in leaves
+        { x:  122, y:  88, z:   2, r: 38, rx: -0.42, ry:  0.60, rz: -0.28, spawn:  7.7, dur: 1.5, petals: 32 },
       ];
 
-      function samplePetalBg(th, v, ringT) {
-        const innerLift = (1 - ringT) * 0.34;
-        const t = clamp(Math.pow(v, 1.15) + innerLift, 0, 1);
-        if (t < 0.52) return mixRGB(th.petalBgBase, th.petalBgMid, t / 0.52);
-        return mixRGB(th.petalBgMid, th.petalBgTip, (t - 0.52) / 0.48);
-      }
-
-      // Nướng 1 bông hồng 3D thành offscreen canvas siêu chi tiết (lớp nền petal_bg + lưới Ý xoay theo thớ + viền mép sáng)
+      // Nướng từng bông hồng NGUYÊN CÁNH LIỀN MẠCH (không cắt băng ngang, tính pháp tuyến 3D thật)
       function bakeRoseSprite(sp, seed, pxSize, isBud) {
         const c = document.createElement('canvas');
         c.width = pxSize;
@@ -508,9 +505,9 @@
         const th = THEMES[CONFIG.THEME];
         const rng = createRng(seed);
         const mat = buildRotMatrix(sp.rx, sp.ry, sp.rz);
-        const R = isBud ? 62 : 78;
-        const scale = (pxSize * 0.40) / R;
-        const camD = 760;
+        const R = isBud ? 56 : 74;
+        const scale = (pxSize * 0.385) / R;
+        const camD = 820;
         const cx = pxSize * 0.5;
         const cy = pxSize * 0.51;
 
@@ -520,176 +517,177 @@
           return { x: cx + w[0] * ps, y: cy - w[1] * ps, z: w[2], ps };
         };
 
-        const evalPetal = (az, halfAng, L, baseR, openAng, phase, ringT, u, v) => {
-          const w = Math.pow(Math.sin(Math.min(1, v * 0.90) * Math.PI * 0.94), 0.44);
-          const topRuffle = 1 - 0.042 * Math.pow(Math.abs(u), 2.5) + 0.022 * Math.cos(u * Math.PI * 2.1 + phase) * v;
-          const vTop = v * topRuffle;
-          const theta = az + u * halfAng * (0.28 + 0.74 * w);
+        const evalPetal = (az, halfAng, L, baseR, openAng, phase, ringT, u, v, notchStyle) => {
+          const vv = clamp(v, 0.001, 1);
+          // Dáng cánh hoa hồng thật: tròn đầy ngang, bo mềm ở vai trên
+          const wProfile = 0.24 + 0.78 * Math.pow(Math.sin(Math.min(1, vv * 0.90) * Math.PI * 0.88), 0.50);
+          const heartDip = notchStyle > 0.5
+            ? -0.024 * Math.exp(-(u * u) / 0.09) * vv * vv
+            :  0.022 * Math.exp(-(u * u) / 0.07) * vv * vv;
+          const ruffleTop = Math.sin(u * Math.PI * 2.1 + phase) * 0.018 * vv * vv;
+          const vTop = vv * (1 - 0.06 * Math.pow(Math.abs(u), 2.6) + heartDip + ruffleTop);
+          const theta = az + u * halfAng * wProfile;
           const ct = Math.cos(theta), st = Math.sin(theta);
 
-          const lipT = Math.max(0, v - 0.56) / 0.44;
-          const lipOut = (isBud ? 0.14 : 1.0) * lipT * lipT * R * (0.06 + ringT * 0.27);
-          const wave = Math.sin(u * Math.PI * 1.9 + phase) * R * 0.020 * v * v * (0.3 + 0.7 * ringT);
-          const cup = (1 - u * u) * R * 0.052 * (1 - ringT * 0.28);
+          const lipT = Math.max(0, (vv - 0.58) / 0.42);
+          const lipCurl = (isBud ? 0.14 : 1.0) * lipT * lipT * R * (0.05 + ringT * 0.22);
+          const sideWave = Math.sin(u * Math.PI * 1.7 + phase) * R * 0.022 * vv * vv * (0.25 + 0.75 * ringT);
+          const cup = (1 - u * u) * R * 0.058 * (1 - ringT * 0.30);
 
-          const r = baseR + L * Math.sin(openAng) * Math.pow(vTop, 0.85) + lipOut + wave;
+          const r = baseR + L * Math.sin(openAng) * Math.pow(Math.max(0.001, vTop), 0.88) + lipCurl + sideWave;
           const z =
             L * Math.cos(openAng) * vTop -
-            lipOut * 0.74 -
-            cup * 0.24 +
-            (u * u) * R * 0.036 -
-            Math.pow(ringT, 1.15) * R * 0.24 +
-            0.16 * R * (1 - ringT);
+            lipCurl * 0.76 -
+            cup * 0.20 +
+            u * u * R * 0.032 -
+            Math.pow(ringT, 1.18) * R * 0.22 +
+            0.19 * R * (1 - ringT);
           return [r * ct, r * st, z];
         };
 
-        // Đệm sáng magenta hồng mềm ngay phía sau chính giữa mỗi bông
-        const bgG = ctx.createRadialGradient(cx, cy, pxSize * 0.05, cx, cy, pxSize * 0.44);
-        bgG.addColorStop(0.0, rgbStr(th.petalBgCore, isBud ? 0.72 : 0.86));
-        bgG.addColorStop(0.62, rgbStr(th.petalBgBase, 0.58));
-        bgG.addColorStop(1.0, 'rgba(0,0,0,0)');
-        ctx.fillStyle = bgG;
+        // Bóng nhung đậm mềm ngay dưới chân bông hồng giúp tách bạch từng bông trên bó
+        const baseShadow = ctx.createRadialGradient(cx, cy + pxSize * 0.02, pxSize * 0.10, cx, cy + pxSize * 0.02, pxSize * 0.46);
+        baseShadow.addColorStop(0.0, rgbStr(th.bgDeep, 0.94));
+        baseShadow.addColorStop(0.72, rgbStr(th.bgDeep, 0.62));
+        baseShadow.addColorStop(1.0, 'rgba(0,0,0,0)');
+        ctx.fillStyle = baseShadow;
         ctx.beginPath();
-        ctx.arc(cx, cy, pxSize * 0.44, 0, Math.PI * 2);
+        ctx.arc(cx, cy + pxSize * 0.02, pxSize * 0.46, 0, Math.PI * 2);
         ctx.fill();
 
         const petalCount = isBud ? 24 : sp.petals;
-        const strips = [];
-        const BANDS = [
-          { v0: 0.04, v1: 0.42, gv0: 0.08, gv1: 0.38, isTop: false },
-          { v0: 0.36, v1: 0.74, gv0: 0.40, gv1: 0.70, isTop: false },
-          { v0: 0.68, v1: 1.00, gv0: 0.72, gv1: 0.99, isTop: true  },
-        ];
+        const petals = [];
 
         for (let i = 0; i < petalCount; i++) {
           const ringT = i / (petalCount - 1);
-          const az = i * GOLDEN_ANGLE + seed * 0.29 + (rng() - 0.5) * 0.05;
-          const halfAng = lerp(0.84, 0.50, Math.pow(ringT, 0.72));
-          const L = R * (isBud ? (0.34 + ringT * 0.46) : (0.30 + Math.pow(ringT, 0.75) * 0.92));
-          const baseR = R * (0.018 + Math.pow(ringT, 1.12) * (isBud ? 0.14 : 0.22));
+          const az = i * GOLDEN_ANGLE + seed * 0.33 + (rng() - 0.5) * 0.08;
+          const halfAng = lerp(0.86, 0.52, Math.pow(ringT, 0.74)) * (0.94 + rng() * 0.12);
+          const L = R * (isBud ? (0.32 + ringT * 0.44) : (0.28 + Math.pow(ringT, 0.78) * 0.88));
+          const baseR = R * (0.015 + Math.pow(ringT, 1.12) * (isBud ? 0.13 : 0.20));
           const openAng = isBud
-            ? (0.12 + Math.pow(ringT, 0.90) * 0.54)
-            : (0.20 + Math.pow(ringT, 0.84) * 1.24);
-          const phase = i * 2.0 + seed * 0.7;
+            ? (0.12 + Math.pow(ringT, 0.92) * 0.52)
+            : (0.18 + Math.pow(ringT, 0.86) * 1.12);
+          const phase = i * 2.1 + seed * 0.5;
+          const notchStyle = rng();
 
-          for (let b = 0; b < BANDS.length; b++) {
-            const band = BANDS[b];
-            const poly = [];
-            const segs = 6;
-            for (let s = 0; s <= segs; s++) {
-              const u = -1 + (2 * s) / segs;
-              const p = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, u, band.v0);
-              poly.push(proj(p[0], p[1], p[2]));
-            }
-            for (let s = segs; s >= 0; s--) {
-              const u = -1 + (2 * s) / segs;
-              const p = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, u, band.v1);
-              poly.push(proj(p[0], p[1], p[2]));
-            }
+          // Đường viền liền mạch cho cả 1 cánh hoa (0 đường cắt ngang!)
+          const poly = [];
+          const sideSteps = 7;
+          const topSteps = 12;
+          for (let s = 0; s <= sideSteps; s++) poly.push(proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, -1, 0.04 + (s / sideSteps) * 0.96, notchStyle)));
+          for (let s = 1; s < topSteps; s++) poly.push(proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, -1 + (2 * s) / topSteps, 1, notchStyle)));
+          for (let s = sideSteps; s >= 0; s--) poly.push(proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 1, 0.04 + (s / sideSteps) * 0.96, notchStyle)));
 
-            let zSum = 0;
-            for (let k = 0; k < poly.length; k++) zSum += poly[k].z;
-            const avgZ = zSum / poly.length;
+          const midP = proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.56, notchStyle));
+          const rootP = proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.08, notchStyle));
+          const tipP = proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.98, notchStyle));
 
-            const mid0 = proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, band.v0));
-            const mid1 = proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, band.v1));
-            strips.push({
-              poly, mid0, mid1, avgZ,
-              az, halfAng, L, baseR, openAng, phase, ringT, band,
-              petalSeed: rng(),
-            });
-          }
+          // Tính pháp tuyến 3D của cánh hoa để đổ sáng/tối tự nhiên theo hướng sáng
+          const p0 = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.60, notchStyle);
+          const pU = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0.06, 0.60, notchStyle);
+          const pV = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.66, notchStyle);
+          const ux = pU[0] - p0[0], uy = pU[1] - p0[1], uz = pU[2] - p0[2];
+          const vx = pV[0] - p0[0], vy = pV[1] - p0[1], vz = pV[2] - p0[2];
+          let nLoc = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+          let nWorld = normalize3(applyRot(mat, nLoc[0], nLoc[1], nLoc[2]));
+          if (nWorld[2] < 0) nWorld = [-nWorld[0], -nWorld[1], -nWorld[2]];
+          const nDotL = clamp(nWorld[0] * LIGHT_DIR[0] + nWorld[1] * LIGHT_DIR[1] + nWorld[2] * LIGHT_DIR[2], 0, 1);
+
+          petals.push({
+            poly, midP, rootP, tipP,
+            az, halfAng, L, baseR, openAng, phase, ringT, notchStyle,
+            nDotL,
+            zKey: midP.z * 0.65 + rootP.z * 0.35 + (1 - ringT) * 1.4,
+            jit: (rng() - 0.5) * 0.08,
+          });
         }
 
-        // Sắp xếp toàn bộ dải cánh từ xa tới gần để tách lớp 3D chuẩn xác tuyệt đối
-        strips.sort((a, b) => a.avgZ - b.avgZ);
+        // Sắp xếp toàn bộ cánh từ xa -> gần theo chiều sâu thực
+        petals.sort((a, b) => a.zKey - b.zKey);
 
-        const gStep = Math.max(4.6, pxSize * (sp.hero ? 0.0135 : 0.0195));
-        const baseGlyphPx = Math.max(5.5, pxSize * (sp.hero ? 0.0165 : 0.0235));
+        const gStep = Math.max(4.4, pxSize * (sp.hero ? 0.0132 : 0.020));
+        const gPx   = Math.max(4.8, pxSize * (sp.hero ? 0.0145 : 0.022));
 
-        for (let si = 0; si < strips.length; si++) {
-          const st = strips[si];
-          const { poly, mid0, mid1, band, ringT } = st;
+        for (let pi = 0; pi < petals.length; pi++) {
+          const pt = petals[pi];
+          const { poly, rootP, tipP, ringT, nDotL, jit } = pt;
 
-          // 1) Nền sắc độ petal_bg chuyển mượt (KHÔNG còn nền đen rỗng!)
+          // Tông màu tâm sâu berry-magenta -> ngoài hồng phấn pastel mượt
+          const isInner = ringT < 0.34;
+          const midTone = isInner
+            ? mixRGB(th.bgCore, th.bgMid, 0.25 + 0.35 * nDotL)
+            : mixRGB(th.bgShadow, th.bgMid, 0.38 + 0.52 * nDotL + 0.14 * ringT);
+          const tipTone = isInner
+            ? mixRGB(th.bgCore, th.bgTip, 0.34 + 0.32 * nDotL)
+            : mixRGB(th.bgMid, th.bgTip, 0.30 + 0.54 * nDotL + jit);
+
+          // 1) Đa giác cánh liền mạch kèm bóng đổ nhung nhẹ tách lớp cánh phía sau
+          ctx.save();
           ctx.globalAlpha = 0.96;
+          ctx.shadowColor = rgbStr(th.bgDeep, 0.66);
+          ctx.shadowBlur = Math.max(3, pxSize * 0.017);
           ctx.beginPath();
           ctx.moveTo(poly[0].x, poly[0].y);
           for (let k = 1; k < poly.length; k++) ctx.lineTo(poly[k].x, poly[k].y);
           ctx.closePath();
 
-          if (Math.hypot(mid1.x - mid0.x, mid1.y - mid0.y) > 1.0) {
-            const grad = ctx.createLinearGradient(mid0.x, mid0.y, mid1.x, mid1.y);
-            grad.addColorStop(0.0, rgbStr(samplePetalBg(th, band.v0, ringT)));
-            grad.addColorStop(1.0, rgbStr(samplePetalBg(th, band.v1, ringT)));
-            ctx.fillStyle = grad;
+          if (Math.hypot(tipP.x - rootP.x, tipP.y - rootP.y) > 1.0) {
+            const g = ctx.createLinearGradient(rootP.x, rootP.y, tipP.x, tipP.y);
+            g.addColorStop(0.0, rgbStr(th.bgDeep));
+            g.addColorStop(0.32, rgbStr(mixRGB(th.bgDeep, th.bgShadow, 0.72 + 0.28 * nDotL)));
+            g.addColorStop(0.74, rgbStr(midTone));
+            g.addColorStop(1.0, rgbStr(tipTone));
+            ctx.fillStyle = g;
           } else {
-            ctx.fillStyle = rgbStr(samplePetalBg(th, (band.v0 + band.v1) * 0.5, ringT));
+            ctx.fillStyle = rgbStr(midTone);
           }
           ctx.fill();
+          ctx.restore();
 
-          // 2) Chữ Ý dày đặc xoay bám dọc theo hướng bung cánh
-          const pLow = proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT, 0, band.gv0));
-          const pHigh = proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT, 0, band.gv1));
-          const bandLenPx = Math.hypot(pHigh.x - pLow.x, pHigh.y - pLow.y);
-          const vRows = clamp(Math.round(bandLenPx / (gStep * 0.88)), 2, sp.hero ? 5 : 4);
+          // 2) Viền ánh hồng mềm mảnh trên mép trên cánh hoa (không vẽ sọc trắng gắt!)
+          const topStart = 7;
+          const topEnd = 7 + 12;
+          ctx.save();
+          ctx.globalAlpha = clamp(0.18 + 0.24 * nDotL, 0.14, 0.42);
+          ctx.strokeStyle = rgbStr(th.rim);
+          ctx.lineWidth = Math.max(0.7, pxSize * 0.0020);
+          ctx.beginPath();
+          ctx.moveTo(poly[topStart].x, poly[topStart].y);
+          for (let k = topStart + 1; k <= topEnd && k < poly.length; k++) ctx.lineTo(poly[k].x, poly[k].y);
+          ctx.stroke();
+          ctx.restore();
+
+          // 3) Dệt chữ Ý mảnh mịn uốn theo mặt cong cánh hoa
+          const pLen = Math.hypot(tipP.x - rootP.x, tipP.y - rootP.y);
+          const vRows = clamp(Math.round(pLen / (gStep * 0.96)), 3, sp.hero ? 11 : 7);
 
           for (let vr = 0; vr < vRows; vr++) {
-            const vt = vRows === 1 ? 0.5 : vr / (vRows - 1);
-            const v = lerp(band.gv0, band.gv1, vt);
-            if (band.isTop && v > 0.94) continue; // Nhường hàng đỉnh cho vòng cổ rim xoay tiếp tuyến
+            const vt = (vr + 0.35) / vRows;
+            const v = lerp(0.18, 0.95, vt);
+            const isLip = vt > 0.84;
 
-            const pL = proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT, -0.92, v));
-            const pR = proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT,  0.92, v));
+            const pL = proj(...evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, ringT, -0.90, v, pt.notchStyle));
+            const pR = proj(...evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, ringT,  0.90, v, pt.notchStyle));
             const arcPx = Math.hypot(pR.x - pL.x, pR.y - pL.y);
-            const uCols = clamp(Math.round(arcPx / (gStep * 0.88)), 3, sp.hero ? 18 : 13);
+            const uCols = clamp(Math.round(arcPx / (gStep * 0.94)), 3, sp.hero ? 16 : 11);
 
             for (let uc = 0; uc < uCols; uc++) {
-              const u = uCols === 1 ? 0 : ((uc / (uCols - 1)) * 2 - 1) * 0.90;
-              const p0 = proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT, u, v));
-              const pNext = proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT, u, Math.min(1, v + 0.05)));
-              const rot = Math.atan2(pNext.y - p0.y, pNext.x - p0.x) + Math.PI * 0.5;
+              const u = uCols === 1 ? 0 : ((uc / (uCols - 1)) * 2 - 1) * 0.88;
+              const pCur = proj(...evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, ringT, u, v, pt.notchStyle));
+              const pSide = proj(...evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, ringT, Math.min(0.98, u + 0.08), v, pt.notchStyle));
+              const tang = Math.atan2(pSide.y - pCur.y, pSide.x - pCur.x);
 
-              let shVal = 0.08 + 0.56 * Math.pow(v, 1.15);
-              shVal += 0.24 * (1 - ringT * 0.62) * Math.pow(v, 0.72); // tâm nụ rực hồng phấn
-              shVal += 0.08 * (1 - Math.abs(u) * 0.65);
-              shVal += (st.petalSeed - 0.5) * 0.08;
-              if (isBud) shVal -= 0.08;
+              // Phối sắc độ tự nhiên: tâm đỏ rực ấm, thân hồng cánh sen dịu, mép sáng vừa phải
+              let shVal = 0.08 + 0.44 * Math.pow(v, 1.35) + 0.22 * nDotL * v;
+              if (isInner) shVal = lerp(shVal, 0.48 + 0.24 * v, 0.45); // lõi magenta ấm sâu
+              else shVal += 0.14 * ringT * v;
+              if (isLip) shVal += 0.14 * (0.6 + 0.4 * nDotL);
+              shVal += jit * 0.7;
+              if (isBud) shVal -= 0.10;
+
               const shIdx = clamp(Math.round(shVal * (ROSE_SHADES - 1)), 0, ROSE_SHADES - 1);
-              stampGlyph(ctx, atlas.rose, shIdx, baseGlyphPx * (0.88 + v * 0.20), p0.x, p0.y, rot, 0.94);
-            }
-          }
-
-          // 3) Vòng cổ chữ Ý rực sáng xoay tiếp tuyến ôm sát mép cánh trên (như ảnh cận macro gốc)
-          if (band.isTop) {
-            const pL = proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT, -0.96, 0.98));
-            const pM = proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT,  0.00, 0.99));
-            const pR = proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT,  0.96, 0.98));
-            const rimLen = Math.hypot(pM.x - pL.x, pM.y - pL.y) + Math.hypot(pR.x - pM.x, pR.y - pM.y);
-            const rCount = clamp(Math.round(rimLen / (gStep * 0.80)), 4, sp.hero ? 20 : 14);
-
-            const rimPts = [];
-            for (let rc = 0; rc < rCount; rc++) {
-              const u = rCount === 1 ? 0 : ((rc / (rCount - 1)) * 2 - 1) * 0.96;
-              rimPts.push(proj(...evalPetal(st.az, st.halfAng, st.L, st.baseR, st.openAng, st.phase, ringT, u, 0.985)));
-            }
-
-            // Viền mảnh ánh hồng trắng dưới chuỗi chữ mép cánh
-            ctx.globalAlpha = 0.44;
-            ctx.strokeStyle = rgbStr(th.rim);
-            ctx.lineWidth = Math.max(0.8, pxSize * 0.0022);
-            ctx.beginPath();
-            ctx.moveTo(rimPts[0].x, rimPts[0].y);
-            for (let k = 1; k < rimPts.length; k++) ctx.lineTo(rimPts[k].x, rimPts[k].y);
-            ctx.stroke();
-
-            for (let rc = 0; rc < rimPts.length; rc++) {
-              const pCur = rimPts[rc];
-              const pA = rimPts[Math.max(0, rc - 1)];
-              const pB = rimPts[Math.min(rimPts.length - 1, rc + 1)];
-              const tang = Math.atan2(pB.y - pA.y, pB.x - pA.x);
-              const tipBright = ringT < 0.35 ? ROSE_SHADES - 2 : ROSE_SHADES - 1;
-              stampGlyph(ctx, atlas.rose, tipBright, baseGlyphPx * 1.08, pCur.x, pCur.y, tang, 0.98);
+              const gAlpha = (0.48 + 0.40 * Math.pow(v, 0.8)) * (isInner ? 0.95 : 0.90);
+              stampGlyph(ctx, atlas.rose, shIdx, gPx * (0.86 + v * 0.18), pCur.x, pCur.y, tang, gAlpha);
             }
           }
         }
@@ -699,318 +697,399 @@
       }
 
       // ================================================================
-      // 6. NƯỚNG LỚP LÁ XANH RÊU ĐẬM + GIẤY GÓI XẾP LY + NƠ SATIN KEM PHỒNG
+      // 6. CÀNH LÁ KHUYNH DIỆP MẢNH + GIẤY LỤA NHĂN HỮU CƠ + NƠ SATIN CHỮ S
       // ================================================================
-      const BODY_W = 860, BODY_H = 980;
+      const BODY_W = 860, BODY_H = 1040;
       const BODY_CX = 430, BODY_CY = 460;
-      const BODY_SCALE = 1.95; // 1 world unit = 1.95 px
+      const BODY_SCALE = 1.95;
 
       function w2b(wx, wy) {
         return [BODY_CX + wx * BODY_SCALE, BODY_CY - wy * BODY_SCALE];
       }
 
-      function drawBakedLeaf(ctx, rng, wx, wy, dirX, dirY, len, wid, alpha) {
+      // Hàm vẽ 1 cành lá khuynh diệp mảnh gồm nhiều cặp lá nhỏ mềm mại
+      function drawLeafSprig(ctx, rng, x0, y0, x1, y1, pairs, leafLen, leafWid, brighten) {
         const th = THEMES[CONFIG.THEME];
-        const dl = Math.hypot(dirX, dirY) || 1;
-        dirX /= dl; dirY /= dl;
-        const px = -dirY, py = dirX;
-        const ang = Math.atan2(-dirY, dirX);
+        const dx = x1 - x0, dy = y1 - y0;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist, uy = dy / dist;
+        const px = -uy, py = ux;
 
-        const outline = [];
-        const steps = 6;
-        for (let i = 0; i <= steps; i++) {
-          const v = i / steps;
-          const w = Math.pow(Math.sin(v * Math.PI), 0.72) * wid;
-          outline.push(w2b(wx + dirX * v * len - px * w, wy + dirY * v * len - py * w));
-        }
-        for (let i = steps - 1; i >= 1; i--) {
-          const v = i / steps;
-          const w = Math.pow(Math.sin(v * Math.PI), 0.72) * wid;
-          outline.push(w2b(wx + dirX * v * len + px * w, wy + dirY * v * len + py * w));
-        }
-
-        const bPt = w2b(wx, wy);
-        const tPt = w2b(wx + dirX * len, wy + dirY * len);
-
-        ctx.globalAlpha = alpha;
+        // Cành xanh mảnh
+        const a0 = w2b(x0, y0), a1 = w2b(x1, y1);
+        ctx.save();
+        ctx.globalAlpha = 0.52;
+        ctx.strokeStyle = rgbStr(th.leafLo);
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(outline[0][0], outline[0][1]);
-        for (let k = 1; k < outline.length; k++) ctx.lineTo(outline[k][0], outline[k][1]);
-        ctx.closePath();
-
-        const g = ctx.createLinearGradient(bPt[0], bPt[1], tPt[0], tPt[1]);
-        g.addColorStop(0.0, rgbStr(th.leafBgLo));
-        g.addColorStop(0.55, rgbStr(th.leafBgMd));
-        g.addColorStop(1.0, rgbStr(th.leafBgHi));
-        ctx.fillStyle = g;
-        ctx.fill();
-
-        ctx.strokeStyle = rgbStr(th.leafMid, 0.50);
-        ctx.lineWidth = 1.0;
+        ctx.moveTo(a0[0], a0[1]);
+        ctx.lineTo(a1[0], a1[1]);
         ctx.stroke();
+        ctx.restore();
 
-        // Chữ Ý xanh rêu phủ dày theo thân lá
-        const rows = 5;
-        for (let vr = 1; vr <= rows; vr++) {
-          const v = vr / (rows + 0.6);
-          const w = Math.pow(Math.sin(v * Math.PI), 0.72) * wid * 0.72;
-          const cols = (vr === 1 || vr === rows) ? 2 : 3;
-          for (let uc = 0; uc < cols; uc++) {
-            const u = cols === 1 ? 0 : (uc / (cols - 1)) * 2 - 1;
-            const pt = w2b(wx + dirX * v * len + px * u * w, wy + dirY * v * len + py * u * w);
-            const sh = clamp(Math.round((0.28 + 0.52 * v + 0.16 * (1 - Math.abs(u)) + (rng() - 0.5) * 0.15) * (LEAF_SHADES - 1)), 0, LEAF_SHADES - 1);
-            stampGlyph(ctx, atlas.leaf, sh, 7.6 + v * 1.4, pt[0], pt[1], ang + Math.PI * 0.5, 0.94);
+        const drawSmallLeaf = (bx, by, ldx, ldy, len, wid, lit) => {
+          const ll = Math.hypot(ldx, ldy) || 1;
+          ldx /= ll; ldy /= ll;
+          const lpx = -ldy, lpy = ldx;
+          const ang = Math.atan2(-ldy, ldx);
+
+          const outline = [];
+          const segs = 5;
+          for (let i = 0; i <= segs; i++) {
+            const v = i / segs;
+            const w = Math.pow(Math.sin(v * Math.PI), 0.72) * wid;
+            outline.push(w2b(bx + ldx * v * len - lpx * w, by + ldy * v * len - lpy * w));
           }
+          for (let i = segs - 1; i >= 1; i--) {
+            const v = i / segs;
+            const w = Math.pow(Math.sin(v * Math.PI), 0.72) * wid;
+            outline.push(w2b(bx + ldx * v * len + lpx * w, by + ldy * v * len + lpy * w));
+          }
+
+          const pt0 = w2b(bx, by);
+          const pt1 = w2b(bx + ldx * len, by + ldy * len);
+          ctx.globalAlpha = 0.84;
+          ctx.beginPath();
+          ctx.moveTo(outline[0][0], outline[0][1]);
+          for (let k = 1; k < outline.length; k++) ctx.lineTo(outline[k][0], outline[k][1]);
+          ctx.closePath();
+          const g = ctx.createLinearGradient(pt0[0], pt0[1], pt1[0], pt1[1]);
+          g.addColorStop(0.0, rgbStr(th.leafBgLo));
+          g.addColorStop(1.0, rgbStr(mixRGB(th.leafBgLo, th.leafBgHi, 0.55 + 0.45 * lit)));
+          ctx.fillStyle = g;
+          ctx.fill();
+
+          // Hạt chữ Ý xanh rêu li ti tạo cảm giác lá mềm mượt
+          for (let vi = 1; vi <= 3; vi++) {
+            const v = vi / 3.8;
+            const cols = vi === 2 ? 2 : 1;
+            for (let uc = 0; uc < cols; uc++) {
+              const u = cols === 1 ? 0 : (uc === 0 ? -0.42 : 0.42);
+              const w = Math.sin(v * Math.PI) * wid;
+              const gp = w2b(bx + ldx * v * len + lpx * u * w, by + ldy * v * len + lpy * u * w);
+              const sh = clamp(Math.round((0.24 + 0.42 * v + 0.25 * lit + (rng() - 0.5) * 0.14) * (LEAF_SHADES - 1)), 0, LEAF_SHADES - 1);
+              stampGlyph(ctx, atlas.leaf, sh, 6.2 + v * 0.9, gp[0], gp[1], ang + Math.PI * 0.5, 0.92);
+            }
+          }
+        };
+
+        for (let p = 1; p <= pairs; p++) {
+          const t = 0.18 + (p / (pairs + 0.35)) * 0.78;
+          const bx = lerp(x0, x1, t), by = lerp(y0, y1, t);
+          const sc = lerp(1.0, 0.65, (p - 1) / Math.max(1, pairs));
+          const lit = clamp(brighten * (0.4 + 0.6 * t) + (rng() - 0.5) * 0.2, 0.1, 1.0);
+          drawSmallLeaf(bx, by, ux * 0.58 + px * 0.80, uy * 0.58 + py * 0.80, leafLen * sc, leafWid * sc, lit);
+          drawSmallLeaf(bx, by, ux * 0.58 - px * 0.80, uy * 0.58 - py * 0.80, leafLen * sc, leafWid * sc, lit);
         }
+        drawSmallLeaf(x1, y1, ux, uy, leafLen * 0.82, leafWid * 0.76, clamp(brighten + 0.2, 0.2, 1));
+      }
+
+      // Hàm sóng nếp gấp nhăn hữu cơ (khử hoàn toàn hiệu ứng kẻ sọc đều)
+      function paperFoldField(u, r) {
+        const w1 = Math.sin(u * 18.5 + Math.sin(r * 2.8) * 0.35 + 0.2);
+        const w2 = Math.sin(u * 33.0 - r * 1.15 + 1.4);
+        const w3 = Math.cos(u * 51.0 + r * 0.7 - 0.6);
+        const h  = 0.50 * w1 + 0.32 * w2 + 0.18 * w3;
+        const dh = 0.50 * 18.5 * Math.cos(u * 18.5 + Math.sin(r * 2.8) * 0.35 + 0.2)
+                 + 0.32 * 33.0 * Math.cos(u * 33.0 - r * 1.15 + 1.4)
+                 - 0.18 * 51.0 * Math.sin(u * 51.0 + r * 0.7 - 0.6);
+        return { h, slope: clamp(dh / 22.0, -1, 1) };
       }
 
       function bakeBouquetBody() {
         const th = THEMES[CONFIG.THEME];
-        const rng = createRng(4040);
+        const rng = createRng(4141);
         const scatterPts = [];
 
-        // ── Lớp SAU (đệm lá xanh viền phía sau các bông hồng) ──
+        // ── LỚP SAU: Cành lá mềm viền sau vòm hồng & mép giấy lụa trong ──
         const cBack = document.createElement('canvas');
         cBack.width = BODY_W; cBack.height = BODY_H;
         const bCtx = cBack.getContext('2d');
 
-        // Cụm lá xanh đậm bao quanh hông và đáy sau vòm hoa
-        for (let i = 0; i < 42; i++) {
-          const frac = i / 41;
-          const ang = lerp(-0.34, Math.PI + 0.34, frac);
-          const rx = 148 + (rng() - 0.5) * 28;
-          const ry = 104 + (rng() - 0.5) * 24;
-          const wx = Math.cos(ang) * rx;
-          const wy = 42 + Math.sin(ang) * ry;
-          const dx = Math.cos(ang) + (rng() - 0.5) * 0.3;
-          const dy = Math.sin(ang) + (rng() - 0.5) * 0.3;
-          drawBakedLeaf(bCtx, rng, wx * 0.86, wy * 0.88 - 8, dx, dy, 38 + rng() * 14, 14 + rng() * 4, 0.94);
-          if (i % 2 === 0) scatterPts.push({ x: wx, y: wy, grp: 'leaf' });
+        // Cụm cành lá mảnh vươn nhẹ sau vai & hai hông vòm hoa
+        for (let i = 0; i < 20; i++) {
+          const frac = i / 19;
+          const ang = lerp(-0.14, Math.PI + 0.14, frac);
+          const x0 = Math.cos(ang) * 90;
+          const y0 = 76 + Math.sin(ang) * 44;
+          const reach = (i < 4 || i > 15) ? 168 : 148 + (rng() - 0.5) * 16;
+          const x1 = Math.cos(ang) * reach;
+          const y1 = 88 + Math.sin(ang) * (reach * 0.72);
+          drawLeafSprig(bCtx, rng, x0, y0, x1, y1, 3, 18, 6.2, 0.55);
+          if (i % 2 === 0) scatterPts.push({ x: x1 * 0.9, y: y1 * 0.9, grp: 'leaf' });
         }
 
-        // ── Lớp TRƯỚC (lá rêu sát trên giấy gói + giấy gói xếp ly + nơ satin kem phồng) ──
+        // ── LỚP TRƯỚC: Vòng cành lá chữ U + Cổ giấy lụa chữ V cao + Chân váy + Nơ lụa chữ S ──
         const cFront = document.createElement('canvas');
         cFront.width = BODY_W; cFront.height = BODY_H;
         const fCtx = cFront.getContext('2d');
 
-        // 1) Giấy gói nếp gấp TRÊN (từ eo WAIST_Y = -96 xòe lên chữ V ôm gọn dưới tán lá!)
-        const upperFolds = 16;
-        const collarTopY = (u) => {
-          // Chữ V nông chính giữa, phồng mềm hai vai giống đúng ảnh toàn bó gốc
-          return -38 + Math.pow(Math.abs(u), 1.35) * 34 + Math.sin(u * Math.PI * 8) * 3.5;
-        };
-        const upperX = (u, t) => lerp(u * 27, u * 138, Math.pow(t, 0.94));
-        const upperY = (u, t) => lerp(WAIST_Y + 4, collarTopY(u), t);
+        // Định nghĩa mép trên chữ U của giấy gói ôm sát đáy hoa (để lộ rõ cổ giấy cao!)
+        const collarTopY = (u) => 8 + Math.pow(Math.abs(u), 1.45) * 68 + Math.sin(u * 13 + 0.4) * 3.5;
+        const upperX = (u, t) => lerp(u * 23, u * 144, Math.pow(t, 0.88));
+        const upperY = (u, t) => lerp(WAIST_Y + 2, collarTopY(u), t);
 
-        for (let f = 0; f < upperFolds; f++) {
-          const u0 = lerp(-1.0, 1.0, f / upperFolds);
-          const u1 = lerp(-1.0, 1.0, (f + 1) / upperFolds);
+        // 1) CỔ GIẤY GÓI TRÊN (TALL V-CONE) — dải lưới mịn liên tục khử sọc cứng
+        const uCols = 68;
+        for (let i = 0; i < uCols; i++) {
+          const u0 = lerp(-1, 1, i / uCols);
+          const u1 = lerp(-1, 1, (i + 1) / uCols);
           const uM = (u0 + u1) * 0.5;
           const p00 = w2b(upperX(u0, 0), upperY(u0, 0));
           const p10 = w2b(upperX(u1, 0), upperY(u1, 0));
           const p11 = w2b(upperX(u1, 1), upperY(u1, 1));
           const p01 = w2b(upperX(u0, 1), upperY(u0, 1));
 
-          const centerLight = 1 - Math.abs(uM) * 0.34;
-          const ridgeBright = (f % 2 === 0) ? 0.88 : 0.42;
-          const gCol = fCtx.createLinearGradient(p01[0], p01[1], p11[0], p11[1]);
-          gCol.addColorStop(0.0, rgbStr(th.wrapBgLo));
-          gCol.addColorStop(0.5, rgbStr(mixRGB(th.wrapBgMd, th.wrapBgHi, ridgeBright * centerLight)));
-          gCol.addColorStop(1.0, rgbStr(th.wrapBgLo));
+          const fold = paperFoldField(uM, 0.65);
+          const edgeFade = Math.pow(Math.sin(((i + 0.5) / uCols) * Math.PI), 0.36);
+          const light = clamp(0.46 + 0.32 * fold.h - 0.16 * fold.slope, 0.05, 1.0) * (0.65 + 0.35 * edgeFade);
+          const baseCol = mixRGB(th.wrapBgDk, mixRGB(th.wrapBgMd, th.wrapBgHi, light), clamp(light * 1.1, 0, 1));
+          const roseBounce = mixRGB(baseCol, th.wrapTint, 0.34);
 
-          fCtx.globalAlpha = 0.98;
+          fCtx.globalAlpha = 0.88 * (0.55 + 0.45 * edgeFade);
           fCtx.beginPath();
-          fCtx.moveTo(p00[0], p00[1]);
-          fCtx.lineTo(p10[0], p10[1]);
-          fCtx.lineTo(p11[0], p11[1]);
-          fCtx.lineTo(p01[0], p01[1]);
+          fCtx.moveTo(p00[0] - 0.4, p00[1]);
+          fCtx.lineTo(p10[0] + 0.4, p10[1]);
+          fCtx.lineTo(p11[0] + 0.4, p11[1]);
+          fCtx.lineTo(p01[0] - 0.4, p01[1]);
           fCtx.closePath();
-          fCtx.fillStyle = gCol;
-          fCtx.fill();
 
-          // Chữ Ý xếp khít dọc theo từng nếp giấy gói
-          const rows = 10;
-          for (let vr = 0; vr < rows; vr++) {
-            const t = (vr + 0.5) / rows;
-            const cols = t < 0.38 ? 2 : 3;
-            for (let uc = 0; uc < cols; uc++) {
-              const uf = (uc + 0.5) / cols;
-              const uu = lerp(u0, u1, uf);
-              const wx = upperX(uu, t);
-              const wy = upperY(uu, t);
-              const pt = w2b(wx, wy);
-              const foldWave = Math.sin(uf * Math.PI);
-              const edgeHi = vr === rows - 1 ? 0.16 : 0;
-              const shVal = 0.14 + (0.48 + 0.30 * ridgeBright) * foldWave * centerLight + edgeHi + (rng() - 0.5) * 0.10;
-              const shIdx = clamp(Math.round(shVal * (WRAP_SHADES - 1)), 0, WRAP_SHADES - 1);
-              stampGlyph(fCtx, atlas.wrap, shIdx, 7.6 + t * 2.2, pt[0], pt[1], uu * -0.45, 0.96);
-              if (vr % 2 === 0 && uc === 1) scatterPts.push({ x: wx, y: wy, grp: 'wrap' });
-            }
+          const g = fCtx.createLinearGradient(p00[0], p00[1], p01[0], p01[1]);
+          g.addColorStop(0.0, rgbStr(mixRGB(th.wrapBgDk, baseCol, 0.55)));
+          g.addColorStop(0.68, rgbStr(baseCol));
+          g.addColorStop(1.0, rgbStr(roseBounce));
+          fCtx.fillStyle = g;
+          fCtx.fill();
+        }
+
+        // Rải hạt chữ Ý mảnh mịn liên tục dọc theo tia nếp gấp cổ giấy chữ V
+        const rayCountU = 54;
+        for (let r = 0; r < rayCountU; r++) {
+          const u = lerp(-0.98, 0.98, r / (rayCountU - 1));
+          const edgeFade = Math.pow(Math.sin((r / (rayCountU - 1)) * Math.PI), 0.32);
+          const steps = Math.round(lerp(13, 19, Math.abs(u) * 0.5 + 0.5));
+          for (let s = 0; s < steps; s++) {
+            const t = (s + 0.4 + (rng() - 0.5) * 0.25) / steps;
+            if (t < 0.04 || t > 0.98) continue;
+            const uu = clamp(u + (rng() - 0.5) * 0.018, -1, 1);
+            const wx = upperX(uu, t);
+            const wy = upperY(uu, t);
+            const pt = w2b(wx, wy);
+            const fold = paperFoldField(uu, t);
+            const lit = clamp(0.32 + 0.42 * fold.h - 0.16 * fold.slope + (t > 0.85 ? 0.16 : 0), 0.02, 1.0);
+            const shIdx = clamp(Math.round(lit * (WRAP_SHADES - 1)), 0, WRAP_SHADES - 1);
+            const alpha = (0.36 + 0.56 * lit) * edgeFade;
+            const ang = Math.atan2(-(upperY(uu, t + 0.05) - upperY(uu, t - 0.05)), upperX(uu, t + 0.05) - upperX(uu, t - 0.05)) + Math.PI * 0.5;
+            stampGlyph(fCtx, atlas.wrap, shIdx, 5.4 + t * 2.1, pt[0], pt[1], ang, alpha);
+            if (r % 4 === 0 && s % 4 === 0) scatterPts.push({ x: wx, y: wy, grp: 'wrap' });
           }
         }
 
-        // 2) Đệm lá xanh rêu dày đặc ôm ngay mép trên giấy gói (phía dưới đáy vòm hồng!)
-        for (let i = 0; i < 46; i++) {
-          const u = lerp(-1.02, 1.02, i / 45);
-          const wx = u * 138;
-          const wy = collarTopY(u) + (i % 2 === 0 ? 4 : -8) + (rng() - 0.5) * 6;
-          const dx = u * 0.55 + (rng() - 0.5) * 0.35;
-          const dy = -0.78 - (1 - Math.abs(u)) * 0.25 + (rng() - 0.5) * 0.25;
-          drawBakedLeaf(fCtx, rng, wx, wy + 18, dx, dy, 34 + rng() * 14, 13 + rng() * 3.5, 0.98);
-          if (i % 2 === 0) scatterPts.push({ x: wx, y: wy, grp: 'leaf' });
-        }
+        // 2) CHÂN VÁY GIẤY GÓI DƯỚI EO (WAIST_Y = -78 -> -188, mờ dần dịu ở gấu dưới)
+        const skX = (u, t) => lerp(u * 23, u * 52, Math.pow(t, 0.88));
+        const skY = (u, t) => lerp(WAIST_Y - 1, -188 + Math.sin(u * 13 + 0.3) * 3.0 + Math.cos(u * 7) * 2.0, t);
 
-        // 3) Chân váy giấy gói xếp ly (xòe nhẹ từ eo WAIST_Y = -96 xuống -216)
-        const skirtFolds = 12;
-        const skirtX = (u, t) => lerp(u * 27, u * 72, Math.pow(t, 0.96));
-        const skirtY = (u, t) => lerp(WAIST_Y - 2, -216 - Math.cos(u * Math.PI * 0.5) * 7, t);
-
-        for (let f = 0; f < skirtFolds; f++) {
-          const u0 = lerp(-1.0, 1.0, f / skirtFolds);
-          const u1 = lerp(-1.0, 1.0, (f + 1) / skirtFolds);
+        const sCols = 48;
+        for (let i = 0; i < sCols; i++) {
+          const u0 = lerp(-1, 1, i / sCols);
+          const u1 = lerp(-1, 1, (i + 1) / sCols);
           const uM = (u0 + u1) * 0.5;
-          const p00 = w2b(skirtX(u0, 0), skirtY(u0, 0));
-          const p10 = w2b(skirtX(u1, 0), skirtY(u1, 0));
-          const p11 = w2b(skirtX(u1, 1), skirtY(u1, 1));
-          const p01 = w2b(skirtX(u0, 1), skirtY(u0, 1));
+          const p00 = w2b(skX(u0, 0), skY(u0, 0));
+          const p10 = w2b(skX(u1, 0), skY(u1, 0));
+          const p11 = w2b(skX(u1, 1), skY(u1, 1));
+          const p01 = w2b(skX(u0, 1), skY(u0, 1));
 
-          const ridgeBright = (f % 2 === 0) ? 0.86 : 0.44;
-          const centerLight = 1 - Math.abs(uM) * 0.30;
-          const gSk = fCtx.createLinearGradient(p01[0], p01[1], p11[0], p11[1]);
-          gSk.addColorStop(0.0, rgbStr(th.wrapBgLo));
-          gSk.addColorStop(0.5, rgbStr(mixRGB(th.wrapBgMd, th.wrapBgHi, ridgeBright * centerLight)));
-          gSk.addColorStop(1.0, rgbStr(th.wrapBgLo));
+          const fold = paperFoldField(uM * 0.85, 1.3);
+          const edgeFade = Math.pow(Math.sin(((i + 0.5) / sCols) * Math.PI), 0.36);
+          const light = clamp(0.44 + 0.32 * fold.h - 0.14 * fold.slope, 0.06, 1.0) * (0.65 + 0.35 * edgeFade);
+          const baseCol = mixRGB(th.wrapBgDk, mixRGB(th.wrapBgMd, th.wrapBgHi, light), light);
 
-          fCtx.globalAlpha = 0.98;
+          fCtx.globalAlpha = 0.90 * (0.58 + 0.42 * edgeFade);
           fCtx.beginPath();
-          fCtx.moveTo(p00[0], p00[1]);
-          fCtx.lineTo(p10[0], p10[1]);
-          fCtx.lineTo(p11[0], p11[1]);
-          fCtx.lineTo(p01[0], p01[1]);
+          fCtx.moveTo(p00[0] - 0.4, p00[1]);
+          fCtx.lineTo(p10[0] + 0.4, p10[1]);
+          fCtx.lineTo(p11[0] + 0.4, p11[1]);
+          fCtx.lineTo(p01[0] - 0.4, p01[1]);
           fCtx.closePath();
-          fCtx.fillStyle = gSk;
-          fCtx.fill();
 
-          const rows = 15;
-          for (let vr = 0; vr < rows; vr++) {
-            const t = (vr + 0.5) / rows;
-            const cols = t < 0.35 ? 2 : 3;
-            for (let uc = 0; uc < cols; uc++) {
-              const uf = (uc + 0.5) / cols;
-              const uu = lerp(u0, u1, uf);
-              const wx = skirtX(uu, t);
-              const wy = skirtY(uu, t);
-              const pt = w2b(wx, wy);
-              const foldWave = Math.sin(uf * Math.PI);
-              const shVal = 0.14 + (0.46 + 0.30 * ridgeBright) * foldWave * centerLight + (rng() - 0.5) * 0.10;
-              const shIdx = clamp(Math.round(shVal * (WRAP_SHADES - 1)), 0, WRAP_SHADES - 1);
-              stampGlyph(fCtx, atlas.wrap, shIdx, 7.6 + t * 1.4, pt[0], pt[1], uu * 0.25, 0.96);
-              if (vr % 3 === 0 && uc === 1) scatterPts.push({ x: wx, y: wy, grp: 'wrap' });
-            }
+          const g = fCtx.createLinearGradient(p00[0], p00[1], p01[0], p01[1]);
+          g.addColorStop(0.0, rgbStr(mixRGB(th.wrapBgDk, baseCol, 0.45)));
+          g.addColorStop(0.55, rgbStr(baseCol));
+          g.addColorStop(0.92, rgbStr(mixRGB(baseCol, th.wrapBgDk, 0.30)));
+          g.addColorStop(1.0, rgbStr(th.wrapBgDk, 0.15));
+          fCtx.fillStyle = g;
+          fCtx.fill();
+        }
+
+        const rayCountS = 38;
+        for (let r = 0; r < rayCountS; r++) {
+          const u = lerp(-0.96, 0.96, r / (rayCountS - 1));
+          const edgeFade = Math.pow(Math.sin((r / (rayCountS - 1)) * Math.PI), 0.34);
+          const steps = 18;
+          for (let s = 0; s < steps; s++) {
+            const t = (s + 0.4 + (rng() - 0.5) * 0.22) / steps;
+            const uu = clamp(u + (rng() - 0.5) * 0.02, -1, 1);
+            const wx = skX(uu, t);
+            const wy = skY(uu, t);
+            const pt = w2b(wx, wy);
+            const fold = paperFoldField(uu * 0.85, 1.0 + t * 0.8);
+            const botFade = t > 0.88 ? (1 - t) / 0.12 : 1.0;
+            const lit = clamp(0.28 + 0.42 * fold.h - 0.14 * fold.slope, 0.02, 1.0);
+            const shIdx = clamp(Math.round(lit * (WRAP_SHADES - 1)), 0, WRAP_SHADES - 1);
+            stampGlyph(fCtx, atlas.wrap, shIdx, 5.2 + t * 1.4, pt[0], pt[1], uu * 0.18, (0.36 + 0.54 * lit) * edgeFade * botFade);
+            if (r % 4 === 0 && s % 5 === 0) scatterPts.push({ x: wx, y: wy, grp: 'wrap' });
           }
         }
 
-        // 4) Nơ ruy băng lụa satin kem phồng bản dày (vẽ mặt trong trước -> mặt ngoài kem sáng sau)
-        const drawRibBand = (samples, frontFace, baseLit, glyphSize) => {
-          for (let i = 0; i < samples.length - 1; i++) {
-            const a = samples[i], b = samples[i + 1];
-            const p00 = w2b(a.x0, a.y0), p10 = w2b(b.x0, b.y0);
-            const p11 = w2b(b.x1, b.y1), p01 = w2b(a.x1, a.y1);
+        // 3) VÒNG CÀNH LÁ KHUYNH DIỆP MẢNH ÔM CONG CHỮ U TRÊN MÉP GIẤY GÓI (không bị ngang phẳng!)
+        const sprigCount = 24;
+        for (let i = 0; i < sprigCount; i++) {
+          const u = lerp(-1.0, 1.0, i / (sprigCount - 1));
+          const baseX = u * 136;
+          const baseY = collarTopY(u) + 18;
+          // Hai bên ôm vểnh lên phía hông hoa, chính giữa rủ nhẹ xuống cổ giấy gói
+          const dirX = u * 0.85 + (rng() - 0.5) * 0.28;
+          const dirY = -0.35 + Math.abs(u) * 0.72 + (rng() - 0.5) * 0.22;
+          const dl = Math.hypot(dirX, dirY) || 1;
+          const len = 32 + rng() * 14 + Math.abs(u) * 10;
+          drawLeafSprig(fCtx, rng, baseX * 0.90, baseY + 6, baseX * 0.90 + (dirX / dl) * len, baseY + 6 + (dirY / dl) * len, 3, 14 + rng() * 4, 4.8 + rng() * 1.4, 0.65);
+          if (i % 2 === 0) scatterPts.push({ x: baseX, y: baseY, grp: 'leaf' });
+        }
 
-            const gR = fCtx.createLinearGradient(p00[0], p00[1], p01[0], p01[1]);
-            const colEdge = frontFace ? th.ribBgHi : th.ribBgDk;
-            const colMid  = frontFace ? th.ribBgMd : mixRGB(th.ribBgDk, [0, 0, 0], 0.35);
-            gR.addColorStop(0.0, rgbStr(colEdge));
-            gR.addColorStop(0.5, rgbStr(colMid));
-            gR.addColorStop(1.0, rgbStr(colEdge));
+        // 4) NƠ LỤA SATIN KEM MỎNG MỊN — TAI NƠ RỖNG TÂM + ĐUÔI UỐN CHỮ S BẤT ĐỐI XỨNG
+        const drawSilkyRibbon = (centerFn, widthFn, steps, isFront, litBase, alphaBase, glyphSz) => {
+          const leftEdge = [], rightEdge = [];
+          for (let i = 0; i <= steps; i++) {
+            const s = i / steps;
+            const c = centerFn(s);
+            const cPrev = centerFn(Math.max(0, s - 0.02));
+            const cNext = centerFn(Math.min(1, s + 0.02));
+            let tx = cNext.x - cPrev.x, ty = cNext.y - cPrev.y;
+            const tl = Math.hypot(tx, ty) || 1;
+            tx /= tl; ty /= tl;
+            const nx = -ty, ny = tx;
+            const hw = widthFn(s);
+            leftEdge.push({ x: c.x - nx * hw, y: c.y - ny * hw, nx, ny, tx, ty });
+            rightEdge.push({ x: c.x + nx * hw, y: c.y + ny * hw, nx, ny, tx, ty });
+          }
 
-            fCtx.globalAlpha = 0.99;
+          for (let i = 0; i < steps; i++) {
+            const sM = (i + 0.5) / steps;
+            const aL = leftEdge[i], aR = rightEdge[i];
+            const bL = leftEdge[i + 1], bR = rightEdge[i + 1];
+            const p0 = w2b(aL.x, aL.y), p1 = w2b(bL.x, bL.y);
+            const p2 = w2b(bR.x, bR.y), p3 = w2b(aR.x, aR.y);
+
+            const sheen = 0.5 + 0.5 * Math.sin(sM * Math.PI * 1.4 - 0.3);
+            const tipFade = isFront && sM > 0.90 && steps >= 22 ? (1 - sM) / 0.10 : 1;
+            const colEdge = isFront ? mixRGB(th.ribBgMd, th.ribBgHi, 0.72 + 0.28 * sheen) : th.ribBgBack;
+            const colCore = isFront ? mixRGB(th.ribBgBack, th.ribBgHi, 0.45 + 0.35 * sheen) : mixRGB(th.ribBgBack, [0, 0, 0], 0.25);
+
+            fCtx.globalAlpha = alphaBase * tipFade;
             fCtx.beginPath();
-            fCtx.moveTo(p00[0], p00[1]);
-            fCtx.lineTo(p10[0], p10[1]);
-            fCtx.lineTo(p11[0], p11[1]);
-            fCtx.lineTo(p01[0], p01[1]);
+            fCtx.moveTo(p0[0], p0[1]);
+            fCtx.lineTo(p1[0], p1[1]);
+            fCtx.lineTo(p2[0], p2[1]);
+            fCtx.lineTo(p3[0], p3[1]);
             fCtx.closePath();
-            fCtx.fillStyle = gR;
+
+            const g = fCtx.createLinearGradient(p0[0], p0[1], p3[0], p3[1]);
+            g.addColorStop(0.0, rgbStr(colEdge));
+            g.addColorStop(0.5, rgbStr(colCore));
+            g.addColorStop(1.0, rgbStr(colEdge));
+            fCtx.fillStyle = g;
             fCtx.fill();
 
-            const cols = 3, rows = 4;
-            const bandAng = Math.atan2(-(b.y0 + b.y1 - a.y0 - a.y1), b.x0 + b.x1 - a.x0 - a.x1);
-            for (let gr = 0; gr < rows; gr++) {
-              const vf = (gr + 0.5) / rows;
-              const edgeHi = (gr === 0 || gr === rows - 1) ? 0.24 : 0;
-              for (let gc = 0; gc < cols; gc++) {
-                const uf = (gc + 0.5) / cols;
-                const wx = lerp(lerp(a.x0, b.x0, uf), lerp(a.x1, b.x1, uf), vf);
-                const wy = lerp(lerp(a.y0, b.y0, uf), lerp(a.y1, b.y1, uf), vf);
-                const pt = w2b(wx, wy);
-                const sh = clamp(Math.round((baseLit + edgeHi + (rng() - 0.5) * 0.08) * (RIB_SHADES - 1)), 0, RIB_SHADES - 1);
-                stampGlyph(fCtx, atlas.rib, sh, glyphSize, pt[0], pt[1], bandAng, frontFace ? 0.98 : 0.85);
-                if (frontFace && i % 4 === 0 && gr === 1 && gc === 1) scatterPts.push({ x: wx, y: wy, grp: 'rib' });
-              }
+            // Hạt chữ Ý lụa mịn rải dọc sợi satin
+            const rows = 4;
+            const tangAng = Math.atan2(-aL.ty, aL.tx);
+            for (let vr = 0; vr < rows; vr++) {
+              const vf = (vr + 0.5) / rows;
+              const edgeHi = (vr === 0 || vr === rows - 1) ? 0.22 : 0.0;
+              const wx = lerp(lerp(aL.x, bL.x, 0.5), lerp(aR.x, bR.x, 0.5), vf);
+              const wy = lerp(lerp(aL.y, bL.y, 0.5), lerp(aR.y, bR.y, 0.5), vf);
+              const pt = w2b(wx, wy);
+              const sh = clamp(Math.round((litBase + sheen * 0.16 + edgeHi + (rng() - 0.5) * 0.08) * (RIB_SHADES - 1)), 0, RIB_SHADES - 1);
+              stampGlyph(fCtx, atlas.rib, sh, glyphSz, pt[0], pt[1], tangAng, alphaBase * (isFront ? 0.96 : 0.72) * tipFade);
+              if (isFront && i % 5 === 0 && vr === 1) scatterPts.push({ x: wx, y: wy, grp: 'rib' });
             }
           }
         };
 
-        // Hai dải đuôi nơ bản dày rủ hơi cong xòe ra hai bên xuống sát mép dưới giấy gói
+        // Hai dải đuôi nơ chữ S thon dài rủ tự nhiên (bất đối xứng giống thật!)
+        drawSilkyRibbon(
+          (s) => ({
+            x: -5 - s * 36 - Math.sin(s * Math.PI * 1.45) * 8.5,
+            y: WAIST_Y - 5 - s * 114,
+          }),
+          (s) => lerp(5.8, 10.5, Math.pow(s, 0.78)),
+          26, true, 0.46, 0.88, 6.2
+        );
+        drawSilkyRibbon(
+          (s) => ({
+            x: 5 + s * 28 + Math.sin(s * Math.PI * 1.3 + 0.45) * 7.5,
+            y: WAIST_Y - 5 - s * 110,
+          }),
+          (s) => lerp(5.8, 10.2, Math.pow(s, 0.80)),
+          26, true, 0.48, 0.88, 6.2
+        );
+
+        // Đai quấn gọn ngang eo
+        drawSilkyRibbon(
+          (s) => ({ x: lerp(-24, 24, s), y: WAIST_Y + Math.sin(s * Math.PI) * 1.5 }),
+          () => 5.5,
+          12, true, 0.52, 0.90, 5.8
+        );
+
+        // Hai tai nơ mềm thu nhọn vào nút thắt, hở tâm tối phía trong giống video gốc
         [-1, 1].forEach((side) => {
-          const tailS = [];
-          const steps = 18;
-          for (let i = 0; i <= steps; i++) {
-            const t = i / steps;
-            const cx = side * (8 + t * 44 + Math.sin(t * Math.PI * 1.1) * 5.0);
-            const cy = WAIST_Y - 6 - t * 112;
-            const hw = lerp(9.5, 16.5, t);
-            tailS.push({ x0: cx - hw, y0: cy - side * 1.8, x1: cx + hw, y1: cy + side * 1.8 });
-          }
-          drawRibBand(tailS, true, 0.54, 8.8);
+          // Mặt trong vòng nơ tối nhẹ
+          drawSilkyRibbon(
+            (s) => {
+              const t = lerp(0.50, 1.0, s);
+              const out = Math.sin(t * Math.PI);
+              return {
+                x: side * (3 + 74 * Math.pow(out, 0.82)),
+                y: WAIST_Y + 3 + Math.sin(t * Math.PI * 2 - 0.14) * (5 + 17 * out),
+              };
+            },
+            (s) => 4.2 + 5.6 * Math.sin(lerp(0.50, 1.0, s) * Math.PI),
+            18, false, 0.18, 0.76, 5.4
+          );
+
+          // Mặt ngoài vòng nơ uốn cong mềm ánh kem sáng
+          drawSilkyRibbon(
+            (s) => {
+              const t = lerp(0.0, 0.54, s);
+              const out = Math.sin(t * Math.PI);
+              return {
+                x: side * (3 + 76 * Math.pow(out, 0.82)),
+                y: WAIST_Y + 4 + Math.sin(t * Math.PI * 2 - 0.14) * (5 + 18 * out),
+              };
+            },
+            (s) => 4.5 + 7.2 * Math.sin(lerp(0.0, 0.54, s) * Math.PI),
+            18, true, 0.58, 0.92, 6.2
+          );
         });
 
-        // Đai quấn ngang eo
-        const waistS = [];
-        for (let i = 0; i <= 10; i++) {
-          const u = lerp(-1, 1, i / 10);
-          waistS.push({ x0: u * 29, y0: WAIST_Y - 7, x1: u * 29, y1: WAIST_Y + 7 });
-        }
-        drawRibBand(waistS, true, 0.62, 8.4);
-
-        // Hai tai nơ phồng bản dày (vẽ nửa sau tối -> nửa trước kem sáng chồng lên!)
-        [-1, 1].forEach((side) => {
-          const sampleLoop = (s) => {
-            const lobe = Math.sin(s * 0.5);
-            const cx = side * (8 + 86 * Math.pow(lobe, 0.78));
-            const cy = WAIST_Y + 2 + Math.sin(s) * (10 + 18 * lobe) + lobe * 4;
-            const hw = 7.5 + 10.5 * lobe;
-            return { x0: cx, y0: cy - hw, x1: cx, y1: cy + hw };
-          };
-          const backS = [];
-          for (let i = 0; i <= 12; i++) backS.push(sampleLoop(lerp(Math.PI, Math.PI * 2, i / 12)));
-          drawRibBand(backS, false, 0.24, 7.8);
-
-          const frontS = [];
-          for (let i = 0; i <= 12; i++) frontS.push(sampleLoop(lerp(0, Math.PI, i / 12)));
-          drawRibBand(frontS, true, 0.64, 9.0);
-        });
-
-        // Nút thắt phồng chính giữa nơ kem sáng rực
-        const kPt = w2b(0, WAIST_Y);
-        const kG = fCtx.createRadialGradient(kPt[0], kPt[1], 4, kPt[0], kPt[1], 34);
-        kG.addColorStop(0.0, rgbStr(th.ribHi, 0.96));
-        kG.addColorStop(0.55, rgbStr(th.ribBgHi, 0.90));
-        kG.addColorStop(1.0, rgbStr(th.ribBgMd, 0.0));
+        // Nút thắt phồng nhỏ gọn chính giữa
+        const kPt = w2b(0, WAIST_Y + 1);
+        const kG = fCtx.createRadialGradient(kPt[0], kPt[1], 2, kPt[0], kPt[1], 22);
+        kG.addColorStop(0.0, rgbStr(th.ribHi, 0.92));
+        kG.addColorStop(0.6, rgbStr(th.ribBgHi, 0.72));
+        kG.addColorStop(1.0, 'rgba(0,0,0,0)');
         fCtx.globalAlpha = 1;
         fCtx.fillStyle = kG;
         fCtx.beginPath();
-        fCtx.arc(kPt[0], kPt[1], 34, 0, Math.PI * 2);
+        fCtx.arc(kPt[0], kPt[1], 22, 0, Math.PI * 2);
         fCtx.fill();
 
-        for (let r = -3; r <= 3; r++) {
-          for (let c = -3; c <= 3; c++) {
-            const dist = Math.hypot(c, r) / 4.2;
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const dist = Math.hypot(c, r) / 3.0;
             if (dist > 1.05) continue;
-            const pt = w2b(c * 4.4, WAIST_Y + r * 3.8);
-            const sh = clamp(Math.round((0.72 + 0.28 * (1 - dist * 0.6)) * (RIB_SHADES - 1)), 0, RIB_SHADES - 1);
-            stampGlyph(fCtx, atlas.rib, sh, 9.6, pt[0], pt[1], 0, 0.98);
+            const pt = w2b(c * 4.2, WAIST_Y + 1 + r * 3.8);
+            stampGlyph(fCtx, atlas.rib, RIB_SHADES - 1 - Math.round(dist * 2), 6.8, pt[0], pt[1], 0, 0.94);
           }
         }
 
@@ -1019,81 +1098,121 @@
       }
 
       // ================================================================
-      // 7. CÁNH HOA HỒNG RƠI ĐẶC SÁNG HAI BÊN
+      // 7. MẪU CÁNH HOA RƠI UỐN CONG TỰ NHIÊN (THAY HẲN HẠT BẦU DỤC BÓNG)
       // ================================================================
+      function bakeSinglePetalSprite(seed, isSoft) {
+        const sz = 64;
+        const c = document.createElement('canvas');
+        c.width = sz; c.height = sz;
+        const ctx = c.getContext('2d');
+        const th = THEMES[CONFIG.THEME];
+        const rng = createRng(seed);
+
+        const cx = sz * 0.5, cy = sz * 0.52;
+        const wMax = 15 + rng() * 5;
+        const hMax = 21 + rng() * 6;
+        const skew = (rng() - 0.5) * 6;
+
+        ctx.save();
+        if (isSoft) ctx.filter = 'blur(2.2px)';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + hMax * 0.45);
+        ctx.bezierCurveTo(cx - wMax * 1.1, cy + hMax * 0.1, cx - wMax * 1.05 + skew, cy - hMax * 0.55, cx - wMax * 0.28 + skew, cy - hMax * 0.48);
+        ctx.quadraticCurveTo(cx + skew * 0.6, cy - hMax * 0.34, cx + wMax * 0.30 + skew, cy - hMax * 0.50);
+        ctx.bezierCurveTo(cx + wMax * 1.08 + skew, cy - hMax * 0.52, cx + wMax * 1.05, cy + hMax * 0.12, cx, cy + hMax * 0.45);
+        ctx.closePath();
+
+        const g = ctx.createLinearGradient(cx, cy + hMax * 0.45, cx + skew, cy - hMax * 0.5);
+        g.addColorStop(0.0, rgbStr(th.bgDeep));
+        g.addColorStop(0.45, rgbStr(th.bgCore));
+        g.addColorStop(0.88, rgbStr(th.bgMid));
+        g.addColorStop(1.0, rgbStr(th.bgTip));
+        ctx.fillStyle = g;
+        ctx.fill();
+
+        if (!isSoft) {
+          for (let vi = 0; vi < 3; vi++) {
+            const v = 0.25 + vi * 0.28;
+            const cols = vi === 1 ? 3 : 2;
+            for (let ui = 0; ui < cols; ui++) {
+              const u = cols === 1 ? 0 : (ui / (cols - 1)) * 2 - 1;
+              const px = cx + skew * v + u * wMax * 0.42 * (0.6 + 0.4 * Math.sin(v * Math.PI));
+              const py = cy + hMax * (0.40 - v * 0.80);
+              const sh = clamp(Math.round((0.42 + v * 0.48) * (ROSE_SHADES - 1)), 0, ROSE_SHADES - 1);
+              stampGlyph(ctx, atlas.rose, sh, 6.2, px, py, (rng() - 0.5) * 0.5, 0.85);
+            }
+          }
+        }
+        ctx.restore();
+        return c;
+      }
+
       function buildFloatingPetals() {
         const rng = createRng(9911);
-        const petals = [];
+        const list = [];
         for (let i = 0; i < 16; i++) {
           const side = i % 2 === 0 ? -1 : 1;
-          petals.push({
-            baseX: side * (172 + rng() * 76),
-            baseY: -200 + rng() * 420,
+          list.push({
+            baseX: side * (162 + rng() * 78),
+            baseY: -180 + rng() * 410,
             z: -70 + rng() * 140,
-            speedY: 16 + rng() * 20,
+            speedY: 14 + rng() * 18,
             driftX: side * (6 + rng() * 10),
-            freq: 0.6 + rng() * 0.8,
+            freq: 0.55 + rng() * 0.7,
             phase: rng() * Math.PI * 2,
-            scale: 0.72 + rng() * 0.56,
-            soft: i < 4,
+            scale: 0.62 + rng() * 0.52,
+            spriteIdx: i % 4,
+            soft: i < 5,
           });
         }
-        return petals;
+        return list;
       }
 
       // ================================================================
-      // 8. NỘI DUNG CODE CUỘN PHÍA DƯỚI (KHÔNG CHỨA DÒNG CHỮ ĐÃ XÓA)
+      // 8. NỘI DUNG CODE CUỘN PHÍA DƯỚI (GIỐNG VIDEO, ĐÃ BỎ @kinet.dev)
       // ================================================================
       const TERMINAL_LINES = [
         { t: '# Bouquet Config', c: 'com' },
         { t: `RECIPIENT_NAME = "${CONFIG.TAG_TEXT}"`, c: 'var' },
-        { t: `SURFACE_CHAR   = "${CONFIG.SURFACE_CHAR}"   # Single glyph HiDPI mode`, c: 'acc' },
+        { t: `SURFACE_CHAR   = "${CONFIG.SURFACE_CHAR}"   # Single glyph velvet silk`, c: 'acc' },
         { t: `AUDIO_SRC      = "${CONFIG.AUDIO_SRC}"`, c: 'str' },
         { t: `ACCENT_THEME   = "${CONFIG.THEME}"`, c: 'var' },
         { t: '', c: 'dim' },
         { t: '# Exact 68/32 Vertical Layout', c: 'com' },
-        { t: 'WIDTH       = 1080', c: 'dim' },
-        { t: 'HEIGHT      = 1920', c: 'dim' },
-        { t: 'DURATION    = 15.0', c: 'dim' },
         { t: 'TOP_RATIO   = 0.68', c: 'acc' },
+        { t: 'WAIST_Y     = -78.0   # slender hourglass neck', c: 'dim' },
+        { t: 'DURATION    = 15.0', c: 'dim' },
         { t: '', c: 'dim' },
-        { t: '# High-Detail Pre-Baked Palette', c: 'com' },
+        { t: '# Natural Shading Palette', c: 'com' },
         { t: 'THEMES = {', c: 'dim' },
         { t: '  "pink": {', c: 'acc' },
-        { t: '    "petal_bg": rgb(158,  22,  82),  # rich velvet fill', c: 'dim' },
-        { t: '    "core":     rgb(236,  52, 128),  # neon magenta', c: 'dim' },
-        { t: '    "mid":      rgb(255, 146, 198),  # blush sakura', c: 'dim' },
-        { t: '    "outer":    rgb(255, 236, 248),  # luminous lip', c: 'dim' },
-        { t: '    "wrap_hi":  rgb(248, 238, 244),  # pearl pleat crest', c: 'dim' },
-        { t: '    "rib_hi":   rgb(255, 244, 234),  # cream satin bow', c: 'dim' },
-        { t: '  },', c: 'dim' },
-        { t: '  "white": {', c: 'var' },
-        { t: '    "core":     rgb(224, 210, 218),', c: 'dim' },
-        { t: '    "mid":      rgb(246, 238, 242),', c: 'dim' },
-        { t: '    "outer":    rgb(255, 250, 252),', c: 'dim' },
-        { t: '    "wrap_hi":  rgb(236, 222, 214),', c: 'dim' },
-        { t: '    "wrap_lo":  rgb(178, 162, 156),', c: 'dim' },
+        { t: '    "bg_deep":  rgb( 26,   2,  14),  # dark velvet crevice', c: 'dim' },
+        { t: '    "bg_core":  rgb(186,  26,  94),  # berry rose center', c: 'dim' },
+        { t: '    "bg_mid":   rgb(222,  92, 152),  # blush petal face', c: 'dim' },
+        { t: '    "bg_tip":   rgb(242, 168, 206),  # soft sakura lip', c: 'dim' },
+        { t: '    "wrap_hi":  rgb(238, 230, 236),  # crushed pearl paper', c: 'dim' },
+        { t: '    "rib_hi":   rgb(252, 242, 232),  # delicate cream satin', c: 'dim' },
         { t: '  },', c: 'dim' },
         { t: '}', c: 'dim' },
         { t: '', c: 'dim' },
-        { t: '# Bouquet Architecture', c: 'com' },
-        { t: 'ROSE_COUNT     = 12    # dense overlapping dome', c: 'var' },
-        { t: 'PETAL_STRIPS   = 3     # curved 3D depth-sorted bands', c: 'acc' },
-        { t: 'LEAF_LAYERS    = 2     # back + front emerald collar', c: 'dim' },
-        { t: 'PAPER_PLEATS   = 16    # pearl-silver cone + skirt', c: 'dim' },
-        { t: 'RIBBON_STYLE   = "plush_cream_satin_2sided"', c: 'str' },
+        { t: '# Organic Procedural Geometry', c: 'com' },
+        { t: 'ROSE_BLOOMS    = 12    # whole-petal normal lighting', c: 'var' },
+        { t: 'PETAL_SHADOW   = True  # soft ambient occlusion', c: 'acc' },
+        { t: 'LEAF_SPRIGS    = 44    # curved U-shaped collar', c: 'dim' },
+        { t: 'PAPER_CRINKLE  = "multi_harmonic_continuous_mesh"', c: 'str' },
+        { t: 'RIBBON_TAILS   = "asymmetric_s_curve_satin"', c: 'str' },
         { t: '', c: 'dim' },
         { t: '# Timeline Sequence', c: 'com' },
         { t: 't=0.0..1.8s : Macro hero rose pull-back', c: 'str' },
-        { t: 't=0.7..2.0s : Particle dust assemble into bouquet', c: 'str' },
-        { t: 't=1.7..2.4s : Slanted hanging tag fade-in', c: 'var' },
-        { t: 't=2.2..9.5s : Sequential bloom of 11 roses', c: 'acc' },
-        { t: 't=9.5..15s  : Luminous magenta radiance & glint', c: 'acc' },
+        { t: 't=0.6..2.0s : Glyph dust gathers into bouquet', c: 'str' },
+        { t: 't=1.6..2.3s : Hanging gift tag fades in', c: 'var' },
+        { t: 't=2.2..9.2s : Sequential unfolding of 11 roses', c: 'acc' },
+        { t: 't=9.2..15s  : Soft magenta aura radiance', c: 'acc' },
         { t: 'return renderFrame(ctx, backAura, elapsed);', c: 'var' },
       ];
 
       // ================================================================
-      // 9. KHỞI TẠO & NƯỚNG TOÀN BỘ TÀI NGUYÊN HIDPI
+      // 9. KHỞI TẠO & NƯỚNG TÀI NGUYÊN HIDPI
       // ================================================================
       const viewport = document.getElementById('viewport');
       const canvas = document.getElementById('scene');
@@ -1102,16 +1221,20 @@
       let bakedRoses = [];
       let bakedBud = null;
       let bakedBody = null;
+      let petalSprites = [];
+      let softPetalSprites = [];
       const floatingPetals = buildFloatingPetals();
 
       function bakeAll() {
         buildAtlas();
         bakedRoses = ROSE_SPECS.map((sp, i) => ({
           spec: sp,
-          canvas: bakeRoseSprite(sp, 100 + i * 37, sp.hero ? 680 : 320, false),
+          canvas: bakeRoseSprite(sp, 100 + i * 41, sp.hero ? 640 : 280, false),
         }));
-        bakedBud = bakeRoseSprite(ROSE_SPECS[0], 777, 240, true);
+        bakedBud = bakeRoseSprite(ROSE_SPECS[0], 777, 220, true);
         bakedBody = bakeBouquetBody();
+        petalSprites = [0, 1, 2, 3].map((k) => bakeSinglePetalSprite(900 + k * 77, false));
+        softPetalSprites = [0, 1, 2, 3].map((k) => bakeSinglePetalSprite(900 + k * 77, true));
       }
 
       let cssW = 540, cssH = 960, dpr = 2;
@@ -1128,7 +1251,7 @@
       bakeAll();
 
       // ================================================================
-      // 10. VÒNG LẶP RENDER 60 FPS (MƯỢT & SẮC NÉT TRÊN ANDROID CHROME)
+      // 10. VÒNG LẶP RENDER 60 FPS
       // ================================================================
       let startTime = performance.now();
       let paused = false;
@@ -1143,17 +1266,17 @@
         const botH = cssH - stageH;
         const th = THEMES[CONFIG.THEME];
 
-        // Tự căn tỷ lệ để vừa đẹp trên mọi điện thoại dọc (kể cả 9:20)
-        const baseScale = Math.min(cssW / 445, stageH / 520);
-        const macroScale = (cssW * 0.43) / 73;
-        const zoomP = easeInOutCubic(smoothstep(0.0, 1.90, t));
+        // Tự căn gọn theo màn hình dọc 9:20 / 9:16
+        const baseScale = Math.min(cssW / 405, stageH / 468);
+        const macroScale = (cssW * 0.44) / 54;
+        const zoomP = easeInOutCubic(smoothstep(0.0, 1.85, t));
         const curScale = lerp(macroScale, baseScale, zoomP);
 
-        const sway = Math.sin(t * 0.55) * 0.022 * zoomP;
-        const breath = 1.0 + Math.sin(t * 1.1) * 0.010 * zoomP;
-        const targetY = lerp(56, -8, zoomP);
+        const sway = Math.sin(t * 0.55) * 0.018 * zoomP;
+        const breath = 1.0 + Math.sin(t * 1.1) * 0.008 * zoomP;
+        const targetY = lerp(138, 12, zoomP);
         const cx = cssW * 0.5;
-        const cy = stageH * lerp(0.49, 0.51, zoomP);
+        const cy = stageH * lerp(0.49, 0.50, zoomP);
 
         const toScreen = (wx, wy) => {
           const rx = wx * Math.cos(sway) - (wy - targetY) * Math.sin(sway);
@@ -1176,39 +1299,39 @@
         ctx.rect(0, 0, cssW, stageH);
         ctx.clip();
 
-        // Hào quang hồng magenta rực rỡ phía sau vòm hoa
+        // Hào quang hồng dịu phía sau bó hoa
         const finaleBoost = smoothstep(8.2, 13.5, t);
-        const auraCenter = toScreen(0, lerp(56, 76, zoomP));
-        const auraR = Math.min(cssW, stageH) * lerp(0.56, 0.68 + 0.14 * finaleBoost, zoomP);
-        const auraAlpha = lerp(0.48, 0.50 + 0.24 * finaleBoost, zoomP) + 0.04 * Math.sin(t * 2.0);
+        const auraCenter = toScreen(0, lerp(138, 118, zoomP));
+        const auraR = Math.min(cssW, stageH) * lerp(0.56, 0.64 + 0.14 * finaleBoost, zoomP);
+        const auraAlpha = lerp(0.46, 0.44 + 0.24 * finaleBoost, zoomP) + 0.03 * Math.sin(t * 2.0);
         const bgGrad = ctx.createRadialGradient(auraCenter.x, auraCenter.y, auraR * 0.06, auraCenter.x, auraCenter.y, auraR);
         bgGrad.addColorStop(0.0, rgbStr(th.aura, clamp(auraAlpha * 0.85, 0, 0.72)));
-        bgGrad.addColorStop(0.48, rgbStr(th.aura, clamp(auraAlpha * 0.34, 0, 0.36)));
-        bgGrad.addColorStop(0.78, rgbStr(th.auraLo, clamp(auraAlpha * 0.14, 0, 0.18)));
+        bgGrad.addColorStop(0.50, rgbStr(th.aura, clamp(auraAlpha * 0.30, 0, 0.32)));
+        bgGrad.addColorStop(0.80, rgbStr(th.auraLo, clamp(auraAlpha * 0.12, 0, 0.16)));
         bgGrad.addColorStop(1.0, 'rgba(0,0,0,0)');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, cssW, stageH);
 
-        // Chuyển động tụ hạt giấy gói / lá / nơ từ 0.7s -> 2.05s
-        const bodyFade = smoothstep(1.15, 2.05, t);
+        // Chuyển động tụ hạt giấy gói / lá / nơ từ 0.55s -> 2.0s
+        const bodyFade = smoothstep(1.10, 2.00, t);
         const dustP = smoothstep(0.55, 1.95, t);
         if (dustP > 0.01 && bodyFade < 0.99) {
           const scatter = 1 - easeOutCubic(dustP);
           const dAlpha = (1 - bodyFade * 0.85) * smoothstep(0.55, 0.95, t);
           for (let i = 0; i < bakedBody.scatterPts.length; i++) {
             const pt = bakedBody.scatterPts[i];
-            const ang = i * 2.39996 + scatter * 2.4;
-            const dist = scatter * (90 + (i % 7) * 28);
+            const ang = i * GOLDEN_ANGLE + scatter * 2.2;
+            const dist = scatter * (85 + (i % 7) * 26);
             const wx = pt.x + Math.cos(ang) * dist;
-            const wy = pt.y + Math.sin(ang) * dist * 0.75 - scatter * 35;
+            const wy = pt.y + Math.sin(ang) * dist * 0.72 - scatter * 32;
             const sc = toScreen(wx, wy);
             const grp = pt.grp === 'leaf' ? atlas.leaf : pt.grp === 'rib' ? atlas.rib : atlas.wrap;
-            stampGlyph(ctx, grp, grp.length - 2, Math.max(4.5, 6.2 * sc.s), sc.x, sc.y, scatter * 1.6, dAlpha * 0.88);
+            stampGlyph(ctx, grp, grp.length - 2, Math.max(4.4, 5.8 * sc.s), sc.x, sc.y, scatter * 1.4, dAlpha * 0.85);
           }
           ctx.globalAlpha = 1;
         }
 
-        // Lớp lá phía sau
+        // Lớp cành lá phía sau
         if (bodyFade > 0.01) {
           const orig = toScreen(0, 0);
           const k = orig.s / BODY_SCALE;
@@ -1220,24 +1343,23 @@
           ctx.restore();
         }
 
-        // Vẽ 12 bông hồng theo đúng thứ tự chiều sâu Z (bông xa trước -> bông hero trung tâm cuối)
+        // Vẽ 12 bông hồng theo thứ tự chiều sâu Z (bông xa trước -> bông trước mặt cuối)
         const roseOrder = bakedRoses.slice().sort((a, b) => a.spec.z - b.spec.z);
         for (let i = 0; i < roseOrder.length; i++) {
           const { spec, canvas: rCanvas } = roseOrder[i];
           if (!spec.hero && t < spec.spawn) continue;
 
           const rawB = spec.hero ? 1 : clamp((t - spec.spawn) / spec.dur, 0, 1);
-          const scaleIn = spec.hero ? 1 : clamp(easeOutBack(clamp(rawB * 1.25, 0, 1)), 0.05, 1.05);
-          const unfold = spec.hero ? 1 : smoothstep(0.18, 0.96, rawB);
+          const scaleIn = spec.hero ? 1 : clamp(easeOutBack(clamp(rawB * 1.24, 0, 1)), 0.05, 1.04);
+          const unfold = spec.hero ? 1 : smoothstep(0.16, 0.96, rawB);
           const p = toScreen(spec.x, spec.y);
-          const drawSize = (spec.r * 2.52) * p.s * scaleIn;
+          const drawSize = (spec.r * 2.58) * p.s * scaleIn;
 
           if (!spec.hero && unfold < 0.98) {
-            // Nụ hồng sẫm nhỏ bung xoay sang bông hồng đầy cánh
-            const budSz = drawSize * lerp(0.76, 1.02, unfold);
+            const budSz = drawSize * lerp(0.74, 1.02, unfold);
             ctx.save();
             ctx.translate(p.x, p.y);
-            ctx.rotate(-sway + (1 - unfold) * -0.45);
+            ctx.rotate(-sway + (1 - unfold) * -0.35);
             ctx.globalAlpha = (1 - unfold * 0.72) * smoothstep(0.0, 0.25, rawB);
             ctx.drawImage(bakedBud, -budSz * 0.5, -budSz * 0.5, budSz, budSz);
             ctx.restore();
@@ -1245,14 +1367,14 @@
 
           ctx.save();
           ctx.translate(p.x, p.y);
-          ctx.rotate(-sway + (spec.hero ? 0 : (1 - unfold) * -0.25));
+          ctx.rotate(-sway + (spec.hero ? 0 : (1 - unfold) * -0.18));
           ctx.globalAlpha = spec.hero ? 1.0 : unfold;
           ctx.drawImage(rCanvas, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
           ctx.restore();
         }
         ctx.globalAlpha = 1;
 
-        // Lớp TRƯỚC (đệm lá xanh rêu dày đặc + giấy gói xếp ly + nơ satin kem phồng + 2 dải rủ)
+        // Lớp TRƯỚC (cổ giấy chữ V cao + chân váy + lá chữ U + nơ lụa kem uốn chữ S)
         if (bodyFade > 0.01) {
           const orig = toScreen(0, 0);
           const k = orig.s / BODY_SCALE;
@@ -1263,35 +1385,40 @@
           ctx.drawImage(bakedBody.cFront, -BODY_CX * k, -BODY_CY * k, BODY_W * k, BODY_H * k);
           ctx.restore();
 
-          // Tia sáng chữ thập rực rỡ ngay tâm nút thắt nơ (như ảnh toàn bó gốc!)
-          const knot = toScreen(0, WAIST_Y);
-          const pulse = 0.78 + 0.22 * Math.sin(t * 2.4) + 0.18 * finaleBoost;
-          const starR = 40 * knot.s * pulse;
+          // Tia sao mềm dịu ngay nút thắt nơ (không chói cứng)
+          const knot = toScreen(0, WAIST_Y + 1);
+          const pulse = 0.76 + 0.24 * Math.sin(t * 2.2) + 0.14 * finaleBoost;
+          const starR = 30 * knot.s * pulse;
           ctx.save();
           ctx.translate(knot.x, knot.y);
-          ctx.globalAlpha = bodyFade * clamp(0.82 * pulse, 0, 1);
+          ctx.globalAlpha = bodyFade * clamp(0.76 * pulse, 0, 0.92);
 
-          const kGlow = ctx.createRadialGradient(0, 0, 0, 0, 0, starR * 0.65);
-          kGlow.addColorStop(0.0, rgbStr(th.sparkle, 0.92));
-          kGlow.addColorStop(0.35, rgbStr(th.sparkle, 0.34));
+          const kGlow = ctx.createRadialGradient(0, 0, 0, 0, 0, starR * 0.72);
+          kGlow.addColorStop(0.0, rgbStr(th.sparkle, 0.86));
+          kGlow.addColorStop(0.4, rgbStr(th.sparkle, 0.26));
           kGlow.addColorStop(1.0, 'rgba(0,0,0,0)');
           ctx.fillStyle = kGlow;
           ctx.beginPath();
-          ctx.arc(0, 0, starR * 0.65, 0, Math.PI * 2);
+          ctx.arc(0, 0, starR * 0.72, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.strokeStyle = rgbStr(th.sparkle, 0.88);
-          ctx.lineWidth = Math.max(1.0, 1.8 * knot.s);
+          const hGrad = ctx.createLinearGradient(-starR, 0, starR, 0);
+          hGrad.addColorStop(0, 'rgba(255,248,240,0)');
+          hGrad.addColorStop(0.5, rgbStr(th.sparkle, 0.78));
+          hGrad.addColorStop(1, 'rgba(255,248,240,0)');
+          ctx.strokeStyle = hGrad;
+          ctx.lineWidth = Math.max(0.8, 1.3 * knot.s);
           ctx.beginPath();
           ctx.moveTo(-starR, 0); ctx.lineTo(starR, 0);
-          ctx.moveTo(0, -starR * 0.9); ctx.lineTo(0, starR * 0.9);
           ctx.stroke();
 
-          ctx.lineWidth = Math.max(0.6, 1.1 * knot.s);
-          const dr = starR * 0.45;
+          const vGrad = ctx.createLinearGradient(0, -starR * 0.85, 0, starR * 0.85);
+          vGrad.addColorStop(0, 'rgba(255,248,240,0)');
+          vGrad.addColorStop(0.5, rgbStr(th.sparkle, 0.74));
+          vGrad.addColorStop(1, 'rgba(255,248,240,0)');
+          ctx.strokeStyle = vGrad;
           ctx.beginPath();
-          ctx.moveTo(-dr, -dr); ctx.lineTo(dr, dr);
-          ctx.moveTo(-dr, dr);  ctx.lineTo(dr, -dr);
+          ctx.moveTo(0, -starR * 0.85); ctx.lineTo(0, starR * 0.85);
           ctx.stroke();
           ctx.restore();
         }
@@ -1302,8 +1429,8 @@
           drawHangingTag(ctx, toScreen, t, tagAppear, th);
         }
 
-        // Cánh hoa hồng sáng đặc rơi nhẹ hai bên
-        drawFloatingPetals(ctx, toScreen, t, cssW, stageH, th);
+        // Cánh hoa hồng cong tự nhiên rơi hai bên
+        drawFloatingPetals(ctx, toScreen, t, cssW, stageH);
 
         ctx.restore();
 
@@ -1315,38 +1442,36 @@
         requestAnimationFrame(render);
       }
 
-      // Thẻ treo "for my destiny" bo góc gọn, dây mảnh cong nối từ nút thắt nơ
+      // Thẻ treo "for my destiny" nhỏ gọn, dây mảnh cong tự nhiên từ dưới vòng nơ
       function drawHangingTag(ctx, toScreen, t, appear, th) {
-        const tagSway = Math.sin(t * 1.45) * 0.025;
+        const tagSway = Math.sin(t * 1.35) * 0.022;
         const pStart = toScreen(14, WAIST_Y - 4);
-        const pCtrl  = toScreen(42, WAIST_Y - 16);
-        const pHole  = toScreen(56, WAIST_Y - 38);
+        const pCtrl  = toScreen(38, WAIST_Y - 12);
+        const pHole  = toScreen(50, WAIST_Y - 30);
 
         ctx.save();
         ctx.globalAlpha = appear;
 
-        // Dây trắng mảnh nối nút thắt nơ -> lỗ khoen thẻ
-        ctx.strokeStyle = rgbStr(th.ribHi, 0.85);
-        ctx.lineWidth = Math.max(0.9, 1.15 * pHole.s);
+        ctx.strokeStyle = rgbStr(th.ribHi, 0.78);
+        ctx.lineWidth = Math.max(0.8, 1.0 * pHole.s);
         ctx.beginPath();
         ctx.moveTo(pStart.x, pStart.y);
         ctx.quadraticCurveTo(pCtrl.x, pCtrl.y, pHole.x, pHole.y);
         ctx.stroke();
 
-        const tagH = 26 * pHole.s;
-        const fontSize = Math.max(8.5, 10.6 * pHole.s);
+        const tagH = 23 * pHole.s;
+        const fontSize = Math.max(8.0, 9.8 * pHole.s);
         ctx.font = `500 ${fontSize}px 'Consolas', 'Courier New', monospace`;
         const textW = ctx.measureText(CONFIG.TAG_TEXT).width;
         const padLeft = tagH * 0.68;
         const padRight = tagH * 0.36;
-        const tagW = Math.max(88 * pHole.s, padLeft + textW + padRight);
+        const tagW = Math.max(82 * pHole.s, padLeft + textW + padRight);
         const rr = tagH * 0.14;
 
         ctx.translate(pHole.x, pHole.y);
-        ctx.rotate(0.40 + tagSway);
+        ctx.rotate(0.42 + tagSway);
 
-        // Nền tối bo góc + viền sáng sắc nét kiểu thẻ treo trong video
-        ctx.fillStyle = 'rgba(14, 10, 16, 0.90)';
+        ctx.fillStyle = 'rgba(12, 9, 14, 0.88)';
         ctx.beginPath();
         ctx.moveTo(rr, -tagH * 0.5);
         ctx.lineTo(tagW - rr, -tagH * 0.5);
@@ -1360,70 +1485,53 @@
         ctx.closePath();
         ctx.fill();
 
-        ctx.strokeStyle = rgbStr(th.ribHi, 0.88);
-        ctx.lineWidth = Math.max(0.9, 1.1 * pHole.s);
+        ctx.strokeStyle = rgbStr(th.ribHi, 0.84);
+        ctx.lineWidth = Math.max(0.8, 0.95 * pHole.s);
         ctx.stroke();
 
-        ctx.strokeStyle = rgbStr(th.wrapMid, 0.38);
-        ctx.lineWidth = Math.max(0.5, 0.7 * pHole.s);
-        ctx.strokeRect(rr * 0.8, -tagH * 0.5 + rr * 0.8, tagW - rr * 1.6, tagH - rr * 1.6);
+        ctx.strokeStyle = rgbStr(th.wrapMid, 0.32);
+        ctx.lineWidth = Math.max(0.45, 0.6 * pHole.s);
+        ctx.strokeRect(rr * 0.85, -tagH * 0.5 + rr * 0.85, tagW - rr * 1.7, tagH - rr * 1.7);
 
-        // Lỗ khoen nhỏ bên trái thẻ
-        ctx.strokeStyle = rgbStr(th.ribHi, 0.95);
-        ctx.lineWidth = Math.max(0.9, 1.15 * pHole.s);
+        ctx.strokeStyle = rgbStr(th.ribHi, 0.92);
+        ctx.lineWidth = Math.max(0.8, 1.0 * pHole.s);
         ctx.beginPath();
         ctx.arc(tagH * 0.30, 0, tagH * 0.13, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Chữ "for my destiny"
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = rgbStr(th.text, 0.98);
+        ctx.fillStyle = rgbStr(th.text, 0.96);
         ctx.fillText(CONFIG.TAG_TEXT, padLeft, 0.5);
 
         ctx.restore();
       }
 
-      // Cánh hoa hồng sáng đặc rơi nhẹ hai bên (nền hồng + chữ Ý)
-      function drawFloatingPetals(ctx, toScreen, t, cssW, stageH, th) {
+      // Cánh hoa hồng rơi cong 3D hai bên (dùng mẫu sprite cong khuyết nhẹ + lật 3D)
+      function drawFloatingPetals(ctx, toScreen, t, cssW, stageH) {
         for (let i = 0; i < floatingPetals.length; i++) {
           const fp = floatingPetals[i];
-          const wy = ((fp.baseY + 240 - t * fp.speedY) % 480 + 480) % 480 - 240;
+          const wy = ((fp.baseY + 230 - t * fp.speedY) % 460 + 460) % 460 - 230;
           const wx = fp.baseX + Math.sin(t * fp.freq + fp.phase) * fp.driftX;
           const p = toScreen(wx, wy);
-          if (p.x < -40 || p.x > cssW + 40 || p.y < -40 || p.y > stageH + 40) continue;
+          if (p.x < -42 || p.x > cssW + 42 || p.y < -42 || p.y > stageH + 42) continue;
 
-          const rot = t * (0.45 + (i % 3) * 0.16) + fp.phase;
-          const rx = Math.max(4, 10.5 * fp.scale * p.s);
-          const ry = Math.max(5.5, 14.5 * fp.scale * p.s);
+          const rot = t * (0.40 + (i % 3) * 0.16) + fp.phase;
+          const flipX = 0.52 + 0.48 * Math.abs(Math.cos(t * 0.72 + fp.phase));
+          const drawW = 24 * fp.scale * p.s * flipX;
+          const drawH = 24 * fp.scale * p.s;
+          const sp = fp.soft ? softPetalSprites[fp.spriteIdx] : petalSprites[fp.spriteIdx];
 
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(rot);
-          ctx.globalAlpha = fp.soft ? 0.42 : 0.88;
-
-          const g = ctx.createRadialGradient(0, -ry * 0.2, 1, 0, 0, ry * 1.4);
-          g.addColorStop(0.0, rgbStr(th.mid, 0.92));
-          g.addColorStop(0.55, rgbStr(th.petalBgCore, 0.72));
-          g.addColorStop(1.0, 'rgba(0,0,0,0)');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (!fp.soft) {
-            const gPx = Math.max(4.5, 6.4 * fp.scale * p.s);
-            stampGlyph(ctx, atlas.rose, ROSE_SHADES - 2, gPx, 0, -ry * 0.35, 0, 0.95);
-            stampGlyph(ctx, atlas.rose, ROSE_SHADES - 4, gPx * 0.9, -rx * 0.35, ry * 0.1, 0.3, 0.92);
-            stampGlyph(ctx, atlas.rose, ROSE_SHADES - 4, gPx * 0.9,  rx * 0.35, ry * 0.1, -0.3, 0.92);
-          }
-
+          ctx.globalAlpha = fp.soft ? 0.48 : 0.86;
+          ctx.drawImage(sp, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
           ctx.restore();
         }
         ctx.globalAlpha = 1;
       }
 
-      // Khung code terminal cuộn phía dưới (không có @kinet.dev)
       function drawTerminalPanel(ctx, t, cssW, stageH, botH, th) {
         const sc = stageH / 1306;
         ctx.save();
@@ -1435,7 +1543,7 @@
         ctx.fillRect(0, stageH, cssW, botH);
 
         const padX = Math.max(14, 34 * sc);
-        const headerH = Math.max(12, 22 * sc);
+        const headerH = Math.max(10, 18 * sc);
         const codeTop = stageH + headerH;
         const codeH = botH - headerH;
         const lineH = Math.max(11, 20.5 * sc);
@@ -1457,33 +1565,33 @@
           const y = codeTop + 10 + i * lineH - scrollY;
           const line = TERMINAL_LINES[i];
 
-          ctx.fillStyle = 'rgba(115, 115, 125, 0.44)';
+          ctx.fillStyle = 'rgba(118, 118, 128, 0.48)';
           ctx.textAlign = 'right';
           ctx.fillText(String(i + 1), textX - Math.max(6, 14 * sc), y);
 
           ctx.textAlign = 'left';
-          if (line.c === 'com') ctx.fillStyle = 'rgba(130, 136, 146, 0.56)';
-          else if (line.c === 'var') ctx.fillStyle = 'rgba(222, 226, 234, 0.72)';
-          else if (line.c === 'str') ctx.fillStyle = 'rgba(244, 232, 238, 0.74)';
+          if (line.c === 'com') ctx.fillStyle = 'rgba(134, 140, 150, 0.60)';
+          else if (line.c === 'var') ctx.fillStyle = 'rgba(224, 228, 236, 0.76)';
+          else if (line.c === 'str') ctx.fillStyle = 'rgba(246, 234, 240, 0.78)';
           else if (line.c === 'acc') ctx.fillStyle = th.codeAccent;
-          else ctx.fillStyle = 'rgba(178, 180, 190, 0.60)';
+          else ctx.fillStyle = 'rgba(182, 184, 194, 0.64)';
 
           const txt = line.t.replace('"Ý"', `"${CONFIG.SURFACE_CHAR}"`);
           ctx.fillText(txt, textX, y);
         }
         ctx.restore();
 
-        const fadeTop = ctx.createLinearGradient(0, codeTop, 0, codeTop + lineH * 1.5);
-        fadeTop.addColorStop(0, 'rgba(0,0,0,0.95)');
+        const fadeTop = ctx.createLinearGradient(0, codeTop, 0, codeTop + lineH * 1.1);
+        fadeTop.addColorStop(0, 'rgba(0,0,0,0.90)');
         fadeTop.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = fadeTop;
-        ctx.fillRect(0, codeTop, cssW, lineH * 1.5);
+        ctx.fillRect(0, codeTop, cssW, lineH * 1.1);
 
-        const fadeBot = ctx.createLinearGradient(0, cssH - lineH * 2.2, 0, cssH);
+        const fadeBot = ctx.createLinearGradient(0, cssH - lineH * 2.0, 0, cssH);
         fadeBot.addColorStop(0, 'rgba(0,0,0,0)');
-        fadeBot.addColorStop(1, 'rgba(0,0,0,0.96)');
+        fadeBot.addColorStop(1, 'rgba(0,0,0,0.94)');
         ctx.fillStyle = fadeBot;
-        ctx.fillRect(0, cssH - lineH * 2.2, cssW, lineH * 2.2);
+        ctx.fillRect(0, cssH - lineH * 2.0, cssW, lineH * 2.0);
 
         ctx.restore();
       }
