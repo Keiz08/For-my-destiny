@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -5,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#000000" />
   <meta property="og:title" content="Bó Hoa Hồng 3D - For My Destiny" />
-  <meta property="og:description" content="Bó hoa hồng 3D dệt từ ký tự phát sáng không bao giờ tàn." />
+  <meta property="og:description" content="Bó hoa hồng 3D dệt bằng chữ" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090206'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ff1e70' fill-opacity='0.28'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ff3e8a'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ffd1e3'/%3E%3C/svg%3E" />
   <title>Bó Hoa Hồng 3D - For My Destiny (Ý)</title>
@@ -26,15 +27,15 @@
       align-items: center;
       justify-content: center;
       user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Centered 9:16 vertical viewport on landscape/desktop, full viewport on portrait mobile */
     #viewport {
       position: relative;
       height: 100vh;
-      max-height: 100vh;
       height: 100dvh;
+      max-height: 100vh;
       max-height: 100dvh;
       aspect-ratio: 9 / 16;
       max-width: 100vw;
@@ -55,53 +56,52 @@
       display: block;
       width: 100%;
       height: 100%;
+      position: relative;
+      z-index: 1;
     }
 
     @keyframes audioPulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(255, 126, 179, 0.56);
+        box-shadow: 0 0 0 0 rgba(255, 126, 179, 0.45);
         transform: scale(1);
       }
       50% {
-        box-shadow: 0 0 0 7px rgba(255, 126, 179, 0);
-        transform: scale(1.06);
+        box-shadow: 0 0 0 6px rgba(255, 126, 179, 0);
+        transform: scale(1.03);
       }
     }
 
-    /* Subtle top-left circular music button */
     #audioHint {
       position: absolute;
       top: 10px;
       left: 10px;
-      width: 28px;
+      min-width: 28px;
       height: 28px;
-      padding: 0;
+      padding: 0 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(18, 10, 18, 0.56);
-      border: 1px solid rgba(255, 126, 179, 0.36);
-      color: #ffd1e3;
+      background: rgba(20, 10, 18, 0.78);
+      border: 1px solid rgba(255, 140, 190, 0.55);
+      color: #ffd6e6;
       font-family: inherit;
-      font-size: 13px;
-      border-radius: 50%;
+      font-size: 11px;
+      line-height: 1;
+      white-space: nowrap;
+      border-radius: 999px;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       z-index: 25;
-      opacity: 0.48;
+      opacity: 0.92;
       transition: opacity 0.28s ease, border-color 0.2s, background 0.2s;
     }
 
-    #audioHint:hover {
-      opacity: 0.95;
-      border-color: rgba(255, 209, 227, 0.85);
-      background: rgba(124, 6, 56, 0.82);
+    #audioHint.icon-only {
+      width: 28px;
+      padding: 0;
+      font-size: 13px;
     }
 
     #audioHint.waiting {
-      opacity: 0.92;
-      border-color: rgba(255, 150, 198, 0.88);
       animation: audioPulse 2s ease-in-out infinite;
     }
 
@@ -111,19 +111,18 @@
       animation: none;
     }
 
-    /* Discreet top-right control bar (opacity 0.06 idle, wakes to 0.95 on hover/tap for 4s) */
     #controls {
       position: absolute;
       top: 10px;
       right: 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
       justify-content: flex-end;
-      max-width: 78%;
-      opacity: 0.06;
+      max-width: 72%;
+      opacity: 0.12;
       transition: opacity 0.28s ease;
-      z-index: 20;
+      z-index: 22;
     }
 
     #viewport:hover #controls,
@@ -133,28 +132,26 @@
     }
 
     .ctrl-btn, .ctrl-input {
-      background: rgba(16, 10, 16, 0.86);
-      border: 1px solid rgba(255, 209, 227, 0.28);
-      color: #ffd1e3;
+      background: rgba(18, 10, 18, 0.88);
+      border: 1px solid rgba(255, 209, 227, 0.34);
+      color: #ffd6e6;
       font-family: inherit;
-      font-size: 10.5px;
+      font-size: 10px;
       padding: 4px 7px;
       border-radius: 6px;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
 
     .ctrl-btn:hover {
-      border-color: rgba(255, 209, 227, 0.78);
-      background: rgba(124, 6, 56, 0.78);
+      border-color: rgba(255, 209, 227, 0.82);
+      background: rgba(124, 6, 56, 0.82);
     }
 
     .ctrl-btn.active {
       border-color: #ff7eb3;
-      background: rgba(255, 30, 112, 0.48);
+      background: rgba(255, 30, 112, 0.50);
     }
 
     .ctrl-input {
@@ -169,10 +166,12 @@
       right: 8px;
       bottom: 8px;
       padding: 6px 8px;
-      background: rgba(60, 8, 20, 0.92);
-      border: 1px solid rgba(255, 140, 170, 0.55);
+      background: rgba(64, 8, 22, 0.94);
+      border: 1px solid rgba(255, 130, 160, 0.65);
       color: #ffdce6;
+      font-family: inherit;
       font-size: 10px;
+      line-height: 1.35;
       border-radius: 6px;
       z-index: 40;
       display: none;
@@ -183,16 +182,16 @@
 <body>
   <div id="viewport">
     <canvas id="scene"></canvas>
-    <button id="audioHint" type="button" title="Bật / Chọn nhạc">♪</button>
+    <button id="audioHint" type="button" title="Chạm để bật nhạc">♪ Chạm để bật nhạc</button>
     <div id="controls">
-      <button class="ctrl-btn" id="btnReplay" title="Phát lại từ đầu">↻ Replay</button>
-      <button class="ctrl-btn" id="btnPause" title="Tạm dừng / Tiếp tục">⏸ Pause</button>
-      <button class="ctrl-btn" id="btnMute" title="Tắt / Bật tiếng">🔊</button>
-      <button class="ctrl-btn" id="btnPickAudio" title="Chọn file nhạc từ máy">♪ Nhạc</button>
-      <button class="ctrl-btn active" id="btnCode" title="Ẩn/Hiện khung code bên dưới">Code</button>
-      <button class="ctrl-btn active" data-theme="pink">Pink</button>
-      <button class="ctrl-btn" data-theme="red">Red</button>
-      <button class="ctrl-btn" data-theme="white">White</button>
+      <button class="ctrl-btn" id="btnReplay" type="button" title="Phát lại từ đầu">↻ Replay</button>
+      <button class="ctrl-btn" id="btnPause" type="button" title="Tạm dừng / Tiếp tục">⏸ Pause</button>
+      <button class="ctrl-btn" id="btnMute" type="button" title="Tắt / Bật tiếng">🔊</button>
+      <button class="ctrl-btn" id="btnPickAudio" type="button" title="Chọn file nhạc">♪ Nhạc</button>
+      <button class="ctrl-btn active" id="btnCode" type="button" title="Ẩn/Hiện khung code">Code</button>
+      <button class="ctrl-btn active" type="button" data-theme="pink">Pink</button>
+      <button class="ctrl-btn" type="button" data-theme="red">Red</button>
+      <button class="ctrl-btn" type="button" data-theme="white">White</button>
       <input class="ctrl-input" id="charInput" type="text" maxlength="2" value="Ý" title="Đổi ký tự dệt hoa" />
     </div>
     <div id="errBar"></div>
@@ -201,11 +200,35 @@
   </div>
 
   <script>
-    (() => {
+    (function () {
+      'use strict';
+
       // ================================================================
-      // 1. CONFIGURATION, URL PARAMS & LUMINOUS HARMONIZED THEME PALETTES
+      // 0. ERROR REPORTING (PREVENTS SILENT BLACK SCREEN)
       // ================================================================
-      const CONFIG = {
+      var errBar = document.getElementById('errBar');
+      function reportError(msg) {
+        try {
+          if (!errBar) return;
+          errBar.style.display = 'block';
+          errBar.textContent = String(msg || 'Unknown error');
+        } catch (e) {
+          // Ignore DOM error reporting failure
+        }
+      }
+
+      window.addEventListener('error', function (ev) {
+        reportError('JS Error: ' + (ev && ev.message ? ev.message : 'runtime error'));
+      });
+      window.addEventListener('unhandledrejection', function (ev) {
+        var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Promise rejected';
+        reportError('Error: ' + reason);
+      });
+
+      // ================================================================
+      // 1. CONFIGURATION, URL PARAMS & UNIFIED THEME RGB PALETTES
+      // ================================================================
+      var CONFIG = {
         SURFACE_CHAR: 'Ý',
         TAG_TEXT: 'for my destiny',
         AUDIO_SRC: 'music.mp3',
@@ -216,140 +239,143 @@
         TOP_RATIO: 0.68,
         CAM_Z: 980,
         FOCAL: 1085,
-        WAIST_Y: -66,
+        WAIST_Y: -66
       };
 
-      const THEMES = {
+      var THEMES = {
         pink: {
           shadow:     [124, 6, 56],
           core:       [255, 30, 112],
           mid:        [255, 126, 179],
           outer:      [255, 209, 227],
-          aura:       [255, 36, 128],
+          aura:       [255, 30, 126],
           rim:        [255, 56, 148],
           petalBg:    [255, 112, 178],
           petalDeep:  [34, 2, 18],
-          wrapHi:     [250, 236, 240],
-          wrapMid:    [228, 200, 210],
-          wrapLo:     [176, 142, 156],
-          wrapDeep:   [132, 98, 114],
-          wrapInner:  [242, 222, 229],
-          wrapEdge:   [255, 248, 250],
-          ribCream:   [255, 246, 238],
-          ribSoft:    [232, 214, 206],
-          ribShade:   [186, 162, 156],
-          ribEdge:    [255, 251, 246],
-          stemDark:   [26, 62, 44],
-          stemLight:  [78, 126, 94],
-          leafBounce: [235, 134, 176],
-          text:       [250, 244, 247],
-          codeAccent: '#ff6aa8',
+          wrapHi:     [248, 236, 232],
+          wrapMid:    [228, 208, 208],
+          wrapLo:     [186, 158, 164],
+          wrapInner:  [214, 186, 192],
+          ribCream:   [255, 244, 236],
+          ribSoft:    [226, 208, 202],
+          ribEdge:    [255, 252, 248],
+          stemDark:   [32, 74, 50],
+          stemLight:  [78, 134, 96],
+          leafBounce: [152, 118, 128],
+          text:       [248, 242, 246],
+          codeAccent: '#ff6aa8'
         },
         red: {
           shadow:     [74, 4, 18],
           core:       [182, 14, 36],
           mid:        [232, 66, 86],
           outer:      [255, 204, 204],
-          aura:       [204, 22, 48],
+          aura:       [210, 24, 48],
           rim:        [255, 72, 92],
           petalBg:    [240, 76, 97],
           petalDeep:  [26, 2, 8],
-          wrapHi:     [248, 238, 230],
-          wrapMid:    [224, 204, 194],
-          wrapLo:     [172, 146, 138],
-          wrapDeep:   [128, 102, 96],
-          wrapInner:  [238, 224, 216],
-          wrapEdge:   [255, 249, 243],
-          ribCream:   [255, 244, 230],
-          ribSoft:    [230, 208, 192],
-          ribShade:   [180, 154, 140],
-          ribEdge:    [255, 250, 242],
-          stemDark:   [24, 58, 40],
-          stemLight:  [72, 120, 88],
-          leafBounce: [216, 102, 114],
-          text:       [252, 238, 238],
-          codeAccent: '#f05268',
+          wrapHi:     [246, 234, 228],
+          wrapMid:    [224, 202, 198],
+          wrapLo:     [178, 150, 152],
+          wrapInner:  [206, 176, 178],
+          ribCream:   [255, 243, 234],
+          ribSoft:    [224, 204, 196],
+          ribEdge:    [255, 250, 246],
+          stemDark:   [30, 68, 46],
+          stemLight:  [72, 126, 90],
+          leafBounce: [148, 108, 112],
+          text:       [252, 236, 236],
+          codeAccent: '#f05268'
         },
         white: {
-          shadow:     [122, 116, 124],
-          core:       [216, 210, 218],
-          mid:        [242, 238, 242],
+          shadow:     [132, 126, 130],
+          core:       [216, 210, 214],
+          mid:        [242, 238, 240],
           outer:      [255, 254, 255],
-          aura:       [232, 230, 238],
-          rim:        [252, 250, 255],
-          petalBg:    [230, 226, 232],
-          petalDeep:  [48, 44, 52],
-          wrapHi:     [246, 245, 248],
-          wrapMid:    [218, 216, 222],
-          wrapLo:     [168, 166, 174],
-          wrapDeep:   [126, 124, 132],
-          wrapInner:  [236, 235, 240],
-          wrapEdge:   [255, 255, 255],
-          ribCream:   [255, 253, 248],
-          ribSoft:    [228, 224, 220],
-          ribShade:   [178, 174, 170],
-          ribEdge:    [255, 255, 253],
-          stemDark:   [28, 66, 48],
-          stemLight:  [82, 132, 98],
-          leafBounce: [226, 228, 234],
-          text:       [248, 246, 250],
-          codeAccent: '#e2e0e6',
-        },
+          aura:       [224, 220, 224],
+          rim:        [255, 252, 254],
+          petalBg:    [232, 226, 230],
+          petalDeep:  [54, 50, 56],
+          wrapHi:     [248, 246, 244],
+          wrapMid:    [226, 222, 220],
+          wrapLo:     [186, 180, 180],
+          wrapInner:  [212, 208, 208],
+          ribCream:   [255, 252, 248],
+          ribSoft:    [226, 220, 218],
+          ribEdge:    [255, 255, 255],
+          stemDark:   [32, 74, 50],
+          stemLight:  [78, 134, 96],
+          leafBounce: [158, 162, 158],
+          text:       [250, 248, 250],
+          codeAccent: '#e6e2e4'
+        }
       };
 
-      // Parse URL parameters (?name=...&theme=...&char=...)
       try {
-        const params = new URLSearchParams(window.location.search);
-        const pName = params.get('name');
+        var params = new URLSearchParams(window.location.search);
+        var pName = params.get('name');
         if (pName && pName.trim()) {
           CONFIG.TAG_TEXT = pName.trim().slice(0, 40);
         }
-        const pTheme = params.get('theme');
+        var pTheme = params.get('theme');
         if (pTheme && Object.prototype.hasOwnProperty.call(THEMES, pTheme.toLowerCase())) {
           CONFIG.THEME = pTheme.toLowerCase();
-          document.querySelectorAll('[data-theme]').forEach((b) => {
-            b.classList.toggle('active', b.dataset.theme === CONFIG.THEME);
-          });
-        }
-        const pChar = params.get('char');
-        if (pChar && pChar.trim()) {
-          const firstChar = Array.from(pChar.trim())[0];
-          if (firstChar) {
-            CONFIG.SURFACE_CHAR = firstChar;
-            const ci = document.getElementById('charInput');
-            if (ci) ci.value = firstChar;
+          var tBtns = document.querySelectorAll('[data-theme]');
+          for (var tb = 0; tb < tBtns.length; tb++) {
+            tBtns[tb].classList.toggle('active', tBtns[tb].getAttribute('data-theme') === CONFIG.THEME);
           }
         }
-      } catch {
-        // Ignore URLSearchParams errors in restricted WebViews
+        var pChar = params.get('char');
+        if (pChar && pChar.trim()) {
+          var firstCh = Array.from(pChar.trim())[0];
+          if (firstCh) {
+            CONFIG.SURFACE_CHAR = firstCh;
+            var ciEl = document.getElementById('charInput');
+            if (ciEl) ciEl.value = firstCh;
+          }
+        }
+        var pAudio = params.get('audio');
+        if (pAudio && pAudio.trim()) {
+          CONFIG.AUDIO_SRC = pAudio.trim();
+        }
+      } catch (e) {
+        // Ignore URLSearchParams errors on restricted WebViews
       }
 
       // ================================================================
-      // 2. MATH, SEEDED RNG, MANUAL ROUNDED-RECT & 3D ROTATION HELPERS
+      // 2. MATH, SEEDED RNG, ROUNDED RECT & 3D ROTATION HELPERS
       // ================================================================
-      const GOLDEN_ANGLE = 2.399963229728653;
-      const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
-      const lerp = (a, b, t) => a + (b - a) * t;
-      const smoothstep = (e0, e1, x) => {
-        const t = clamp((x - e0) / (e1 - e0), 0, 1);
+      var GOLDEN_ANGLE = 2.399963229728653;
+      var ROSE_PROJECTION_RATIO = 0.285;
+
+      function clamp(v, lo, hi) {
+        return v < lo ? lo : v > hi ? hi : v;
+      }
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+      function smoothstep(e0, e1, x) {
+        var t = clamp((x - e0) / (e1 - e0), 0, 1);
         return t * t * (3 - 2 * t);
-      };
-      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
-      const easeInOutCubic = (t) => {
+      }
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+      }
+      function easeInOutCubic(t) {
         t = clamp(t, 0, 1);
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      };
-      const easeOutBack = (t) => {
+      }
+      function easeOutBack(t) {
         t = clamp(t, 0, 1);
-        const c1 = 1.25;
+        var c1 = 1.25;
         return 1 + (c1 + 1) * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-      };
+      }
 
       function createRng(seed) {
-        let s = seed >>> 0;
-        return () => {
+        var s = seed >>> 0;
+        return function () {
           s = (s + 0x6d2b79f5) >>> 0;
-          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          var t = Math.imul(s ^ (s >>> 15), 1 | s);
           t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
@@ -360,7 +386,7 @@
         return [
           Math.round(lerp(a[0], b[0], t)),
           Math.round(lerp(a[1], b[1], t)),
-          Math.round(lerp(a[2], b[2], t)),
+          Math.round(lerp(a[2], b[2], t))
         ];
       }
 
@@ -368,40 +394,41 @@
         return [
           clamp(Math.round(c[0] * factor), 0, 255),
           clamp(Math.round(c[1] * factor), 0, 255),
-          clamp(Math.round(c[2] * factor), 0, 255),
+          clamp(Math.round(c[2] * factor), 0, 255)
         ];
       }
 
-      function rgbStr(c, a = 1) {
-        return a >= 0.999
-          ? `rgb(${c[0]},${c[1]},${c[2]})`
-          : `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
+      function rgbStr(c, a) {
+        if (a === undefined || a >= 0.999) {
+          return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+        }
+        return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + clamp(a, 0, 1).toFixed(3) + ')';
       }
 
-      // Manual rounded-rect helper (no ctx.roundRect for full WebView compatibility)
+      // Safe rounded rectangle path using quadraticCurveTo (no ctx.roundRect)
       function drawRoundedRect(ctx, x, y, w, h, r) {
-        const rr = Math.min(r, w * 0.5, h * 0.5);
+        var rr = Math.min(r, w * 0.5, h * 0.5);
         ctx.beginPath();
         ctx.moveTo(x + rr, y);
         ctx.lineTo(x + w - rr, y);
-        ctx.arcTo(x + w, y, x + w, y + rr, rr);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
         ctx.lineTo(x + w, y + h - rr);
-        ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
         ctx.lineTo(x + rr, y + h);
-        ctx.arcTo(x, y + h, x, y + h - rr, rr);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
         ctx.lineTo(x, y + rr);
-        ctx.arcTo(x, y, x + rr, y, rr);
+        ctx.quadraticCurveTo(x, y, x + rr, y);
         ctx.closePath();
       }
 
       function buildRotMatrix(rx, ry, rz) {
-        const cx = Math.cos(rx), sx = Math.sin(rx);
-        const cy = Math.cos(ry), sy = Math.sin(ry);
-        const cz = Math.cos(rz), sz = Math.sin(rz);
+        var cx = Math.cos(rx), sx = Math.sin(rx);
+        var cy = Math.cos(ry), sy = Math.sin(ry);
+        var cz = Math.cos(rz), sz = Math.sin(rz);
         return [
           cy * cz, sx * sy * cz - cx * sz, cx * sy * cz + sx * sz,
           cy * sz, sx * sy * sz + cx * cz, cx * sy * sz - sx * cz,
-          -sy,     sx * cy,                cx * cy,
+          -sy,     sx * cy,                cx * cy
         ];
       }
 
@@ -409,37 +436,37 @@
         return [
           m[0] * x + m[1] * y + m[2] * z,
           m[3] * x + m[4] * y + m[5] * z,
-          m[6] * x + m[7] * y + m[8] * z,
+          m[6] * x + m[7] * y + m[8] * z
         ];
       }
 
       // ================================================================
-      // 3. PRE-BAKED 'Ý' GLYPH ATLASES & COTTON PAPER GRAIN PATTERN
+      // 3. PRE-BAKED 'Ý' GLYPH ATLASES & COTTON PAPER GRAIN
       // ================================================================
-      const ATLAS_SIZES = [5, 7, 9, 12, 16, 22];
-      const ROSE_SHADES = 16;
-      const WRAP_SHADES = 12;
-      const RIB_SHADES  = 10;
-      const LEAF_SHADES = 8;
+      var ATLAS_SIZES = [5, 7, 9, 12, 16, 22];
+      var ROSE_SHADES = 16;
+      var WRAP_SHADES = 12;
+      var RIB_SHADES  = 10;
+      var LEAF_SHADES = 8;
 
-      let atlas = { rose: [], wrap: [], rib: [], leaf: [] };
+      var atlas = { rose: [], wrap: [], rib: [], leaf: [] };
 
       function makeGlyphList(colors, sizes, ch, glowStart, glowAmt) {
-        const fontFamily = "'Segoe UI', 'Roboto', Arial, sans-serif";
-        return colors.map((col, sIdx) => {
-          const isGlow = sIdx >= glowStart;
-          const colCss = rgbStr(col);
-          return sizes.map((sz) => {
-            const pad = Math.ceil(sz * (isGlow ? 0.48 : 0.24));
-            const side = Math.ceil(sz * 1.18) + pad * 2;
-            const c = document.createElement('canvas');
+        var fontFamily = "'Segoe UI', 'Roboto', Arial, sans-serif";
+        return colors.map(function (col, sIdx) {
+          var isGlow = sIdx >= glowStart;
+          var colCss = rgbStr(col);
+          return sizes.map(function (sz) {
+            var pad = Math.ceil(sz * (isGlow ? 0.48 : 0.24));
+            var side = Math.ceil(sz * 1.18) + pad * 2;
+            var c = document.createElement('canvas');
             c.width = side;
             c.height = side;
-            const cx = c.getContext('2d');
+            var cx = c.getContext('2d');
             cx.save();
             cx.translate(side * 0.5, side * 0.5 + sz * 0.34);
             cx.scale(0.96, 0.88);
-            cx.font = `700 ${sz}px ${fontFamily}`;
+            cx.font = '700 ' + sz + 'px ' + fontFamily;
             cx.textAlign = 'center';
             cx.textBaseline = 'alphabetic';
             if (isGlow) {
@@ -449,61 +476,61 @@
             cx.fillStyle = colCss;
             cx.fillText(ch, 0, 0);
             cx.restore();
-            return { canvas: c, half: side * 0.5, sz };
+            return { canvas: c, half: side * 0.5, sz: sz };
           });
         });
       }
 
       function buildAtlas() {
-        const th = THEMES[CONFIG.THEME];
-        const ch = Array.from(CONFIG.SURFACE_CHAR || 'Ý')[0] || 'Ý';
+        var th = THEMES[CONFIG.THEME];
+        var ch = Array.from(CONFIG.SURFACE_CHAR || 'Ý')[0] || 'Ý';
 
-        const roseCols = [];
-        for (let i = 0; i < ROSE_SHADES; i++) {
-          const u = i / (ROSE_SHADES - 1);
+        var roseCols = [];
+        for (var i = 0; i < ROSE_SHADES; i++) {
+          var u = i / (ROSE_SHADES - 1);
           if (u < 0.26) roseCols.push(mixRGB(th.shadow, th.core, u / 0.26));
           else if (u < 0.72) roseCols.push(mixRGB(th.core, th.mid, (u - 0.26) / 0.46));
           else roseCols.push(mixRGB(th.mid, th.outer, (u - 0.72) / 0.28));
         }
 
-        const wrapCols = [];
-        for (let i = 0; i < WRAP_SHADES; i++) {
-          const u = i / (WRAP_SHADES - 1);
-          if (u < 0.5) wrapCols.push(mixRGB(th.wrapDeep, th.wrapMid, u * 2));
-          else wrapCols.push(mixRGB(th.wrapMid, th.wrapHi, (u - 0.5) * 2));
+        var wrapCols = [];
+        for (var wi = 0; wi < WRAP_SHADES; wi++) {
+          var wu = wi / (WRAP_SHADES - 1);
+          if (wu < 0.5) wrapCols.push(mixRGB(th.wrapLo, th.wrapMid, wu * 2));
+          else wrapCols.push(mixRGB(th.wrapMid, th.wrapHi, (wu - 0.5) * 2));
         }
 
-        const ribCols = [];
-        for (let i = 0; i < RIB_SHADES; i++) {
-          const u = i / (RIB_SHADES - 1);
-          if (u < 0.6) ribCols.push(mixRGB(th.ribShade, th.ribSoft, u / 0.6));
-          else ribCols.push(mixRGB(th.ribSoft, th.ribEdge, (u - 0.6) / 0.4));
+        var ribCols = [];
+        for (var ri = 0; ri < RIB_SHADES; ri++) {
+          var ru = ri / (RIB_SHADES - 1);
+          if (ru < 0.6) ribCols.push(mixRGB(th.ribSoft, th.ribCream, ru / 0.6));
+          else ribCols.push(mixRGB(th.ribCream, th.ribEdge, (ru - 0.6) / 0.4));
         }
 
-        const leafCols = [];
-        for (let i = 0; i < LEAF_SHADES; i++) {
-          const u = i / (LEAF_SHADES - 1);
-          if (u < 0.75) leafCols.push(mixRGB(th.stemDark, th.stemLight, u / 0.75));
-          else leafCols.push(mixRGB(th.stemLight, mixRGB(th.stemLight, th.leafBounce, 0.36), (u - 0.75) / 0.25));
+        var leafCols = [];
+        for (var li = 0; li < LEAF_SHADES; li++) {
+          var lu = li / (LEAF_SHADES - 1);
+          if (lu < 0.72) leafCols.push(mixRGB(th.stemDark, th.stemLight, lu / 0.72));
+          else leafCols.push(mixRGB(th.stemLight, th.leafBounce, (lu - 0.72) / 0.28 * 0.42));
         }
 
         atlas.rose = makeGlyphList(roseCols, ATLAS_SIZES, ch, 10, 0.28);
-        atlas.wrap = makeGlyphList(wrapCols, ATLAS_SIZES, ch, 9,  0.16);
-        atlas.rib  = makeGlyphList(ribCols,  ATLAS_SIZES, ch, 7,  0.18);
-        atlas.leaf = makeGlyphList(leafCols, ATLAS_SIZES, ch, 6,  0.16);
+        atlas.wrap = makeGlyphList(wrapCols, ATLAS_SIZES, ch, 9,  0.14);
+        atlas.rib  = makeGlyphList(ribCols,  ATLAS_SIZES, ch, 7,  0.16);
+        atlas.leaf = makeGlyphList(leafCols, ATLAS_SIZES, ch, 6,  0.14);
       }
 
-      function stampGlyph(ctx, groupArr, shade, targetPx, x, y, rot = 0, alpha = 1) {
-        const sh = clamp(Math.round(shade), 0, groupArr.length - 1);
-        const list = groupArr[sh];
-        let idx = 0;
-        for (let i = 1; i < ATLAS_SIZES.length; i++) {
+      function stampGlyph(ctx, groupArr, shade, targetPx, x, y, rot, alpha) {
+        var sh = clamp(Math.round(shade), 0, groupArr.length - 1);
+        var list = groupArr[sh];
+        var idx = 0;
+        for (var i = 1; i < ATLAS_SIZES.length; i++) {
           if (Math.abs(ATLAS_SIZES[i] - targetPx) < Math.abs(ATLAS_SIZES[idx] - targetPx)) idx = i;
         }
-        const sp = list[idx];
-        const dw = sp.half * 2 * (targetPx / sp.sz);
-        ctx.globalAlpha = alpha;
-        if (Math.abs(rot) < 0.04) {
+        var sp = list[idx];
+        var dw = sp.half * 2 * (targetPx / sp.sz);
+        ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+        if (!rot || Math.abs(rot) < 0.04) {
           ctx.drawImage(sp.canvas, x - dw * 0.5, y - dw * 0.5, dw, dw);
         } else {
           ctx.save();
@@ -514,54 +541,47 @@
         }
       }
 
-      // Reusable 128x128 cotton frosted-paper grain & fine diagonal fiber texture
       function createPaperGrainCanvas(rng) {
-        const size = 128;
-        const c = document.createElement('canvas');
+        var size = 128;
+        var c = document.createElement('canvas');
         c.width = size;
         c.height = size;
-        const g = c.getContext('2d');
-
-        // Gentle fibrous speckles
-        for (let i = 0; i < 620; i++) {
-          const x = rng() * size;
-          const y = rng() * size;
-          const r = 0.4 + rng() * 0.9;
-          const isLight = rng() > 0.42;
-          g.fillStyle = isLight
-            ? `rgba(255,255,255,${(0.025 + rng() * 0.03).toFixed(3)})`
-            : `rgba(110,88,98,${(0.025 + rng() * 0.03).toFixed(3)})`;
+        var g = c.getContext('2d');
+        for (var i = 0; i < 580; i++) {
+          var x = rng() * size;
+          var y = rng() * size;
+          var r = 0.4 + rng() * 0.9;
+          g.fillStyle = rng() > 0.44
+            ? 'rgba(255,255,255,' + (0.025 + rng() * 0.028).toFixed(3) + ')'
+            : 'rgba(110,88,98,' + (0.022 + rng() * 0.026).toFixed(3) + ')';
           g.fillRect(x, y, r, r);
         }
-
-        // Ultra-fine diagonal cotton paper fibers
         g.lineWidth = 0.55;
-        for (let i = 0; i < 84; i++) {
-          const x = rng() * size;
-          const y = rng() * size;
-          const len = 5 + rng() * 14;
-          const ang = (rng() > 0.5 ? 0.55 : -0.45) + (rng() - 0.5) * 0.4;
+        for (var j = 0; j < 78; j++) {
+          var fx = rng() * size;
+          var fy = rng() * size;
+          var len = 5 + rng() * 14;
+          var ang = (rng() > 0.5 ? 0.55 : -0.45) + (rng() - 0.5) * 0.4;
           g.strokeStyle = rng() > 0.5
             ? 'rgba(255,255,255,0.032)'
-            : 'rgba(116,92,102,0.028)';
+            : 'rgba(116,92,102,0.026)';
           g.beginPath();
-          g.moveTo(x, y);
-          g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+          g.moveTo(fx, fy);
+          g.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
           g.stroke();
         }
         return c;
       }
 
-      // Clips to a given closed path and stamps uniformly woven subtle 'Ý' micro-glyphs inside
-      function fillEmbeddedGlyphs(ctx, tracePathFn, groupArr, bbox, spacing, targetPx, alpha, shadeIdx, rotOffset = 0) {
+      function fillEmbeddedGlyphs(ctx, tracePathFn, groupArr, bbox, spacing, targetPx, alpha, shadeIdx, rotOffset) {
         ctx.save();
         tracePathFn(ctx);
         ctx.clip();
-        let rowIdx = 0;
-        for (let y = bbox.y0; y <= bbox.y1; y += spacing) {
-          const xShift = (rowIdx % 2) * spacing * 0.5;
-          for (let x = bbox.x0 + xShift; x <= bbox.x1; x += spacing) {
-            const ang = rotOffset + ((x * 0.013 + y * 0.009) % 0.16) - 0.08;
+        var rowIdx = 0;
+        for (var y = bbox.y0; y <= bbox.y1; y += spacing) {
+          var xShift = (rowIdx % 2) * spacing * 0.5;
+          for (var x = bbox.x0 + xShift; x <= bbox.x1; x += spacing) {
+            var ang = rotOffset + ((x * 0.013 + y * 0.009) % 0.16) - 0.08;
             stampGlyph(ctx, groupArr, shadeIdx, targetPx, x, y, ang, alpha);
           }
           rowIdx++;
@@ -570,73 +590,68 @@
       }
 
       // ================================================================
-      // 4. EXACT 3-TIERED PYRAMIDAL BOUQUET (3 - 2 - 3 + 2 OUTER BUDS)
+      // 4. EXACT 3-TIERED PYRAMIDAL ROSES (3-2-3 + 2 OUTER BUDS)
       // ================================================================
-      const ROSE_PROJECTION_RATIO = 0.285;
-
-      const ROSE_SPECS = [
-        // ── Tier 1 — Foreground Focal Row ──
+      var ROSE_SPECS = [
+        // Tier 1 front
         { x:    0, y:  88, z: 115, r: 58, rx: -0.44, ry:  0.00, rz:  0.02, spawn: -2.0, dur: 1.00, petals: 46, hero: true, tier: 1, bright: 1.05 },
         { x: -106, y:  90, z:  68, r: 46, rx: -0.42, ry: -0.42, rz:  0.20, spawn:  5.2, dur: 1.65, petals: 38, tier: 1, bright: 0.96 },
         { x:  106, y:  90, z:  68, r: 46, rx: -0.42, ry:  0.42, rz: -0.20, spawn:  6.0, dur: 1.65, petals: 38, tier: 1, bright: 0.96 },
-
-        // ── Tier 2 — Middle Elevated Row ──
+        // Tier 2 mid
         { x:  -60, y: 146, z:  32, r: 49, rx: -0.52, ry: -0.24, rz:  0.12, spawn:  3.1, dur: 1.75, petals: 40, tier: 2, bright: 0.92 },
         { x:   60, y: 146, z:  32, r: 49, rx: -0.52, ry:  0.24, rz: -0.12, spawn:  4.1, dur: 1.75, petals: 40, tier: 2, bright: 0.92 },
-
-        // ── Tier 3 — Upper Back Crown Row ──
+        // Tier 3 crown
         { x:    0, y: 196, z: -20, r: 45, rx: -0.64, ry:  0.00, rz:  0.03, spawn:  7.0, dur: 1.75, petals: 36, tier: 3, bright: 0.83 },
         { x:  -98, y: 168, z: -14, r: 41, rx: -0.58, ry: -0.40, rz:  0.18, spawn:  7.8, dur: 1.75, petals: 36, tier: 3, bright: 0.80 },
-        { x:   98, y: 168, z: -14, r: 41, rx: -0.58, ry:  0.40, rz: -0.18, spawn:  8.5, dur: 1.75, petals: 36, tier: 3, bright: 0.80 },
+        { x:   98, y: 168, z: -14, r: 41, rx: -0.58, ry:  0.40, rz: -0.18, spawn:  8.5, dur: 1.75, petals: 36, tier: 3, bright: 0.80 }
       ];
 
-      const OUTER_BUDS = [
+      var OUTER_BUDS = [
         { x: -138, y: 152, z: -38, r: 22, rx: -0.52, ry: -0.55, rz:  0.26, spawn: 4.5, dur: 1.65 },
-        { x:  138, y: 152, z: -38, r: 22, rx: -0.52, ry:  0.55, rz: -0.26, spawn: 5.8, dur: 1.65 },
+        { x:  138, y: 152, z: -38, r: 22, rx: -0.52, ry:  0.55, rz: -0.26, spawn: 5.8, dur: 1.65 }
       ];
 
       function bakeRoseSprite(sp, seed, pxSize, bloomStage) {
-        const c = document.createElement('canvas');
+        var c = document.createElement('canvas');
         c.width = pxSize;
         c.height = pxSize;
-        const ctx = c.getContext('2d');
+        var ctx = c.getContext('2d');
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
 
-        const th = THEMES[CONFIG.THEME];
-        const tierBright = sp.bright !== undefined ? sp.bright : 0.90;
-        const usePetalShadow = Boolean(sp.hero || bloomStage >= 0.85);
-        const rng = createRng(seed);
-        const mat = buildRotMatrix(sp.rx, sp.ry, sp.rz);
-        const R = lerp(52, 70, bloomStage);
-        const scale = (pxSize * ROSE_PROJECTION_RATIO) / R;
-        const cx = pxSize * 0.5;
-        const cy = pxSize * 0.51;
+        var th = THEMES[CONFIG.THEME];
+        var tierBright = sp.bright !== undefined ? sp.bright : 0.90;
+        var usePetalShadow = Boolean(sp.hero || bloomStage >= 0.85);
+        var rng = createRng(seed);
+        var mat = buildRotMatrix(sp.rx, sp.ry, sp.rz);
+        var R = lerp(52, 70, bloomStage);
+        var scale = (pxSize * ROSE_PROJECTION_RATIO) / R;
+        var cx = pxSize * 0.5;
+        var cy = pxSize * 0.51;
 
-        const proj = (lx, ly, lz) => {
-          const w = applyRot(mat, lx, ly, lz);
-          const ps = (CONFIG.FOCAL / (CONFIG.CAM_Z - w[2])) * scale;
+        function proj(lx, ly, lz) {
+          var w = applyRot(mat, lx, ly, lz);
+          var ps = (CONFIG.FOCAL / (CONFIG.CAM_Z - w[2])) * scale;
           return { x: cx + w[0] * ps, y: cy - w[1] * ps, z: w[2] };
-        };
+        }
 
-        const evalPetal = (az, halfAng, L, baseR, openAng, phase, ringT, u, v, notchStyle) => {
-          const vv = clamp(v, 0.001, 1);
-          const wProfile = 0.30 + 0.72 * Math.pow(Math.sin(Math.min(1, vv * 0.92) * Math.PI * 0.92), 0.44);
-          const softHeart = notchStyle > 0.5
+        function evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, u, v, notchStyle) {
+          var vv = clamp(v, 0.001, 1);
+          var wProfile = 0.30 + 0.72 * Math.pow(Math.sin(Math.min(1, vv * 0.92) * Math.PI * 0.92), 0.44);
+          var softHeart = notchStyle > 0.5
             ? -0.018 * Math.exp(-(u * u) / 0.14) * vv * vv
             :  0.016 * Math.exp(-(u * u) / 0.12) * vv * vv;
-          const ruffleTop = Math.sin(u * Math.PI * 1.9 + phase) * 0.018 * vv * vv;
-          const vTop = vv * (1 - 0.048 * Math.pow(Math.abs(u), 2.3) + softHeart + ruffleTop);
-          const theta = az + u * halfAng * wProfile;
-          const ct = Math.cos(theta), st = Math.sin(theta);
+          var ruffleTop = Math.sin(u * Math.PI * 1.9 + phase) * 0.018 * vv * vv;
+          var vTop = vv * (1 - 0.048 * Math.pow(Math.abs(u), 2.3) + softHeart + ruffleTop);
+          var theta = az + u * halfAng * wProfile;
+          var ct = Math.cos(theta), st = Math.sin(theta);
 
-          const lipT = Math.max(0, (vv - 0.56) / 0.44);
-          const lipCurl = lerp(0.10, 1.0, bloomStage) * lipT * lipT * R * (0.04 + ringT * 0.21);
-          const sideWave = Math.sin(u * Math.PI * 1.6 + phase) * R * 0.018 * vv * vv * (0.3 + 0.7 * ringT);
-          const cup = (1 - u * u) * R * 0.056 * (1 - ringT * 0.28);
+          var lipT = Math.max(0, (vv - 0.56) / 0.44);
+          var lipCurl = lerp(0.10, 1.0, bloomStage) * lipT * lipT * R * (0.04 + ringT * 0.21);
+          var sideWave = Math.sin(u * Math.PI * 1.6 + phase) * R * 0.018 * vv * vv * (0.3 + 0.7 * ringT);
+          var cup = (1 - u * u) * R * 0.056 * (1 - ringT * 0.28);
 
-          const r = baseR + L * Math.sin(openAng) * Math.pow(Math.max(0.001, vTop), 0.86) + lipCurl + sideWave;
-          const z =
+          var r = baseR + L * Math.sin(openAng) * Math.pow(Math.max(0.001, vTop), 0.86) + lipCurl + sideWave;
+          var z =
             L * Math.cos(openAng) * vTop -
             lipCurl * 0.74 -
             cup * 0.18 +
@@ -644,9 +659,9 @@
             Math.pow(ringT, 1.15) * R * 0.22 +
             0.18 * R * (1 - ringT);
           return [r * ct, r * st, z];
-        };
+        }
 
-        const coreGlow = ctx.createRadialGradient(cx, cy - pxSize * 0.01, pxSize * 0.02, cx, cy, pxSize * 0.34);
+        var coreGlow = ctx.createRadialGradient(cx, cy - pxSize * 0.01, pxSize * 0.02, cx, cy, pxSize * 0.34);
         coreGlow.addColorStop(0.0, rgbStr(scaleRGB(th.core, tierBright), lerp(0.55, 0.72, bloomStage)));
         coreGlow.addColorStop(0.45, rgbStr(scaleRGB(th.shadow, tierBright), 0.54));
         coreGlow.addColorStop(0.85, rgbStr(th.petalDeep, 0.24));
@@ -656,59 +671,70 @@
         ctx.arc(cx, cy, pxSize * 0.34, 0, Math.PI * 2);
         ctx.fill();
 
-        const petalCount = Math.round(lerp(22, sp.petals, bloomStage));
-        const petals = [];
-
-        for (let i = 0; i < petalCount; i++) {
-          const ringT = i / Math.max(1, petalCount - 1);
-          const az = i * GOLDEN_ANGLE + seed * 0.31 + (rng() - 0.5) * 0.07;
-          const halfAng = lerp(0.90, 0.54, Math.pow(ringT, 0.74)) * (0.95 + rng() * 0.10);
-          const L = R * lerp(0.28 + ringT * 0.40, 0.28 + Math.pow(ringT, 0.75) * 0.68, bloomStage);
-          const baseR = R * (0.014 + Math.pow(ringT, 1.12) * lerp(0.10, 0.18, bloomStage));
-          const openAng = lerp(
+        var petalCount = Math.round(lerp(22, sp.petals, bloomStage));
+        var petals = [];
+        for (var i = 0; i < petalCount; i++) {
+          var ringT = i / Math.max(1, petalCount - 1);
+          var az = i * GOLDEN_ANGLE + seed * 0.31 + (rng() - 0.5) * 0.07;
+          var halfAng = lerp(0.90, 0.54, Math.pow(ringT, 0.74)) * (0.95 + rng() * 0.10);
+          var L = R * lerp(0.28 + ringT * 0.40, 0.28 + Math.pow(ringT, 0.75) * 0.68, bloomStage);
+          var baseR = R * (0.014 + Math.pow(ringT, 1.12) * lerp(0.10, 0.18, bloomStage));
+          var openAng = lerp(
             0.10 + Math.pow(ringT, 0.90) * 0.42,
             0.17 + Math.pow(ringT, 0.84) * 1.06,
             bloomStage
           );
-          const phase = i * 2.0 + seed * 0.5;
-          const notchStyle = rng();
+          var phase = i * 2.0 + seed * 0.5;
+          var notchStyle = rng();
 
-          const poly = [];
-          const sideSteps = 6;
-          const topSteps = 12;
-          for (let s = 0; s <= sideSteps; s++) poly.push(proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, -1, 0.04 + (s / sideSteps) * 0.96, notchStyle)));
-          for (let s = 1; s < topSteps; s++) poly.push(proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, -1 + (2 * s) / topSteps, 1, notchStyle)));
-          for (let s = sideSteps; s >= 0; s--) poly.push(proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 1, 0.04 + (s / sideSteps) * 0.96, notchStyle)));
+          var poly = [];
+          var sideSteps = 6;
+          var topSteps = 12;
+          for (var s = 0; s <= sideSteps; s++) {
+            var p1 = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, -1, 0.04 + (s / sideSteps) * 0.96, notchStyle);
+            poly.push(proj(p1[0], p1[1], p1[2]));
+          }
+          for (var st = 1; st < topSteps; st++) {
+            var p2 = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, -1 + (2 * st) / topSteps, 1, notchStyle);
+            poly.push(proj(p2[0], p2[1], p2[2]));
+          }
+          for (var sr = sideSteps; sr >= 0; sr--) {
+            var p3 = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 1, 0.04 + (sr / sideSteps) * 0.96, notchStyle);
+            poly.push(proj(p3[0], p3[1], p3[2]));
+          }
 
-          const rootP = proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.08, notchStyle));
-          const midP  = proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.55, notchStyle));
-          const tipP  = proj(...evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.98, notchStyle));
+          var rp3 = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.08, notchStyle);
+          var mp3 = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.55, notchStyle);
+          var tp3 = evalPetal(az, halfAng, L, baseR, openAng, phase, ringT, 0, 0.98, notchStyle);
+          var rootP = proj(rp3[0], rp3[1], rp3[2]);
+          var midP  = proj(mp3[0], mp3[1], mp3[2]);
+          var tipP  = proj(tp3[0], tp3[1], tp3[2]);
 
           petals.push({
-            poly, rootP, midP, tipP,
-            az, halfAng, L, baseR, openAng, phase, ringT, notchStyle,
+            poly: poly, rootP: rootP, midP: midP, tipP: tipP,
+            az: az, halfAng: halfAng, L: L, baseR: baseR, openAng: openAng,
+            phase: phase, ringT: ringT, notchStyle: notchStyle,
             zKey: midP.z * 0.60 + rootP.z * 0.40 + (1 - ringT) * 1.6,
-            jit: (rng() - 0.5) * 0.06,
+            jit: (rng() - 0.5) * 0.06
           });
         }
 
-        petals.sort((a, b) => a.zKey - b.zKey);
+        petals.sort(function (a, b) { return a.zKey - b.zKey; });
 
-        const gStep = Math.max(4.8, pxSize * (sp.hero ? 0.0086 : 0.0145));
-        const gPx   = Math.max(5.4, pxSize * (sp.hero ? 0.0102 : 0.0176));
+        var gStep = Math.max(4.8, pxSize * (sp.hero ? 0.0086 : 0.0145));
+        var gPx   = Math.max(5.4, pxSize * (sp.hero ? 0.0102 : 0.0176));
 
-        const colDeep   = scaleRGB(th.petalDeep, Math.min(1.0, tierBright));
-        const colShadow = scaleRGB(th.shadow, tierBright);
-        const colCore   = scaleRGB(th.core, tierBright);
-        const colFace   = scaleRGB(mixRGB(th.shadow, th.petalBg, 0.72), tierBright);
-        const colLipOut = scaleRGB(mixRGB(th.mid, th.outer, 0.38), tierBright);
-        const colLipIn  = scaleRGB(mixRGB(th.core, th.mid, 0.52), tierBright);
-        const colRim    = scaleRGB(th.rim, Math.min(1.06, tierBright));
+        var colDeep   = scaleRGB(th.petalDeep, Math.min(1.0, tierBright));
+        var colShadow = scaleRGB(th.shadow, tierBright);
+        var colCore   = scaleRGB(th.core, tierBright);
+        var colFace   = scaleRGB(mixRGB(th.shadow, th.petalBg, 0.72), tierBright);
+        var colLipOut = scaleRGB(mixRGB(th.mid, th.outer, 0.38), tierBright);
+        var colLipIn  = scaleRGB(mixRGB(th.core, th.mid, 0.52), tierBright);
+        var colRim    = scaleRGB(th.rim, Math.min(1.06, tierBright));
 
-        for (let pi = 0; pi < petals.length; pi++) {
-          const pt = petals[pi];
-          const { poly, rootP, tipP, ringT, jit } = pt;
-          const isInner = ringT < 0.35;
+        for (var pi = 0; pi < petals.length; pi++) {
+          var pt = petals[pi];
+          var isInner = pt.ringT < 0.35;
 
           ctx.save();
           if (usePetalShadow) {
@@ -717,14 +743,13 @@
             ctx.shadowOffsetY = Math.max(1, pxSize * 0.004);
           }
           ctx.globalAlpha = 0.94;
-
           ctx.beginPath();
-          ctx.moveTo(poly[0].x, poly[0].y);
-          for (let k = 1; k < poly.length; k++) ctx.lineTo(poly[k].x, poly[k].y);
+          ctx.moveTo(pt.poly[0].x, pt.poly[0].y);
+          for (var k = 1; k < pt.poly.length; k++) ctx.lineTo(pt.poly[k].x, pt.poly[k].y);
           ctx.closePath();
 
-          if (Math.hypot(tipP.x - rootP.x, tipP.y - rootP.y) > 1.0) {
-            const g = ctx.createLinearGradient(rootP.x, rootP.y, tipP.x, tipP.y);
+          if (Math.hypot(pt.tipP.x - pt.rootP.x, pt.tipP.y - pt.rootP.y) > 1.0) {
+            var g = ctx.createLinearGradient(pt.rootP.x, pt.rootP.y, pt.tipP.x, pt.tipP.y);
             g.addColorStop(0.0, rgbStr(colDeep));
             g.addColorStop(0.30, rgbStr(colShadow));
             g.addColorStop(0.76, rgbStr(isInner ? colCore : colFace));
@@ -736,41 +761,45 @@
           ctx.fill();
           ctx.restore();
 
-          const pLen = Math.hypot(tipP.x - rootP.x, tipP.y - rootP.y);
-          const vRows = clamp(Math.round(pLen / (gStep * 0.90)), 3, sp.hero ? 12 : 8);
+          var pLen = Math.hypot(pt.tipP.x - pt.rootP.x, pt.tipP.y - pt.rootP.y);
+          var vRows = clamp(Math.round(pLen / (gStep * 0.90)), 3, sp.hero ? 12 : 8);
 
-          for (let vr = 0; vr < vRows; vr++) {
-            const vt = (vr + 0.32) / vRows;
-            const v = lerp(0.18, 0.88, vt);
+          for (var vr = 0; vr < vRows; vr++) {
+            var vt = (vr + 0.32) / vRows;
+            var v = lerp(0.18, 0.88, vt);
+            var pl3 = evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, pt.ringT, -0.92, v, pt.notchStyle);
+            var pr3 = evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, pt.ringT,  0.92, v, pt.notchStyle);
+            var pL = proj(pl3[0], pl3[1], pl3[2]);
+            var pR = proj(pr3[0], pr3[1], pr3[2]);
+            var arcPx = Math.hypot(pR.x - pL.x, pR.y - pL.y);
+            var uCols = clamp(Math.round(arcPx / (gStep * 0.88)), 4, sp.hero ? 20 : 12);
 
-            const pL = proj(...evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, ringT, -0.92, v, pt.notchStyle));
-            const pR = proj(...evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, ringT,  0.92, v, pt.notchStyle));
-            const arcPx = Math.hypot(pR.x - pL.x, pR.y - pL.y);
-            const uCols = clamp(Math.round(arcPx / (gStep * 0.88)), 4, sp.hero ? 21 : 13);
-
-            for (let uc = 0; uc < uCols; uc++) {
-              const u = uCols === 1 ? 0 : ((uc / (uCols - 1)) * 2 - 1) * 0.90;
-              const pCur = proj(...evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, ringT, u, v, pt.notchStyle));
-              const pNxt = proj(...evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, ringT, Math.min(0.98, u + 0.08), v, pt.notchStyle));
-              let tang = Math.atan2(pNxt.y - pCur.y, pNxt.x - pCur.x);
+            for (var uc = 0; uc < uCols; uc++) {
+              var u = uCols === 1 ? 0 : ((uc / (uCols - 1)) * 2 - 1) * 0.90;
+              var pc3 = evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, pt.ringT, u, v, pt.notchStyle);
+              var pn3 = evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, pt.ringT, Math.min(0.98, u + 0.08), v, pt.notchStyle);
+              var pCur = proj(pc3[0], pc3[1], pc3[2]);
+              var pNxt = proj(pn3[0], pn3[1], pn3[2]);
+              var tang = Math.atan2(pNxt.y - pCur.y, pNxt.x - pCur.x);
               if (Math.cos(tang) < 0) tang += Math.PI;
 
-              let shVal = v < 0.36 ? 0.08 + 0.28 * (v / 0.36) : 0.32 + 0.44 * ((v - 0.36) / 0.64);
+              var shVal = v < 0.36 ? 0.08 + 0.28 * (v / 0.36) : 0.32 + 0.44 * ((v - 0.36) / 0.64);
               if (isInner) shVal = lerp(shVal, 0.50 + 0.26 * v, 0.52);
-              else shVal += 0.12 * ringT * v;
-              shVal = (shVal + (1 - Math.abs(u) * 0.6) * 0.06 + jit) * clamp(tierBright, 0.72, 1.08);
+              else shVal += 0.12 * pt.ringT * v;
+              shVal = (shVal + (1 - Math.abs(u) * 0.6) * 0.06 + pt.jit) * clamp(tierBright, 0.72, 1.08);
               if (bloomStage < 0.5) shVal -= 0.12;
 
-              const shIdx = clamp(Math.round(shVal * (ROSE_SHADES - 1)), 0, ROSE_SHADES - 1);
+              var shIdx = clamp(Math.round(shVal * (ROSE_SHADES - 1)), 0, ROSE_SHADES - 1);
               stampGlyph(ctx, atlas.rose, shIdx, gPx * (0.88 + v * 0.14), pCur.x, pCur.y, tang, (0.40 + 0.38 * v) * clamp(tierBright, 0.80, 1.0));
             }
           }
 
-          const rimCount = sp.hero ? 20 : 13;
-          const rimPts = [];
-          for (let rc = 0; rc < rimCount; rc++) {
-            const u = rc === 0 ? -0.96 : rc === rimCount - 1 ? 0.96 : ((rc / (rimCount - 1)) * 2 - 1) * 0.96;
-            rimPts.push(proj(...evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, ringT, u, 0.98, pt.notchStyle)));
+          var rimCount = sp.hero ? 19 : 13;
+          var rimPts = [];
+          for (var rc = 0; rc < rimCount; rc++) {
+            var ru = rc === 0 ? -0.96 : rc === rimCount - 1 ? 0.96 : ((rc / (rimCount - 1)) * 2 - 1) * 0.96;
+            var rm3 = evalPetal(pt.az, pt.halfAng, pt.L, pt.baseR, pt.openAng, pt.phase, pt.ringT, ru, 0.98, pt.notchStyle);
+            rimPts.push(proj(rm3[0], rm3[1], rm3[2]));
           }
 
           ctx.save();
@@ -783,29 +812,29 @@
           ctx.lineWidth = Math.max(1.0, pxSize * 0.0026);
           ctx.beginPath();
           ctx.moveTo(rimPts[0].x, rimPts[0].y);
-          for (let k = 1; k < rimPts.length; k++) ctx.lineTo(rimPts[k].x, rimPts[k].y);
+          for (var rk = 1; rk < rimPts.length; rk++) ctx.lineTo(rimPts[rk].x, rimPts[rk].y);
           ctx.stroke();
           ctx.restore();
 
-          let accDist = 0;
-          let lastDraw = rimPts[0];
-          const rimSpacing = gStep * 0.74;
-          for (let rc = 0; rc < rimPts.length; rc++) {
-            const pCur = rimPts[rc];
-            const d = Math.hypot(pCur.x - lastDraw.x, pCur.y - lastDraw.y);
-            if (rc > 0 && d + accDist < rimSpacing) {
+          var accDist = 0;
+          var lastDraw = rimPts[0];
+          var rimSpacing = gStep * 0.74;
+          for (var rd = 0; rd < rimPts.length; rd++) {
+            var rpCur = rimPts[rd];
+            var d = Math.hypot(rpCur.x - lastDraw.x, rpCur.y - lastDraw.y);
+            if (rd > 0 && d + accDist < rimSpacing) {
               accDist += d;
-              lastDraw = pCur;
+              lastDraw = rpCur;
               continue;
             }
             accDist = 0;
-            lastDraw = pCur;
-            const pA = rimPts[Math.max(0, rc - 1)];
-            const pB = rimPts[Math.min(rimPts.length - 1, rc + 1)];
-            let tang = Math.atan2(pB.y - pA.y, pB.x - pA.x);
-            if (Math.cos(tang) < 0) tang += Math.PI;
-            const tipShade = clamp(Math.round((isInner ? ROSE_SHADES - 3 : ROSE_SHADES - 1 - (1 - ringT) * 2) * clamp(tierBright, 0.78, 1.0)), 0, ROSE_SHADES - 1);
-            stampGlyph(ctx, atlas.rose, tipShade, gPx * 0.96, pCur.x, pCur.y, tang, 0.84 * clamp(tierBright, 0.80, 1.0));
+            lastDraw = rpCur;
+            var pA = rimPts[Math.max(0, rd - 1)];
+            var pB = rimPts[Math.min(rimPts.length - 1, rd + 1)];
+            var rTang = Math.atan2(pB.y - pA.y, pB.x - pA.x);
+            if (Math.cos(rTang) < 0) rTang += Math.PI;
+            var tipShade = clamp(Math.round((isInner ? ROSE_SHADES - 3 : ROSE_SHADES - 1 - (1 - pt.ringT) * 2) * clamp(tierBright, 0.78, 1.0)), 0, ROSE_SHADES - 1);
+            stampGlyph(ctx, atlas.rose, tipShade, gPx * 0.96, rpCur.x, rpCur.y, rTang, 0.84 * clamp(tierBright, 0.80, 1.0));
           }
         }
 
@@ -814,131 +843,120 @@
       }
 
       // ================================================================
-      // 5. NATURAL FOLIAGE (cBack) + REALISTIC LAYERED KOREAN WRAP & SILK BOW (cFront)
+      // 5. BOUQUET BODY: 34-LEAF WREATH (cBack) + KOREAN WRAP & SILK BOW (cFront)
       // ================================================================
-      const BODY_W = 920, BODY_H = 1140;
-      const BODY_CX = 460, BODY_CY = 530;
-      const BODY_SCALE = 1.94;
-      const MAX_DUST = 2400;
+      var BODY_W = 920, BODY_H = 1140;
+      var BODY_CX = 460, BODY_CY = 530;
+      var BODY_SCALE = 1.94;
+      var MAX_DUST = 2200;
 
       function w2b(wx, wy) {
         return [BODY_CX + wx * BODY_SCALE, BODY_CY - wy * BODY_SCALE];
       }
 
-      /**
-       * Renders a natural organic rose leaflet with curved quadratic midrib,
-       * asymmetric ovate micro-serrated edges, split cross-blade lighting,
-       * ambient bounce tint near tips, lateral veins, and woven 'Ý' glyphs.
-       */
-      function drawBotanicalLeaflet(ctx, rng, th, wx, wy, dirAng, curveAmt, len, wid, brighten, dustArr, isRearOdd, isDeepInner) {
-        const dx = Math.cos(dirAng), dy = Math.sin(dirAng);
-        const px = -dy, py = dx;
+      function drawBotanicalLeaflet(ctx, rng, th, wx, wy, dirAng, curveAmt, len, wid, brighten, dustArr, isRearOdd, isLower) {
+        var dx = Math.cos(dirAng), dy = Math.sin(dirAng);
+        var px = -dy, py = dx;
 
-        const spine = (v) => {
-          const bend = curveAmt * v * v * len;
-          return {
-            x: wx + dx * v * len + px * bend,
-            y: wy + dy * v * len + py * bend,
-          };
-        };
-        const tangent = (v) => {
-          const a = spine(Math.max(0, v - 0.04));
-          const b = spine(Math.min(1, v + 0.04));
-          const tx = b.x - a.x, ty = b.y - a.y;
-          const tl = Math.hypot(tx, ty) || 1;
+        function spine(v) {
+          var bend = curveAmt * v * v * len;
+          return { x: wx + dx * v * len + px * bend, y: wy + dy * v * len + py * bend };
+        }
+        function tangent(v) {
+          var a = spine(Math.max(0, v - 0.04));
+          var b = spine(Math.min(1, v + 0.04));
+          var tx = b.x - a.x, ty = b.y - a.y;
+          var tl = Math.hypot(tx, ty) || 1;
           return { tx: tx / tl, ty: ty / tl, nx: -ty / tl, ny: tx / tl };
-        };
+        }
 
-        const steps = 11;
-        const leftPts = [], rightPts = [], midPts = [];
-        for (let i = 0; i <= steps; i++) {
-          const v = i / steps;
-          const sp = spine(v);
-          const tn = tangent(v);
-          const serrL = i > 1 && i < steps ? (i % 2 === 0 ? 1.055 : 0.945) : 1.0;
-          const serrR = i > 1 && i < steps ? (i % 2 === 0 ? 0.95 : 1.055) : 1.0;
-          const profile = Math.pow(Math.sin(Math.min(1, v * 0.96) * Math.PI), 0.72) * (1 - 0.14 * v * v);
+        var steps = 11;
+        var leftPts = [], rightPts = [], midPts = [];
+        for (var i = 0; i <= steps; i++) {
+          var v = i / steps;
+          var sp = spine(v);
+          var tn = tangent(v);
+          var serrL = i > 1 && i < steps ? (i % 2 === 0 ? 1.05 : 0.95) : 1.0;
+          var serrR = i > 1 && i < steps ? (i % 2 === 0 ? 0.95 : 1.05) : 1.0;
+          var profile = Math.pow(Math.sin(Math.min(1, v * 0.96) * Math.PI), 0.72) * (1 - 0.14 * v * v);
           leftPts.push(w2b(sp.x - tn.nx * wid * 0.95 * profile * serrL, sp.y - tn.ny * wid * 0.95 * profile * serrL));
           rightPts.push(w2b(sp.x + tn.nx * wid * 1.06 * profile * serrR, sp.y + tn.ny * wid * 1.06 * profile * serrR));
           midPts.push(w2b(sp.x, sp.y));
         }
 
-        const pBase = midPts[0];
-        const pTip = midPts[steps];
-
-        const baseCol = isDeepInner
-          ? mixRGB(th.petalDeep, th.stemDark, 0.72)
-          : mixRGB(th.petalDeep, th.stemDark, 0.68);
-        const midCol = isDeepInner
-          ? scaleRGB(th.stemDark, 0.92)
+        var pBase = midPts[0];
+        var pTip = midPts[steps];
+        var baseCol = mixRGB(th.petalDeep, th.stemDark, 0.72);
+        var midCol = isLower
+          ? scaleRGB(th.stemDark, 0.94)
           : isRearOdd
-            ? mixRGB(th.stemDark, th.stemLight, 0.34)
-            : mixRGB(th.stemDark, th.stemLight, 0.56);
-        const bounceTip = isDeepInner
-          ? mixRGB(th.stemDark, th.stemLight, 0.36)
-          : mixRGB(th.stemLight, th.leafBounce, 0.28);
+            ? mixRGB(th.stemDark, th.stemLight, 0.36)
+            : mixRGB(th.stemDark, th.stemLight, 0.58);
+        var tipCol = isLower
+          ? mixRGB(th.stemDark, th.stemLight, 0.42)
+          : mixRGB(th.stemLight, th.leafBounce, 0.30);
 
         ctx.save();
-        if (!isDeepInner) {
-          ctx.shadowColor = 'rgba(10, 4, 8, 0.38)';
-          ctx.shadowBlur = 6;
+        if (!isLower) {
+          ctx.shadowColor = 'rgba(10, 4, 8, 0.34)';
+          ctx.shadowBlur = 5;
           ctx.shadowOffsetY = 2;
         }
-        ctx.globalAlpha = isDeepInner ? 0.88 : 0.95;
+        ctx.globalAlpha = isLower ? 0.90 : 0.96;
         ctx.beginPath();
         ctx.moveTo(leftPts[0][0], leftPts[0][1]);
-        for (let i = 1; i <= steps; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
-        for (let i = steps - 1; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
+        for (var l = 1; l <= steps; l++) ctx.lineTo(leftPts[l][0], leftPts[l][1]);
+        for (var r = steps - 1; r >= 0; r--) ctx.lineTo(rightPts[r][0], rightPts[r][1]);
         ctx.closePath();
 
-        const baseGrad = ctx.createLinearGradient(pBase[0], pBase[1], pTip[0], pTip[1]);
+        var baseGrad = ctx.createLinearGradient(pBase[0], pBase[1], pTip[0], pTip[1]);
         baseGrad.addColorStop(0.0, rgbStr(baseCol));
         baseGrad.addColorStop(0.56, rgbStr(midCol));
-        baseGrad.addColorStop(1.0, rgbStr(bounceTip));
+        baseGrad.addColorStop(1.0, rgbStr(tipCol));
         ctx.fillStyle = baseGrad;
         ctx.fill();
         ctx.restore();
 
         // Split cross-blade lighting (sunlit vs shaded half)
-        if (!isDeepInner) {
+        if (!isLower) {
           ctx.save();
           ctx.beginPath();
           ctx.moveTo(midPts[0][0], midPts[0][1]);
-          for (let i = 1; i <= steps; i++) ctx.lineTo(midPts[i][0], midPts[i][1]);
-          for (let i = steps - 1; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
+          for (var m1 = 1; m1 <= steps; m1++) ctx.lineTo(midPts[m1][0], midPts[m1][1]);
+          for (var r1 = steps - 1; r1 >= 0; r1--) ctx.lineTo(rightPts[r1][0], rightPts[r1][1]);
           ctx.closePath();
-          ctx.fillStyle = rgbStr(mixRGB(th.stemLight, th.leafBounce, 0.22), isRearOdd ? 0.12 : 0.20);
+          ctx.fillStyle = rgbStr(mixRGB(th.stemLight, th.leafBounce, 0.24), isRearOdd ? 0.12 : 0.20);
           ctx.fill();
 
           ctx.beginPath();
           ctx.moveTo(midPts[0][0], midPts[0][1]);
-          for (let i = 1; i <= steps; i++) ctx.lineTo(midPts[i][0], midPts[i][1]);
-          for (let i = steps - 1; i >= 0; i--) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
+          for (var m2 = 1; m2 <= steps; m2++) ctx.lineTo(midPts[m2][0], midPts[m2][1]);
+          for (var l2 = steps - 1; l2 >= 0; l2--) ctx.lineTo(leftPts[l2][0], leftPts[l2][1]);
           ctx.closePath();
           ctx.fillStyle = 'rgba(8, 18, 14, 0.16)';
           ctx.fill();
           ctx.restore();
         }
 
-        // Curved midrib + 4 pairs of subtle lateral veins
+        // Curved midrib + 4 pairs of arched lateral veins
         ctx.save();
-        ctx.strokeStyle = rgbStr(mixRGB(th.stemLight, th.leafBounce, 0.18), isDeepInner ? 0.24 : 0.42);
-        ctx.lineWidth = isDeepInner ? 0.75 : 1.0;
+        ctx.strokeStyle = rgbStr(mixRGB(th.stemLight, th.leafBounce, 0.18), isLower ? 0.24 : 0.42);
+        ctx.lineWidth = isLower ? 0.75 : 1.0;
         ctx.beginPath();
         ctx.moveTo(midPts[0][0], midPts[0][1]);
-        for (let i = 1; i <= steps; i++) ctx.lineTo(midPts[i][0], midPts[i][1]);
+        for (var mv = 1; mv <= steps; mv++) ctx.lineTo(midPts[mv][0], midPts[mv][1]);
         ctx.stroke();
 
-        ctx.strokeStyle = rgbStr(th.stemLight, isDeepInner ? 0.14 : 0.24);
+        ctx.strokeStyle = rgbStr(th.stemLight, isLower ? 0.14 : 0.24);
         ctx.lineWidth = 0.65;
-        for (let vi = 1; vi <= 4; vi++) {
-          const vv = 0.18 + vi * 0.16;
-          const sp0 = spine(vv);
-          const tn0 = tangent(vv);
-          const profile = Math.pow(Math.sin(Math.min(1, vv * 0.96) * Math.PI), 0.72) * 0.72;
-          const cPt = w2b(sp0.x, sp0.y);
-          const lPt = w2b(sp0.x + tn0.tx * len * 0.08 - tn0.nx * wid * profile, sp0.y + tn0.ty * len * 0.08 - tn0.ny * wid * profile);
-          const rPt = w2b(sp0.x + tn0.tx * len * 0.08 + tn0.nx * wid * profile, sp0.y + tn0.ty * len * 0.08 + tn0.ny * wid * profile);
+        for (var vi = 1; vi <= 4; vi++) {
+          var vv = 0.18 + vi * 0.16;
+          var sp0 = spine(vv);
+          var tn0 = tangent(vv);
+          var pf = Math.pow(Math.sin(Math.min(1, vv * 0.96) * Math.PI), 0.72) * 0.72;
+          var cPt = w2b(sp0.x, sp0.y);
+          var lPt = w2b(sp0.x + tn0.tx * len * 0.08 - tn0.nx * wid * pf, sp0.y + tn0.ty * len * 0.08 - tn0.ny * wid * pf);
+          var rPt = w2b(sp0.x + tn0.tx * len * 0.08 + tn0.nx * wid * pf, sp0.y + tn0.ty * len * 0.08 + tn0.ny * wid * pf);
           ctx.beginPath();
           ctx.moveTo(cPt[0], cPt[1]); ctx.lineTo(lPt[0], lPt[1]);
           ctx.moveTo(cPt[0], cPt[1]); ctx.lineTo(rPt[0], rPt[1]);
@@ -946,26 +964,23 @@
         }
         ctx.restore();
 
-        // Woven 'Ý' micro-glyphs aligned along each curved leaflet
-        const rows = isDeepInner ? 4 : 5;
-        for (let vr = 1; vr <= rows; vr++) {
-          const v = vr / (rows + 0.55);
-          const sp = spine(v);
-          const tn = tangent(v);
-          const w = Math.pow(Math.sin(v * Math.PI), 0.72) * wid * 0.66;
-          const cols = (vr === 1 || vr === rows) ? 2 : 3;
-          const gAng = Math.atan2(-tn.ty, tn.tx) + Math.PI * 0.5;
-          for (let uc = 0; uc < cols; uc++) {
-            const u = cols === 1 ? 0 : (uc / (cols - 1)) * 2 - 1;
-            const lx = sp.x + tn.nx * u * w;
-            const ly = sp.y + tn.ny * u * w;
-            const pt = w2b(lx, ly);
-            const shVal = clamp(0.24 + 0.48 * v + 0.18 * brighten + (isRearOdd ? -0.06 : 0.05) + (rng() - 0.5) * 0.08, 0, 1);
-            stampGlyph(
-              ctx, atlas.leaf, Math.round(shVal * (LEAF_SHADES - 1)),
-              5.4 + v * 1.1, pt[0], pt[1], gAng, isDeepInner ? 0.34 : lerp(0.42, 0.62, v)
-            );
-            if (!isDeepInner && dustArr && dustArr.length < MAX_DUST && rng() < 0.08) {
+        // Woven 'Ý' micro-glyphs aligned along leaflet
+        var rows = isLower ? 4 : 5;
+        for (var vr = 1; vr <= rows; vr++) {
+          var rv = vr / (rows + 0.55);
+          var rsp = spine(rv);
+          var rtn = tangent(rv);
+          var rw = Math.pow(Math.sin(rv * Math.PI), 0.72) * wid * 0.66;
+          var cols = (vr === 1 || vr === rows) ? 2 : 3;
+          var gAng = Math.atan2(-rtn.ty, rtn.tx) + Math.PI * 0.5;
+          for (var uc = 0; uc < cols; uc++) {
+            var u = cols === 1 ? 0 : (uc / (cols - 1)) * 2 - 1;
+            var lx = rsp.x + rtn.nx * u * rw;
+            var ly = rsp.y + rtn.ny * u * rw;
+            var gPt = w2b(lx, ly);
+            var shVal = clamp(0.24 + 0.48 * rv + 0.18 * brighten + (isRearOdd ? -0.06 : 0.05) + (rng() - 0.5) * 0.08, 0, 1);
+            stampGlyph(ctx, atlas.leaf, Math.round(shVal * (LEAF_SHADES - 1)), 5.4 + rv * 1.1, gPt[0], gPt[1], gAng, isLower ? 0.34 : lerp(0.42, 0.62, rv));
+            if (!isLower && dustArr && dustArr.length < MAX_DUST && rng() < 0.08) {
               dustArr.push({ x: lx, y: ly, grp: 'leaf', sh: shVal });
             }
           }
@@ -973,625 +988,482 @@
       }
 
       function bakeBouquetBody() {
-        const th = THEMES[CONFIG.THEME];
-        const rng = createRng(6248);
-        const dustParticles = [];
+        var th = THEMES[CONFIG.THEME];
+        var rng = createRng(6248);
+        var dustParticles = [];
 
-        // Reusable tactile cotton frosted-paper grain pattern
-        const grainCanvas = createPaperGrainCanvas(rng);
+        var grainCanvas = createPaperGrainCanvas(rng);
 
-        // ── BACK LAYER (cBack): Real Layered Rear Korean Wrapping Paper + Stems + 34 Foliage Wreath ──
-        const cBack = document.createElement('canvas');
-        cBack.width = BODY_W; cBack.height = BODY_H;
-        const bCtx = cBack.getContext('2d');
-        const bGrain = bCtx.createPattern(grainCanvas, 'repeat');
+        // ── BACK LAYER (cBack): Outer Korean Tissue Wings + Stems + 34-Leaf Ring + 6 Lower Corner Leaves ──
+        var cBack = document.createElement('canvas');
+        cBack.width = BODY_W;
+        cBack.height = BODY_H;
+        var bCtx = cBack.getContext('2d');
+        var bGrain = null;
+        try { bGrain = bCtx.createPattern(grainCanvas, 'repeat'); } catch (e) { bGrain = null; }
 
-        // 1A) Back-left tall softly rounded draped Korean paper wing
-        const traceBackLeft = (c) => {
-          const p0 = w2b(-30, -10);
-          const p1 = w2b(-138, 12);
-          const p2 = w2b(-186, 56);
-          const p3 = w2b(-180, 124);
-          const p4 = w2b(-168, 168);
-          const p5 = w2b(-124, 164);
-          const p6 = w2b(-74, 142);
-          const p7 = w2b(-22, 62);
+        function traceWing(c, side) {
+          var p0 = w2b(side * 28, -8);
+          var p1 = w2b(side * 138, 12);
+          var p2 = w2b(side * 188, 56);
+          var p3 = w2b(side * 182, 120);
+          var p4 = w2b(side * 170, 162);
+          var p5 = w2b(side * 124, 158);
+          var p6 = w2b(side * 72, 138);
+          var p7 = w2b(side * 22, 62);
           c.beginPath();
           c.moveTo(p0[0], p0[1]);
           c.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
           c.quadraticCurveTo(p4[0], p4[1], p5[0], p5[1]);
           c.quadraticCurveTo(p6[0], p6[1], p7[0], p7[1]);
           c.closePath();
-        };
+        }
 
-        bCtx.save();
-        traceBackLeft(bCtx);
-        const blStart = w2b(-178, 166), blEnd = w2b(-30, -8);
-        const blGrad = bCtx.createLinearGradient(blStart[0], blStart[1], blEnd[0], blEnd[1]);
-        blGrad.addColorStop(0.0, rgbStr(th.wrapHi));
-        blGrad.addColorStop(0.45, rgbStr(th.wrapMid));
-        blGrad.addColorStop(1.0, rgbStr(th.wrapLo));
-        bCtx.fillStyle = blGrad;
-        bCtx.fill();
-        if (bGrain) { bCtx.fillStyle = bGrain; bCtx.fill(); }
-        bCtx.restore();
-
-        fillEmbeddedGlyphs(bCtx, traceBackLeft, atlas.wrap, { x0: w2b(-190, 0)[0], y0: w2b(0, 172)[1], x1: w2b(-20, 0)[0], y1: w2b(0, -10)[1] }, 16, 4.8, 0.16, WRAP_SHADES - 2, -0.18);
-
-        bCtx.save();
-        traceBackLeft(bCtx);
-        bCtx.strokeStyle = rgbStr(th.wrapEdge, 0.85);
-        bCtx.lineWidth = 1.25;
-        bCtx.stroke();
-        bCtx.restore();
-
-        // 1B) Back-right softer rounded draped Korean paper wing
-        const traceBackRight = (c) => {
-          const p0 = w2b(30, -10);
-          const p1 = w2b(138, 14);
-          const p2 = w2b(188, 62);
-          const p3 = w2b(182, 120);
-          const p4 = w2b(172, 162);
-          const p5 = w2b(126, 158);
-          const p6 = w2b(74, 138);
-          const p7 = w2b(22, 62);
-          c.beginPath();
-          c.moveTo(p0[0], p0[1]);
-          c.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
-          c.quadraticCurveTo(p4[0], p4[1], p5[0], p5[1]);
-          c.quadraticCurveTo(p6[0], p6[1], p7[0], p7[1]);
-          c.closePath();
-        };
-
-        bCtx.save();
-        traceBackRight(bCtx);
-        const brStart = w2b(176, 160), brEnd = w2b(28, -8);
-        const brGrad = bCtx.createLinearGradient(brStart[0], brStart[1], brEnd[0], brEnd[1]);
-        brGrad.addColorStop(0.0, rgbStr(th.wrapHi));
-        brGrad.addColorStop(0.50, rgbStr(th.wrapMid));
-        brGrad.addColorStop(1.0, rgbStr(th.wrapLo));
-        bCtx.fillStyle = brGrad;
-        bCtx.fill();
-        if (bGrain) { bCtx.fillStyle = bGrain; bCtx.fill(); }
-        bCtx.restore();
-
-        fillEmbeddedGlyphs(bCtx, traceBackRight, atlas.wrap, { x0: w2b(20, 0)[0], y0: w2b(0, 166)[1], x1: w2b(192, 0)[0], y1: w2b(0, -10)[1] }, 16, 4.8, 0.16, WRAP_SHADES - 2, 0.18);
-
-        bCtx.save();
-        traceBackRight(bCtx);
-        bCtx.strokeStyle = rgbStr(th.wrapEdge, 0.80);
-        bCtx.lineWidth = 1.2;
-        bCtx.stroke();
-        bCtx.restore();
-
-        // 1C) Soft pearlescent inner tissue liner peeking behind outer edges (strictly behind roses)
-        bCtx.save();
-        const tL = w2b(-120, 18), tC = w2b(0, -14), tR = w2b(120, 18), tB = w2b(0, -64);
-        bCtx.beginPath();
-        bCtx.moveTo(tL[0], tL[1]);
-        bCtx.quadraticCurveTo(tC[0], tC[1] - 24, tR[0], tR[1]);
-        bCtx.quadraticCurveTo(tR[0] - 40, tB[1], tB[0], tB[1]);
-        bCtx.quadraticCurveTo(tL[0] + 40, tB[1], tL[0], tL[1]);
-        bCtx.closePath();
-        const innerGrad = bCtx.createLinearGradient(tC[0], tL[1] - 18, tC[0], tB[1]);
-        innerGrad.addColorStop(0.0, rgbStr(th.wrapInner, 0.96));
-        innerGrad.addColorStop(1.0, rgbStr(th.wrapLo, 0.92));
-        bCtx.fillStyle = innerGrad;
-        bCtx.fill();
-        if (bGrain) { bCtx.fillStyle = bGrain; bCtx.fill(); }
-        bCtx.restore();
-
-        // 2) Subtle slender converging emerald stems inside the bowl
-        for (let s = 0; s < 16; s++) {
-          const u = lerp(-0.90, 0.90, s / 15);
-          const p0 = w2b(u * 10, CONFIG.WAIST_Y + 4);
-          const pC = w2b(u * 48, 22);
-          const p1 = w2b(u * 114, 98 + Math.cos(u * 1.2) * 56);
+        [-1, 1].forEach(function (side) {
           bCtx.save();
-          const sg = bCtx.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
-          sg.addColorStop(0.0, rgbStr(th.wrapDeep, 0.65));
+          traceWing(bCtx, side);
+          var ws = w2b(side * 176, 160), we = w2b(side * 28, -8);
+          var wg = bCtx.createLinearGradient(ws[0], ws[1], we[0], we[1]);
+          wg.addColorStop(0.0, rgbStr(th.wrapHi, 0.88));
+          wg.addColorStop(0.46, rgbStr(th.wrapMid, 0.82));
+          wg.addColorStop(1.0, rgbStr(th.wrapInner, 0.78));
+          bCtx.fillStyle = wg;
+          bCtx.fill();
+          if (bGrain) { bCtx.fillStyle = bGrain; bCtx.fill(); }
+          bCtx.strokeStyle = rgbStr(th.ribEdge, 0.72);
+          bCtx.lineWidth = 1.25;
+          bCtx.stroke();
+          bCtx.restore();
+        });
+
+        // Slender shaded converging emerald stems inside open collar bowl
+        for (var s = 0; s < 16; s++) {
+          var su = lerp(-0.90, 0.90, s / 15);
+          var sp0 = w2b(su * 10, CONFIG.WAIST_Y + 4);
+          var spC = w2b(su * 48, 22);
+          var sp1 = w2b(su * 114, 98 + Math.cos(su * 1.2) * 56);
+          bCtx.save();
+          var sg = bCtx.createLinearGradient(sp0[0], sp0[1], sp1[0], sp1[1]);
+          sg.addColorStop(0.0, rgbStr(th.wrapLo, 0.65));
           sg.addColorStop(0.55, rgbStr(th.stemDark, 0.78));
           sg.addColorStop(1.0, rgbStr(th.stemLight, 0.44));
           bCtx.strokeStyle = sg;
           bCtx.lineWidth = 2.6;
           bCtx.beginPath();
-          bCtx.moveTo(p0[0], p0[1]);
-          bCtx.quadraticCurveTo(pC[0], pC[1], p1[0], p1[1]);
+          bCtx.moveTo(sp0[0], sp0[1]);
+          bCtx.quadraticCurveTo(spC[0], spC[1], sp1[0], sp1[1]);
           bCtx.stroke();
           bCtx.restore();
         }
 
-        // 3) Single-ring organic crescent-hugging wreath of 34 curved rose leaflets (-48° -> 90° -> 228°)
-        const elCx = 0, elCy = 125, elRx = 146, elRy = 104;
-        const startDeg = -48, endDeg = 228;
-        const samples = 240;
-        const arcPts = [];
-        let cumLen = 0;
-        for (let i = 0; i <= samples; i++) {
-          const deg = lerp(startDeg, endDeg, i / samples);
-          const rad = (deg * Math.PI) / 180;
-          const x = elCx + Math.cos(rad) * elRx;
-          const y = elCy + Math.sin(rad) * elRy;
-          if (i > 0) cumLen += Math.hypot(x - arcPts[i - 1].x, y - arcPts[i - 1].y);
-          arcPts.push({ deg, rad, x, y, s: cumLen });
+        // Single continuous, tight, uniform arc-length-spaced ring of 34 organic rose leaflets
+        var elCx = 0, elCy = 125, elRx = 148, elRy = 106;
+        var startDeg = -48, endDeg = 228;
+        var samples = 240;
+        var arcPts = [];
+        var cumLen = 0;
+        for (var ai = 0; ai <= samples; ai++) {
+          var deg = lerp(startDeg, endDeg, ai / samples);
+          var rad = (deg * Math.PI) / 180;
+          var ax = elCx + Math.cos(rad) * elRx;
+          var ay = elCy + Math.sin(rad) * elRy;
+          if (ai > 0) cumLen += Math.hypot(ax - arcPts[ai - 1].x, ay - arcPts[ai - 1].y);
+          arcPts.push({ deg: deg, rad: rad, x: ax, y: ay, s: cumLen });
         }
-        const totalArc = cumLen;
-        const LEAF_COUNT = 34;
-        const ringLeaves = [];
 
-        for (let i = 0; i < LEAF_COUNT; i++) {
-          const targetS = (i / (LEAF_COUNT - 1)) * totalArc;
-          let lo = 0, hi = arcPts.length - 1;
+        var LEAF_COUNT = 34;
+        var ringLeaves = [];
+        for (var li = 0; li < LEAF_COUNT; li++) {
+          var targetS = (li / (LEAF_COUNT - 1)) * cumLen;
+          var lo = 0, hi = arcPts.length - 1;
           while (lo < hi - 1) {
-            const mid = (lo + hi) >> 1;
+            var mid = (lo + hi) >> 1;
             if (arcPts[mid].s < targetS) lo = mid;
             else hi = mid;
           }
-          const a = arcPts[lo], b = arcPts[hi];
-          const frac = b.s === a.s ? 0 : (targetS - a.s) / (b.s - a.s);
-          const deg = lerp(a.deg, b.deg, frac);
-          const theta = (deg * Math.PI) / 180;
+          var a = arcPts[lo], b = arcPts[hi];
+          var frac = b.s === a.s ? 0 : (targetS - a.s) / (b.s - a.s);
+          var lDeg = lerp(a.deg, b.deg, frac);
+          var theta = (lDeg * Math.PI) / 180;
 
-          let nx = Math.cos(theta) / elRx;
-          let ny = Math.sin(theta) / elRy;
-          const nl = Math.hypot(nx, ny) || 1;
+          var nx = Math.cos(theta) / elRx;
+          var ny = Math.sin(theta) / elRy;
+          var nl = Math.hypot(nx, ny) || 1;
           nx /= nl; ny /= nl;
-          const outNormalAng = Math.atan2(ny, nx);
+          var outNormalAng = Math.atan2(ny, nx);
 
-          // Exact requested gentle inward crescent hug tilt
-          const tilt = -Math.sin(theta - Math.PI / 2) * 0.28 * (1 - 0.55 * Math.max(0, Math.sin(theta)));
-          const leafAng = outNormalAng + tilt + (rng() - 0.5) * 0.05;
+          // Gentle inward crescent-hugging tilt (~14-17 deg upward on sides, upright on crown)
+          var tilt = -Math.sin(theta - Math.PI / 2) * 0.27 * (1 - 0.52 * Math.max(0, Math.sin(theta)));
+          var leafAng = outNormalAng + tilt + (rng() - 0.5) * 0.05;
 
-          const wx = elCx + Math.cos(theta) * elRx - nx * 18;
-          const wy = elCy + Math.sin(theta) * elRy - ny * 18;
+          var lwx = elCx + Math.cos(theta) * elRx - nx * 16;
+          var lwy = elCy + Math.sin(theta) * elRy - ny * 16;
 
-          const len = 44 + (i % 3) * 3.8 + (i % 2) * 2.4;
-          const wid = 10.6 + (i % 3) * 1.3 + (rng() * 1.0);
-          const curveAmt = (-Math.sin(theta - Math.PI / 2) * 0.14) + ((i % 2 === 0 ? 1 : -1) * 0.04);
+          var lLen = 48 + (li % 3) * 3.0;
+          var lWid = 11.2 + (li % 3) * 1.1;
+          var curveAmt = (-Math.sin(theta - Math.PI / 2) * 0.14) + ((li % 2 === 0 ? 1 : -1) * 0.04);
 
           ringLeaves.push({
-            idx: i, wx, wy, leafAng, curveAmt, len, wid,
-            brighten: 0.36 + (i % 2) * 0.24,
-            isRearOdd: i % 2 === 1,
+            wx: lwx, wy: lwy, leafAng: leafAng, curveAmt: curveAmt,
+            len: lLen, wid: lWid, brighten: 0.36 + (li % 2) * 0.24, isRearOdd: li % 2 === 1
           });
         }
 
-        ringLeaves.filter((l) => l.isRearOdd).forEach((lf) => {
-          drawBotanicalLeaflet(bCtx, rng, th, lf.wx, lf.wy, lf.leafAng, lf.curveAmt, lf.len, lf.wid, lf.brighten, dustParticles, true, false);
-        });
-        ringLeaves.filter((l) => !l.isRearOdd).forEach((lf) => {
-          drawBotanicalLeaflet(bCtx, rng, th, lf.wx, lf.wy, lf.leafAng, lf.curveAmt, lf.len, lf.wid, lf.brighten, dustParticles, false, false);
-        });
+        for (var r1 = 0; r1 < ringLeaves.length; r1++) {
+          if (ringLeaves[r1].isRearOdd) {
+            var lf1 = ringLeaves[r1];
+            drawBotanicalLeaflet(bCtx, rng, th, lf1.wx, lf1.wy, lf1.leafAng, lf1.curveAmt, lf1.len, lf1.wid, lf1.brighten, dustParticles, true, false);
+          }
+        }
+        for (var r2 = 0; r2 < ringLeaves.length; r2++) {
+          if (!ringLeaves[r2].isRearOdd) {
+            var lf2 = ringLeaves[r2];
+            drawBotanicalLeaflet(bCtx, rng, th, lf2.wx, lf2.wy, lf2.leafAng, lf2.curveAmt, lf2.len, lf2.wid, lf2.brighten, dustParticles, false, false);
+          }
+        }
 
-        // 8 recessed deeper-shadow inner collar leaflets strictly in cBack
-        const innerAngles = [-142, -124, -108, -94, -86, -72, -56, -38];
-        innerAngles.forEach((deg, idx) => {
-          const rad = (deg * Math.PI) / 180;
-          const u = (deg + 90) / 52;
-          const wx = Math.sin(u * 1.15) * 102;
-          const wy = 8 + Math.pow(Math.abs(u), 1.45) * 32;
-          drawBotanicalLeaflet(bCtx, rng, th, wx, wy, rad + (idx % 2 === 0 ? 0.08 : -0.08), u * -0.10, 34, 11.4, 0.28, dustParticles, true, true);
-        });
+        // 6 tucked lower-side leaves framing bottom corners behind the collar
+        var lowerCorners = [-142, -124, -108, -72, -56, -38];
+        for (var lc = 0; lc < lowerCorners.length; lc++) {
+          var ld = lowerCorners[lc];
+          var lrad = (ld * Math.PI) / 180;
+          var lu = (ld + 90) / 52;
+          drawBotanicalLeaflet(bCtx, rng, th, Math.sin(lu * 1.15) * 104, 8 + Math.pow(Math.abs(lu), 1.45) * 30, lrad, lu * -0.10, 34, 11.4, 0.28, dustParticles, true, true);
+        }
 
-        // ~70 delicate baby's breath mist specks behind outer leaf tips
-        for (let i = 0; i < 70; i++) {
-          const ang = lerp(0.08, Math.PI - 0.08, rng());
-          const rad = 124 + rng() * 42;
-          const bx = Math.cos(ang) * rad * 1.04;
-          const by = 124 + Math.sin(ang) * rad * 0.78;
-          if (by < 56 || by > 246) continue;
-          const pt = w2b(bx, by);
-          const twinkle = 0.20 + 0.36 * rng();
-          stampGlyph(
-            bCtx, atlas.wrap, clamp(Math.round((0.72 + 0.28 * rng()) * (WRAP_SHADES - 1)), 0, WRAP_SHADES - 1),
-            4.2 + rng() * 1.6, pt[0], pt[1], rng() * Math.PI, twinkle
-          );
-          if (dustParticles.length < MAX_DUST && i % 5 === 0) {
-            dustParticles.push({ x: bx, y: by, grp: 'wrap', sh: twinkle });
+        // ~80 delicate baby's breath mist specks behind outer leaf tips
+        for (var bb = 0; bb < 80; bb++) {
+          var bang = lerp(0.06, Math.PI - 0.06, rng());
+          var brad = 122 + rng() * 44;
+          var bx = Math.cos(bang) * brad * 1.04;
+          var by = 124 + Math.sin(bang) * brad * 0.78;
+          if (by < 54 || by > 246) continue;
+          var bPt = w2b(bx, by);
+          var tw = 0.22 + 0.36 * rng();
+          stampGlyph(bCtx, atlas.wrap, clamp(Math.round((0.72 + 0.28 * rng()) * (WRAP_SHADES - 1)), 0, WRAP_SHADES - 1), 4.2 + rng() * 1.6, bPt[0], bPt[1], rng() * Math.PI, tw);
+          if (dustParticles.length < MAX_DUST && bb % 5 === 0) {
+            dustParticles.push({ x: bx, y: by, grp: 'wrap', sh: tw });
           }
         }
         bCtx.globalAlpha = 1;
 
-        // ── FRONT LAYER (cFront): 3 Realistic Multi-Layered Draped Cross-Wrap Sheets + Seamless Silk Satin Bow ──
-        const cFront = document.createElement('canvas');
-        cFront.width = BODY_W; cFront.height = BODY_H;
-        const fCtx = cFront.getContext('2d');
-        const fGrain = fCtx.createPattern(grainCanvas, 'repeat');
+        // ── FRONT LAYER (cFront): Luminous Opaque Multi-Layered Korean Wrap + Seamless Silk Satin Bow ──
+        var cFront = document.createElement('canvas');
+        cFront.width = BODY_W;
+        cFront.height = BODY_H;
+        var fCtx = cFront.getContext('2d');
+        var fGrain = null;
+        try { fGrain = fCtx.createPattern(grainCanvas, 'repeat'); } catch (e) { fGrain = null; }
 
-        // ──────────────────────────────────────────────────────────────────
-        // SHEET 1: Central Inner Hourglass Under-Wrap & Base Flared Skirt
-        // (100% opaque, brightly lit matte pearl down to wy = -195!)
-        // ──────────────────────────────────────────────────────────────────
-        const traceSheet1 = (c) => {
-          const pTL = w2b(-128, 22), pTC1 = w2b(-64, 0), pTC2 = w2b(64, 0), pTR = w2b(130, 22);
-          const pRC = w2b(56, -34), pRW = w2b(26, -66);
-          const pRS = w2b(56, -124), pBR = w2b(78, -182);
-          const pBC1 = w2b(34, -195), pBC2 = w2b(-32, -195), pBL = w2b(-74, -184);
-          const pLS = w2b(-52, -124), pLW = w2b(-26, -66), pLC = w2b(-56, -34);
-
+        // Layer A — Fully opaque flared skirt (WAIST_Y=-66 down to y=-195)
+        function traceLayerA(c) {
+          var pTL = w2b(-22, -64), pTR = w2b(22, -64);
+          var pRS = w2b(54, -124), pBR = w2b(80, -182);
+          var pC1 = w2b(36, -195), pC2 = w2b(-36, -195);
+          var pBL = w2b(-78, -184), pLS = w2b(-52, -124);
           c.beginPath();
           c.moveTo(pTL[0], pTL[1]);
-          c.bezierCurveTo(pTC1[0], pTC1[1], pTC2[0], pTC2[1], pTR[0], pTR[1]);
-          c.quadraticCurveTo(pRC[0], pRC[1], pRW[0], pRW[1]);
+          c.lineTo(pTR[0], pTR[1]);
           c.quadraticCurveTo(pRS[0], pRS[1], pBR[0], pBR[1]);
-          c.bezierCurveTo(pBC1[0], pBC1[1], pBC2[0], pBC2[1], pBL[0], pBL[1]);
-          c.quadraticCurveTo(pLS[0], pLS[1], pLW[0], pLW[1]);
-          c.quadraticCurveTo(pLC[0], pLC[1], pTL[0], pTL[1]);
+          c.bezierCurveTo(pC1[0], pC1[1], pC2[0], pC2[1], pBL[0], pBL[1]);
+          c.quadraticCurveTo(pLS[0], pLS[1], pTL[0], pTL[1]);
           c.closePath();
-        };
+        }
 
+        // Layer B — Center inner soft collar cuff sitting behind diagonal sheets
+        // Exact midpoint y = 1.0 (safely below Hero bottom y = 8.2!)
+        function traceLayerB(c) {
+          var pTL = w2b(-122, 18), pTC = w2b(0, -16), pTR = w2b(122, 18);
+          var pRW = w2b(24, -66), pLW = w2b(-24, -66);
+          c.beginPath();
+          c.moveTo(pTL[0], pTL[1]);
+          c.quadraticCurveTo(pTC[0], pTC[1], pTR[0], pTR[1]);
+          c.quadraticCurveTo(w2b(58, -32)[0], w2b(58, -32)[1], pRW[0], pRW[1]);
+          c.lineTo(pLW[0], pLW[1]);
+          c.quadraticCurveTo(w2b(-58, -32)[0], w2b(-58, -32)[1], pTL[0], pTL[1]);
+          c.closePath();
+        }
+
+        // Render Layer B
         fCtx.save();
-        traceSheet1(fCtx);
-        const s1L = w2b(-96, 18), s1R = w2b(86, -190);
-        const s1Grad = fCtx.createLinearGradient(s1L[0], s1L[1], s1R[0], s1R[1]);
-        s1Grad.addColorStop(0.0, rgbStr(th.wrapHi));
-        s1Grad.addColorStop(0.38, rgbStr(th.wrapMid));
-        s1Grad.addColorStop(0.76, rgbStr(th.wrapMid));
-        s1Grad.addColorStop(1.0, rgbStr(th.wrapLo));
-        fCtx.fillStyle = s1Grad;
+        traceLayerB(fCtx);
+        var bGrad = fCtx.createLinearGradient(w2b(0, 18)[0], w2b(0, 18)[1], w2b(0, -66)[0], w2b(0, -66)[1]);
+        bGrad.addColorStop(0.0, rgbStr(th.wrapInner));
+        bGrad.addColorStop(0.55, rgbStr(th.wrapMid));
+        bGrad.addColorStop(1.0, rgbStr(th.wrapLo));
+        fCtx.fillStyle = bGrad;
+        fCtx.fill();
+        if (fGrain) { fCtx.fillStyle = fGrain; fCtx.fill(); }
+        fCtx.restore();
+
+        // Render Layer A (fully opaque bright skirt down to scalloped hem)
+        fCtx.save();
+        traceLayerA(fCtx);
+        var aGrad = fCtx.createLinearGradient(w2b(-66, -66)[0], w2b(-66, -66)[1], w2b(72, -190)[0], w2b(72, -190)[1]);
+        aGrad.addColorStop(0.0, rgbStr(th.wrapHi));
+        aGrad.addColorStop(0.42, rgbStr(th.wrapMid));
+        aGrad.addColorStop(0.82, rgbStr(th.wrapMid));
+        aGrad.addColorStop(1.0, rgbStr(th.wrapLo));
+        fCtx.fillStyle = aGrad;
         fCtx.fill();
 
-        // 5 broad curved pleated folds radiating down from waist to bottom hem (zero black valleys!)
         fCtx.save();
-        traceSheet1(fCtx);
+        traceLayerA(fCtx);
         fCtx.clip();
-        const skirtFolds = [
-          { wx0: -18, wx1: -56, mode: 'hi', a: 0.30 },
-          { wx0:  -8, wx1: -28, mode: 'lo', a: 0.32 },
-          { wx0:   0, wx1:   2, mode: 'hi', a: 0.36 },
-          { wx0:  10, wx1:  32, mode: 'lo', a: 0.34 },
-          { wx0:  18, wx1:  60, mode: 'hi', a: 0.24 },
+        var skirtFolds = [
+          { x0: -20, x1: -66, mode: 'hi', a: 0.28 },
+          { x0: -14, x1: -48, mode: 'lo', a: 0.26 },
+          { x0:  -8, x1: -28, mode: 'hi', a: 0.30 },
+          { x0:  -2, x1: -10, mode: 'lo', a: 0.24 },
+          { x0:   2, x1:  10, mode: 'hi', a: 0.34 },
+          { x0:   8, x1:  28, mode: 'lo', a: 0.28 },
+          { x0:  14, x1:  48, mode: 'hi', a: 0.26 },
+          { x0:  20, x1:  68, mode: 'lo', a: 0.24 }
         ];
-        skirtFolds.forEach((fd) => {
-          const a0 = w2b(fd.wx0 - 6, CONFIG.WAIST_Y + 2);
-          const a1 = w2b(fd.wx0 + 6, CONFIG.WAIST_Y + 2);
-          const b1 = w2b(fd.wx1 + 14, -196);
-          const b0 = w2b(fd.wx1 - 14, -196);
-          const c0 = w2b(lerp(fd.wx0, fd.wx1, 0.45), -130);
+        for (var sf = 0; sf < skirtFolds.length; sf++) {
+          var fd = skirtFolds[sf];
+          var fa0 = w2b(fd.x0 - 4, CONFIG.WAIST_Y + 2);
+          var fa1 = w2b(fd.x0 + 4, CONFIG.WAIST_Y + 2);
+          var fb1 = w2b(fd.x1 + 12, -196);
+          var fb0 = w2b(fd.x1 - 12, -196);
+          var fc0 = w2b(lerp(fd.x0, fd.x1, 0.45), -130);
           fCtx.fillStyle = fd.mode === 'hi'
-            ? rgbStr(th.wrapEdge, fd.a)
-            : rgbStr(th.wrapDeep, fd.a);
+            ? rgbStr(th.ribEdge, fd.a)
+            : rgbStr(th.wrapLo, fd.a + 0.08);
           fCtx.beginPath();
-          fCtx.moveTo(a0[0], a0[1]);
-          fCtx.lineTo(a1[0], a1[1]);
-          fCtx.quadraticCurveTo(c0[0] + 10, c0[1], b1[0], b1[1]);
-          fCtx.lineTo(b0[0], b0[1]);
-          fCtx.quadraticCurveTo(c0[0] - 10, c0[1], a0[0], a0[1]);
+          fCtx.moveTo(fa0[0], fa0[1]);
+          fCtx.lineTo(fa1[0], fa1[1]);
+          fCtx.quadraticCurveTo(fc0[0] + 8, fc0[1], fb1[0], fb1[1]);
+          fCtx.lineTo(fb0[0], fb0[1]);
+          fCtx.quadraticCurveTo(fc0[0] - 8, fc0[1], fa0[0], fa0[1]);
           fCtx.closePath();
           fCtx.fill();
-        });
-        if (fGrain) {
-          fCtx.fillStyle = fGrain;
-          fCtx.fillRect(0, 0, BODY_W, BODY_H);
         }
+        if (fGrain) { fCtx.fillStyle = fGrain; fCtx.fillRect(0, 0, BODY_W, BODY_H); }
         fCtx.restore();
         fCtx.restore();
 
-        fillEmbeddedGlyphs(fCtx, traceSheet1, atlas.wrap, { x0: w2b(-132, 0)[0], y0: w2b(0, 26)[1], x1: w2b(134, 0)[0], y1: w2b(0, -198)[1] }, 14, 4.7, 0.16, WRAP_SHADES - 2, 0.0);
+        fillEmbeddedGlyphs(fCtx, traceLayerA, atlas.wrap, { x0: w2b(-82, 0)[0], y0: w2b(0, -62)[1], x1: w2b(84, 0)[0], y1: w2b(0, -198)[1] }, 14, 4.7, 0.16, WRAP_SHADES - 2, 0.0);
 
-        // Crisp cut-paper bottom hem highlight
+        // Crisp 1.4px pearl cut-hem highlight
         fCtx.save();
-        const hemBL = w2b(-74, -184), hemC1 = w2b(-32, -195), hemC2 = w2b(34, -195), hemBR = w2b(78, -182);
-        fCtx.strokeStyle = rgbStr(th.wrapEdge, 0.85);
-        fCtx.lineWidth = 1.2;
+        fCtx.strokeStyle = rgbStr(th.ribEdge, 0.88);
+        fCtx.lineWidth = 1.4;
+        var hBR = w2b(80, -182), hC1 = w2b(36, -195), hC2 = w2b(-36, -195), hBL = w2b(-78, -184);
         fCtx.beginPath();
-        fCtx.moveTo(hemBL[0], hemBL[1]);
-        fCtx.bezierCurveTo(hemC1[0], hemC1[1], hemC2[0], hemC2[1], hemBR[0], hemBR[1]);
+        fCtx.moveTo(hBR[0], hBR[1]);
+        fCtx.bezierCurveTo(hC1[0], hC1[1], hC2[0], hC2[1], hBL[0], hBL[1]);
         fCtx.stroke();
         fCtx.restore();
 
-        // ──────────────────────────────────────────────────────────────────
-        // SHEET 2: Left Draped Diagonal Cross-Wrap Flap
-        // ──────────────────────────────────────────────────────────────────
-        const traceSheet2 = (c) => {
-          const p0 = w2b(-158, 40), pC1 = w2b(-118, 12), pC2 = w2b(-52, 6), p1 = w2b(26, -12);
-          const pIn1 = w2b(14, -44), pInW = w2b(0, -66), pInS = w2b(4, -130), pBR = w2b(6, -184);
-          const pHC = w2b(-42, -189), pBL = w2b(-84, -180);
-          const pLS = w2b(-52, -124), pLW = w2b(-26, -66), pLC1 = w2b(-48, -50), pLC2 = w2b(-142, -16);
-
+        // Layer C — Left overlapping diagonal Korean sheet
+        function traceLayerC(c) {
+          var p0 = w2b(-160, 38), c1 = w2b(-114, 10), c2 = w2b(-48, 2), p1 = w2b(28, -14);
+          var pW = w2b(0, -66), pLW = w2b(-24, -66), l1 = w2b(-52, -46), l2 = w2b(-144, -14);
           c.beginPath();
           c.moveTo(p0[0], p0[1]);
-          c.bezierCurveTo(pC1[0], pC1[1], pC2[0], pC2[1], p1[0], p1[1]);
-          c.quadraticCurveTo(pIn1[0], pIn1[1], pInW[0], pInW[1]);
-          c.quadraticCurveTo(pInS[0], pInS[1], pBR[0], pBR[1]);
-          c.quadraticCurveTo(pHC[0], pHC[1], pBL[0], pBL[1]);
-          c.quadraticCurveTo(pLS[0], pLS[1], pLW[0], pLW[1]);
-          c.bezierCurveTo(pLC1[0], pLC1[1], pLC2[0], pLC2[1], p0[0], p0[1]);
+          c.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], p1[0], p1[1]);
+          c.quadraticCurveTo(w2b(16, -44)[0], w2b(16, -44)[1], pW[0], pW[1]);
+          c.lineTo(pLW[0], pLW[1]);
+          c.bezierCurveTo(l1[0], l1[1], l2[0], l2[1], p0[0], p0[1]);
           c.closePath();
-        };
+        }
 
-        // Soft directional drop shadow beneath Sheet 2 onto Sheet 1
+        // Soft drop shadow cast onto Layer B
         fCtx.save();
         fCtx.translate(3, 5);
-        traceSheet2(fCtx);
-        fCtx.fillStyle = rgbStr(th.wrapDeep, 0.34);
+        traceLayerC(fCtx);
+        fCtx.fillStyle = rgbStr(th.wrapLo, 0.36);
         fCtx.fill();
         fCtx.restore();
 
         fCtx.save();
-        traceSheet2(fCtx);
-        const s2A = w2b(-148, 36), s2B = w2b(18, -172);
-        const s2Grad = fCtx.createLinearGradient(s2A[0], s2A[1], s2B[0], s2B[1]);
-        s2Grad.addColorStop(0.0, rgbStr(th.wrapHi));
-        s2Grad.addColorStop(0.42, rgbStr(th.wrapMid));
-        s2Grad.addColorStop(0.84, rgbStr(th.wrapLo));
-        s2Grad.addColorStop(1.0, rgbStr(th.wrapMid));
-        fCtx.fillStyle = s2Grad;
+        traceLayerC(fCtx);
+        var cGrad = fCtx.createLinearGradient(w2b(-148, 36)[0], w2b(-148, 36)[1], w2b(18, -66)[0], w2b(18, -66)[1]);
+        cGrad.addColorStop(0.0, rgbStr(th.wrapHi));
+        cGrad.addColorStop(0.48, rgbStr(th.wrapMid));
+        cGrad.addColorStop(1.0, rgbStr(th.wrapLo));
+        fCtx.fillStyle = cGrad;
         fCtx.fill();
 
         fCtx.save();
-        traceSheet2(fCtx);
+        traceLayerC(fCtx);
         fCtx.clip();
-
-        // 4 broad organic tension creases pinching into (-4, -66) and fanning into lower skirt
-        const s2Creases = [
-          { sx: -124, sy: 16, ex: -66, ey: -178, isHi: true },
-          { sx:  -84, sy:  8, ex: -42, ey: -186, isHi: false },
-          { sx:  -42, sy:  2, ex: -18, ey: -186, isHi: true },
-          { sx:   -6, sy: -6, ex:   0, ey: -182, isHi: false },
+        var cCreases = [
+          { x: -124, y: 16, hi: true },
+          { x:  -84, y:  8, hi: false },
+          { x:  -42, y:  0, hi: true },
+          { x:   -6, y: -8, hi: false }
         ];
-        s2Creases.forEach((cr) => {
-          const pTop = w2b(cr.sx, cr.sy);
-          const pWst = w2b(-4, -66);
-          const pBot = w2b(cr.ex, cr.ey);
-          fCtx.strokeStyle = cr.isHi ? rgbStr(th.wrapEdge, 0.28) : rgbStr(th.wrapDeep, 0.28);
-          fCtx.lineWidth = cr.isHi ? 7.5 : 9.0;
+        for (var cc = 0; cc < cCreases.length; cc++) {
+          var cr = cCreases[cc];
+          fCtx.strokeStyle = cr.hi ? rgbStr(th.ribEdge, 0.28) : rgbStr(th.wrapLo, 0.32);
+          fCtx.lineWidth = 7.0;
           fCtx.lineCap = 'round';
           fCtx.beginPath();
-          fCtx.moveTo(pTop[0], pTop[1]);
-          fCtx.quadraticCurveTo(pWst[0], pWst[1], pBot[0], pBot[1]);
+          fCtx.moveTo(w2b(cr.x, cr.y)[0], w2b(cr.x, cr.y)[1]);
+          fCtx.quadraticCurveTo(w2b(lerp(cr.x, -4, 0.5), -36)[0], w2b(lerp(cr.x, -4, 0.5), -36)[1], w2b(-4, -66)[0], w2b(-4, -66)[1]);
           fCtx.stroke();
-        });
-
-        // Subtle rose-pink ambient bounce light kissing the upper 18px cuff below roses
-        const b2Top = w2b(-80, 26), b2Bot = w2b(-80, -8);
-        const b2Grad = fCtx.createLinearGradient(b2Top[0], b2Top[1], b2Bot[0], b2Bot[1]);
-        b2Grad.addColorStop(0.0, rgbStr(th.mid, 0.16));
-        b2Grad.addColorStop(1.0, 'rgba(0,0,0,0)');
-        fCtx.fillStyle = b2Grad;
-        fCtx.fillRect(0, b2Top[1] - 40, BODY_W, b2Bot[1] - b2Top[1] + 55);
-
-        if (fGrain) {
-          fCtx.fillStyle = fGrain;
-          fCtx.fillRect(0, 0, BODY_W, BODY_H);
         }
+        var b2G = fCtx.createLinearGradient(w2b(-80, 24)[0], w2b(-80, 24)[1], w2b(-80, -8)[0], w2b(-80, -8)[1]);
+        b2G.addColorStop(0.0, rgbStr(th.mid, 0.16));
+        b2G.addColorStop(1.0, 'rgba(0,0,0,0)');
+        fCtx.fillStyle = b2G;
+        fCtx.fillRect(0, w2b(0, 44)[1], BODY_W, 95);
+        if (fGrain) { fCtx.fillStyle = fGrain; fCtx.fillRect(0, 0, BODY_W, BODY_H); }
         fCtx.restore();
         fCtx.restore();
 
-        fillEmbeddedGlyphs(fCtx, traceSheet2, atlas.wrap, { x0: w2b(-160, 0)[0], y0: w2b(0, 44)[1], x1: w2b(28, 0)[0], y1: w2b(0, -192)[1] }, 14, 4.7, 0.18, WRAP_SHADES - 2, -0.14);
+        fillEmbeddedGlyphs(fCtx, traceLayerC, atlas.wrap, { x0: w2b(-162, 0)[0], y0: w2b(0, 42)[1], x1: w2b(30, 0)[0], y1: w2b(0, -68)[1] }, 14, 4.7, 0.18, WRAP_SHADES - 2, -0.14);
 
-        // Rolled paper lip highlight (top edge) & crisp hem rim (bottom edge)
         fCtx.save();
-        fCtx.strokeStyle = rgbStr(th.wrapEdge, 0.90);
-        fCtx.lineWidth = 1.6;
-        const s2Top0 = w2b(-158, 40), s2TopC1 = w2b(-118, 12), s2TopC2 = w2b(-52, 6), s2Top1 = w2b(26, -12);
+        fCtx.strokeStyle = rgbStr(th.ribEdge, 0.90);
+        fCtx.lineWidth = 1.5;
         fCtx.beginPath();
-        fCtx.moveTo(s2Top0[0], s2Top0[1]);
-        fCtx.bezierCurveTo(s2TopC1[0], s2TopC1[1], s2TopC2[0], s2TopC2[1], s2Top1[0], s2Top1[1]);
-        fCtx.stroke();
-
-        fCtx.lineWidth = 1.1;
-        fCtx.strokeStyle = rgbStr(th.wrapEdge, 0.78);
-        const s2H0 = w2b(-84, -180), s2HC = w2b(-42, -189), s2H1 = w2b(6, -184);
-        fCtx.beginPath();
-        fCtx.moveTo(s2H0[0], s2H0[1]);
-        fCtx.quadraticCurveTo(s2HC[0], s2HC[1], s2H1[0], s2H1[1]);
+        fCtx.moveTo(w2b(-160, 38)[0], w2b(-160, 38)[1]);
+        fCtx.bezierCurveTo(w2b(-114, 10)[0], w2b(-114, 10)[1], w2b(-48, 2)[0], w2b(-48, 2)[1], w2b(28, -14)[0], w2b(28, -14)[1]);
         fCtx.stroke();
         fCtx.restore();
 
-        // ──────────────────────────────────────────────────────────────────
-        // SHEET 3: Right Overlapping Draped Cross-Wrap Flap (FRONTMOST!)
-        // ──────────────────────────────────────────────────────────────────
-        const traceSheet3 = (c) => {
-          const p0 = w2b(160, 42), pC1 = w2b(116, 12), pC2 = w2b(46, 0), p1 = w2b(-34, -22);
-          const pOvW = w2b(-24, -66), pOvB = w2b(-18, -188);
-          const pHC = w2b(36, -194), pBR = w2b(88, -180);
-          const pRS = w2b(56, -124), pRW = w2b(27, -66), pRC1 = w2b(48, -46), pRC2 = w2b(142, -14);
-
+        // Layer D — Right overlapping front Korean sheet
+        function traceLayerD(c) {
+          var p0 = w2b(160, 40), c1 = w2b(114, 10), c2 = w2b(44, -2), p1 = w2b(-36, -24);
+          var pW = w2b(-14, -66), pRW = w2b(24, -66), r1 = w2b(52, -46), r2 = w2b(144, -14);
           c.beginPath();
           c.moveTo(p0[0], p0[1]);
-          c.bezierCurveTo(pC1[0], pC1[1], pC2[0], pC2[1], p1[0], p1[1]);
-          c.quadraticCurveTo(pOvW[0], pOvW[1], pOvB[0], pOvB[1]);
-          c.quadraticCurveTo(pHC[0], pHC[1], pBR[0], pBR[1]);
-          c.quadraticCurveTo(pRS[0], pRS[1], pRW[0], pRW[1]);
-          c.bezierCurveTo(pRC1[0], pRC1[1], pRC2[0], pRC2[1], p0[0], p0[1]);
+          c.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], p1[0], p1[1]);
+          c.quadraticCurveTo(w2b(-28, -46)[0], w2b(-28, -46)[1], pW[0], pW[1]);
+          c.lineTo(pRW[0], pRW[1]);
+          c.bezierCurveTo(r1[0], r1[1], r2[0], r2[1], p0[0], p0[1]);
           c.closePath();
-        };
+        }
 
-        // Soft diagonal overlap shadow cast left/down onto Sheet 2 (primary 3D depth cue!)
+        // Soft diagonal drop shadow cast onto Layer C
         fCtx.save();
         fCtx.translate(-5, 5);
-        traceSheet3(fCtx);
-        fCtx.fillStyle = rgbStr(th.wrapDeep, 0.38);
+        traceLayerD(fCtx);
+        fCtx.fillStyle = rgbStr(th.wrapLo, 0.42);
         fCtx.fill();
         fCtx.restore();
 
         fCtx.save();
-        traceSheet3(fCtx);
-        const s3A = w2b(142, 34), s3B = w2b(-26, -172);
-        const s3Grad = fCtx.createLinearGradient(s3A[0], s3A[1], s3B[0], s3B[1]);
-        s3Grad.addColorStop(0.0, rgbStr(th.wrapLo));
-        s3Grad.addColorStop(0.32, rgbStr(th.wrapMid));
-        s3Grad.addColorStop(0.56, rgbStr(th.wrapHi));
-        s3Grad.addColorStop(1.0, rgbStr(th.wrapMid));
-        fCtx.fillStyle = s3Grad;
+        traceLayerD(fCtx);
+        var dGrad = fCtx.createLinearGradient(w2b(144, 34)[0], w2b(144, 34)[1], w2b(-26, -66)[0], w2b(-26, -66)[1]);
+        dGrad.addColorStop(0.0, rgbStr(th.wrapLo));
+        dGrad.addColorStop(0.35, rgbStr(th.wrapMid));
+        dGrad.addColorStop(0.62, rgbStr(th.wrapHi));
+        dGrad.addColorStop(1.0, rgbStr(th.wrapMid));
+        fCtx.fillStyle = dGrad;
         fCtx.fill();
 
         fCtx.save();
-        traceSheet3(fCtx);
+        traceLayerD(fCtx);
         fCtx.clip();
-
-        // 5 broad organic tension creases converging at (0, -66) and fanning down right skirt
-        const s3Creases = [
-          { sx: 132, sy: 18, ex: 70, ey: -180, isHi: true },
-          { sx:  92, sy:  8, ex: 46, ey: -188, isHi: false },
-          { sx:  46, sy:  0, ex: 22, ey: -190, isHi: true },
-          { sx:   6, sy: -10, ex:  0, ey: -188, isHi: false },
-          { sx: -22, sy: -18, ex: -12, ey: -186, isHi: true },
+        var dCreases = [
+          { x: 132, y: 18, hi: true },
+          { x:  92, y:  8, hi: false },
+          { x:  46, y: -2, hi: true },
+          { x:   4, y: -12, hi: false }
         ];
-        s3Creases.forEach((cr) => {
-          const pTop = w2b(cr.sx, cr.sy);
-          const pWst = w2b(0, -66);
-          const pBot = w2b(cr.ex, cr.ey);
-          fCtx.strokeStyle = cr.isHi ? rgbStr(th.wrapEdge, 0.30) : rgbStr(th.wrapDeep, 0.28);
-          fCtx.lineWidth = cr.isHi ? 7.5 : 9.0;
+        for (var dc = 0; dc < dCreases.length; dc++) {
+          var dcr = dCreases[dc];
+          fCtx.strokeStyle = dcr.hi ? rgbStr(th.ribEdge, 0.30) : rgbStr(th.wrapLo, 0.32);
+          fCtx.lineWidth = 7.0;
           fCtx.lineCap = 'round';
           fCtx.beginPath();
-          fCtx.moveTo(pTop[0], pTop[1]);
-          fCtx.quadraticCurveTo(pWst[0], pWst[1], pBot[0], pBot[1]);
-          fCtx.stroke();
-        });
-
-        // Subtle radial pinched waist micro-ripples around WAIST_Y = -66
-        for (let r = 0; r < 6; r++) {
-          const ang = -1.2 + (r / 5) * 2.4;
-          const p0 = w2b(Math.sin(ang) * 4, CONFIG.WAIST_Y);
-          const p1 = w2b(Math.sin(ang) * 18, CONFIG.WAIST_Y - 30);
-          fCtx.strokeStyle = r % 2 === 0 ? rgbStr(th.wrapEdge, 0.24) : rgbStr(th.wrapDeep, 0.22);
-          fCtx.lineWidth = 2.0;
-          fCtx.beginPath();
-          fCtx.moveTo(p0[0], p0[1]);
-          fCtx.lineTo(p1[0], p1[1]);
+          fCtx.moveTo(w2b(dcr.x, dcr.y)[0], w2b(dcr.x, dcr.y)[1]);
+          fCtx.quadraticCurveTo(w2b(lerp(dcr.x, 4, 0.5), -38)[0], w2b(lerp(dcr.x, 4, 0.5), -38)[1], w2b(4, -66)[0], w2b(4, -66)[1]);
           fCtx.stroke();
         }
-
-        // Theme ambient bounce light kissing the top lip under right Tier 1 rose
-        const b3Top = w2b(70, 26), b3Bot = w2b(70, -12);
-        const b3Grad = fCtx.createLinearGradient(b3Top[0], b3Top[1], b3Bot[0], b3Bot[1]);
-        b3Grad.addColorStop(0.0, rgbStr(th.mid, 0.16));
-        b3Grad.addColorStop(1.0, 'rgba(0,0,0,0)');
-        fCtx.fillStyle = b3Grad;
-        fCtx.fillRect(0, b3Top[1] - 40, BODY_W, b3Bot[1] - b3Top[1] + 55);
-
-        if (fGrain) {
-          fCtx.fillStyle = fGrain;
-          fCtx.fillRect(0, 0, BODY_W, BODY_H);
-        }
+        var b3G = fCtx.createLinearGradient(w2b(70, 24)[0], w2b(70, 24)[1], w2b(70, -12)[0], w2b(70, -12)[1]);
+        b3G.addColorStop(0.0, rgbStr(th.mid, 0.16));
+        b3G.addColorStop(1.0, 'rgba(0,0,0,0)');
+        fCtx.fillStyle = b3G;
+        fCtx.fillRect(0, w2b(0, 44)[1], BODY_W, 95);
+        if (fGrain) { fCtx.fillStyle = fGrain; fCtx.fillRect(0, 0, BODY_W, BODY_H); }
         fCtx.restore();
         fCtx.restore();
 
-        fillEmbeddedGlyphs(fCtx, traceSheet3, atlas.wrap, { x0: w2b(-38, 0)[0], y0: w2b(0, 44)[1], x1: w2b(162, 0)[0], y1: w2b(0, -196)[1] }, 14, 4.7, 0.18, WRAP_SHADES - 2, 0.14);
+        fillEmbeddedGlyphs(fCtx, traceLayerD, atlas.wrap, { x0: w2b(-38, 0)[0], y0: w2b(0, 42)[1], x1: w2b(162, 0)[0], y1: w2b(0, -68)[1] }, 14, 4.7, 0.18, WRAP_SHADES - 2, 0.14);
 
-        // Crisp cuff rim (1.5px) & bottom cut-paper hem highlight (1.2px)
         fCtx.save();
-        fCtx.strokeStyle = rgbStr(th.wrapEdge, 0.92);
+        fCtx.strokeStyle = rgbStr(th.ribEdge, 0.92);
         fCtx.lineWidth = 1.5;
-        const s3Top0 = w2b(160, 42), s3TopC1 = w2b(116, 12), s3TopC2 = w2b(46, 0), s3Top1 = w2b(-34, -22);
         fCtx.beginPath();
-        fCtx.moveTo(s3Top0[0], s3Top0[1]);
-        fCtx.bezierCurveTo(s3TopC1[0], s3TopC1[1], s3TopC2[0], s3TopC2[1], s3Top1[0], s3Top1[1]);
-        fCtx.stroke();
-
-        fCtx.lineWidth = 1.2;
-        fCtx.strokeStyle = rgbStr(th.wrapEdge, 0.84);
-        const s3H0 = w2b(-18, -188), s3HC = w2b(36, -194), s3H1 = w2b(88, -180);
-        fCtx.beginPath();
-        fCtx.moveTo(s3H0[0], s3H0[1]);
-        fCtx.quadraticCurveTo(s3HC[0], s3HC[1], s3H1[0], s3H1[1]);
+        fCtx.moveTo(w2b(160, 40)[0], w2b(160, 40)[1]);
+        fCtx.bezierCurveTo(w2b(114, 10)[0], w2b(114, 10)[1], w2b(44, -2)[0], w2b(44, -2)[1], w2b(-36, -24)[0], w2b(-36, -24)[1]);
         fCtx.stroke();
         fCtx.restore();
 
-        // ──────────────────────────────────────────────────────────────────
-        // Gentle Outer Collar Contact Shadow Under Roses
-        // ──────────────────────────────────────────────────────────────────
+        // Soft waist compression shadow right behind the bow
         fCtx.save();
-        const aoTop = w2b(0, 26), aoBot = w2b(0, -6);
-        const aoG = fCtx.createLinearGradient(aoTop[0], aoTop[1], aoBot[0], aoBot[1]);
-        aoG.addColorStop(0.0, rgbStr(th.shadow, 0.24));
-        aoG.addColorStop(1.0, 'rgba(0,0,0,0)');
-        fCtx.fillStyle = aoG;
+        var wcPt = w2b(0, CONFIG.WAIST_Y - 2);
+        var wcG = fCtx.createRadialGradient(wcPt[0], wcPt[1], 6, wcPt[0], wcPt[1], 72);
+        wcG.addColorStop(0.0, rgbStr(th.wrapLo, 0.42));
+        wcG.addColorStop(1.0, 'rgba(0,0,0,0)');
+        fCtx.fillStyle = wcG;
         fCtx.beginPath();
-        fCtx.ellipse(w2b(0, 14)[0], w2b(0, 14)[1], 240, 24, 0, 0, Math.PI * 2);
+        fCtx.arc(wcPt[0], wcPt[1], 72, 0, Math.PI * 2);
         fCtx.fill();
         fCtx.restore();
 
-        // ──────────────────────────────────────────────────────────────────
-        // PHOTOREALISTIC SEAMLESS SILK SATIN BOW (ZERO segmented quads / ZERO zebra stripes!)
-        // ──────────────────────────────────────────────────────────────────
-        const traceWaistBand = (c) => {
-          const p0 = w2b(-27, -60), pC1 = w2b(-10, -56), pC2 = w2b(10, -56), p1 = w2b(27, -60);
-          const p2 = w2b(27, -72), pC3 = w2b(10, -76), pC4 = w2b(-10, -76), p3 = w2b(-27, -72);
+        // ── CONTINUOUS SEAMLESS CHAMPAGNE-CREAM SILK SATIN BOW ──
+        function traceWaistBand(c) {
+          var p0 = w2b(-24, -60), c1 = w2b(-8, -56), c2 = w2b(8, -56), p1 = w2b(24, -60);
+          var p2 = w2b(24, -72), c3 = w2b(8, -76), c4 = w2b(-8, -76), p3 = w2b(-24, -72);
           c.beginPath();
           c.moveTo(p0[0], p0[1]);
-          c.bezierCurveTo(pC1[0], pC1[1], pC2[0], pC2[1], p1[0], p1[1]);
+          c.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], p1[0], p1[1]);
           c.lineTo(p2[0], p2[1]);
-          c.bezierCurveTo(pC3[0], pC3[1], pC4[0], pC4[1], p3[0], p3[1]);
+          c.bezierCurveTo(c3[0], c3[1], c4[0], c4[1], p3[0], p3[1]);
           c.closePath();
-        };
-
-        const traceBackLoop = (c, side) => {
-          const p0 = w2b(side * 10, -62);
-          const p1 = w2b(side * 58, -46);
-          const p2 = w2b(side * 72, -64);
-          const p3 = w2b(side * 68, -82);
-          const p4 = w2b(side * 14, -74);
+        }
+        function traceBackLoop(c, side) {
           c.beginPath();
-          c.moveTo(p0[0], p0[1]);
-          c.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
-          c.quadraticCurveTo(w2b(side * 42, -88)[0], w2b(side * 42, -88)[1], p4[0], p4[1]);
+          c.moveTo(w2b(side * 10, -62)[0], w2b(side * 10, -62)[1]);
+          c.bezierCurveTo(w2b(side * 56, -46)[0], w2b(side * 56, -46)[1], w2b(side * 72, -62)[0], w2b(side * 72, -62)[1], w2b(side * 66, -80)[0], w2b(side * 66, -80)[1]);
+          c.quadraticCurveTo(w2b(side * 42, -88)[0], w2b(side * 42, -88)[1], w2b(side * 12, -74)[0], w2b(side * 12, -74)[1]);
           c.closePath();
-        };
-
-        const traceFrontLoop = (c, side) => {
-          const pKnotTop = w2b(side * 6, -58);
-          const pTopC1   = w2b(side * 34, -36);
-          const pTopC2   = w2b(side * 80, -38);
-          const pOuter   = w2b(side * 76, -62);
-          const pBotC1   = w2b(side * 78, -86);
-          const pBotC2   = w2b(side * 36, -86);
-          const pKnotBot = w2b(side * 6, -72);
+        }
+        function traceFrontLoop(c, side) {
           c.beginPath();
-          c.moveTo(pKnotTop[0], pKnotTop[1]);
-          c.bezierCurveTo(pTopC1[0], pTopC1[1], pTopC2[0], pTopC2[1], pOuter[0], pOuter[1]);
-          c.bezierCurveTo(pBotC1[0], pBotC1[1], pBotC2[0], pBotC2[1], pKnotBot[0], pKnotBot[1]);
+          c.moveTo(w2b(side * 6, -58)[0], w2b(side * 6, -58)[1]);
+          c.bezierCurveTo(w2b(side * 34, -36)[0], w2b(side * 34, -36)[1], w2b(side * 80, -38)[0], w2b(side * 80, -38)[1], w2b(side * 76, -62)[0], w2b(side * 76, -62)[1]);
+          c.bezierCurveTo(w2b(side * 78, -86)[0], w2b(side * 78, -86)[1], w2b(side * 36, -86)[0], w2b(side * 36, -86)[1], w2b(side * 6, -72)[0], w2b(side * 6, -72)[1]);
           c.closePath();
-        };
-
-        const traceLeftTail = (c) => {
-          const p0 = w2b(-14, -72);
-          const pC1 = w2b(-22, -104), pC2 = w2b(-36, -138), pOut = w2b(-58, -172);
-          const pNotch = w2b(-38, -162);
-          const pIn = w2b(-26, -174);
-          const pC3 = w2b(-16, -138), pC4 = w2b(-10, -104), p1 = w2b(-2, -72);
+        }
+        function traceLeftTail(c) {
           c.beginPath();
-          c.moveTo(p0[0], p0[1]);
-          c.bezierCurveTo(pC1[0], pC1[1], pC2[0], pC2[1], pOut[0], pOut[1]);
-          c.lineTo(pNotch[0], pNotch[1]);
-          c.lineTo(pIn[0], pIn[1]);
-          c.bezierCurveTo(pC3[0], pC3[1], pC4[0], pC4[1], p1[0], p1[1]);
+          c.moveTo(w2b(-14, -72)[0], w2b(-14, -72)[1]);
+          c.bezierCurveTo(w2b(-22, -108)[0], w2b(-22, -108)[1], w2b(-38, -144)[0], w2b(-38, -144)[1], w2b(-58, -182)[0], w2b(-58, -182)[1]);
+          c.lineTo(w2b(-38, -170)[0], w2b(-38, -170)[1]);
+          c.lineTo(w2b(-26, -184)[0], w2b(-26, -184)[1]);
+          c.bezierCurveTo(w2b(-16, -144)[0], w2b(-16, -144)[1], w2b(-10, -108)[0], w2b(-10, -108)[1], w2b(-2, -72)[0], w2b(-2, -72)[1]);
           c.closePath();
-        };
-
-        const traceRightTail = (c) => {
-          const p0 = w2b(2, -72);
-          const pC1 = w2b(10, -104), pC2 = w2b(18, -138), pIn = w2b(30, -172);
-          const pNotch = w2b(44, -160);
-          const pOut = w2b(64, -170);
-          const pC3 = w2b(42, -136), pC4 = w2b(24, -104), p1 = w2b(14, -72);
+        }
+        function traceRightTail(c) {
           c.beginPath();
-          c.moveTo(p0[0], p0[1]);
-          c.bezierCurveTo(pC1[0], pC1[1], pC2[0], pC2[1], pIn[0], pIn[1]);
-          c.lineTo(pNotch[0], pNotch[1]);
-          c.lineTo(pOut[0], pOut[1]);
-          c.bezierCurveTo(pC3[0], pC3[1], pC4[0], pC4[1], p1[0], p1[1]);
+          c.moveTo(w2b(2, -72)[0], w2b(2, -72)[1]);
+          c.bezierCurveTo(w2b(10, -108)[0], w2b(10, -108)[1], w2b(18, -144)[0], w2b(18, -144)[1], w2b(28, -182)[0], w2b(28, -182)[1]);
+          c.lineTo(w2b(42, -168)[0], w2b(42, -168)[1]);
+          c.lineTo(w2b(62, -180)[0], w2b(62, -180)[1]);
+          c.bezierCurveTo(w2b(42, -142)[0], w2b(42, -142)[1], w2b(24, -108)[0], w2b(24, -108)[1], w2b(14, -72)[0], w2b(14, -72)[1]);
           c.closePath();
-        };
-
-        const traceCenterKnot = (c) => {
-          const pT = w2b(0, -55), pR = w2b(13, -66), pB = w2b(0, -77), pL = w2b(-13, -66);
+        }
+        function traceCenterKnot(c) {
           c.beginPath();
-          c.moveTo(pT[0], pT[1]);
-          c.quadraticCurveTo(w2b(12, -55)[0], w2b(12, -55)[1], pR[0], pR[1]);
-          c.quadraticCurveTo(w2b(12, -77)[0], w2b(12, -77)[1], pB[0], pB[1]);
-          c.quadraticCurveTo(w2b(-12, -77)[0], w2b(-12, -77)[1], pL[0], pL[1]);
-          c.quadraticCurveTo(w2b(-12, -55)[0], w2b(-12, -55)[1], pT[0], pT[1]);
+          c.moveTo(w2b(0, -55)[0], w2b(0, -55)[1]);
+          c.quadraticCurveTo(w2b(12, -55)[0], w2b(12, -55)[1], w2b(13, -66)[0], w2b(13, -66)[1]);
+          c.quadraticCurveTo(w2b(12, -77)[0], w2b(12, -77)[1], w2b(0, -77)[0], w2b(0, -77)[1]);
+          c.quadraticCurveTo(w2b(-12, -77)[0], w2b(-12, -77)[1], w2b(-13, -66)[0], w2b(-13, -66)[1]);
+          c.quadraticCurveTo(w2b(-12, -55)[0], w2b(-12, -55)[1], w2b(0, -55)[0], w2b(0, -55)[1]);
           c.closePath();
-        };
+        }
 
-        // Soft drop shadow of entire bow resting on the light pleated wrapping paper skirt
+        // Soft cast drop shadow of bow onto wrapping paper skirt
         fCtx.save();
         fCtx.translate(2.5, 4.5);
-        fCtx.fillStyle = rgbStr(th.wrapDeep, 0.36);
+        fCtx.fillStyle = rgbStr(th.wrapLo, 0.36);
         traceLeftTail(fCtx); fCtx.fill();
         traceRightTail(fCtx); fCtx.fill();
         traceBackLoop(fCtx, -1); fCtx.fill();
@@ -1602,49 +1474,44 @@
         traceCenterKnot(fCtx); fCtx.fill();
         fCtx.restore();
 
-        // 1) Waist cinch ribbon band
+        // Waist band
         fCtx.save();
         traceWaistBand(fCtx);
-        const wbL = w2b(-27, -66), wbR = w2b(27, -66);
-        const wbGrad = fCtx.createLinearGradient(wbL[0], wbL[1], wbR[0], wbR[1]);
-        wbGrad.addColorStop(0.0, rgbStr(th.ribShade));
-        wbGrad.addColorStop(0.5, rgbStr(th.ribCream));
-        wbGrad.addColorStop(1.0, rgbStr(th.ribShade));
-        fCtx.fillStyle = wbGrad;
+        var wbG = fCtx.createLinearGradient(w2b(-24, -66)[0], w2b(-24, -66)[1], w2b(24, -66)[0], w2b(24, -66)[1]);
+        wbG.addColorStop(0.0, rgbStr(th.ribSoft));
+        wbG.addColorStop(0.5, rgbStr(th.ribCream));
+        wbG.addColorStop(1.0, rgbStr(th.ribSoft));
+        fCtx.fillStyle = wbG;
         fCtx.fill();
-        fCtx.strokeStyle = rgbStr(th.ribEdge, 0.65);
+        fCtx.strokeStyle = rgbStr(th.ribEdge, 0.72);
         fCtx.lineWidth = 0.9;
         fCtx.stroke();
         fCtx.restore();
 
-        // 2) Inner back surfaces of both butterfly loops (warm shaded satin — NO charcoal/black voids!)
-        [-1, 1].forEach((side) => {
+        // Warm satin inner back butterfly loops (~18% softer, NEVER black/charcoal)
+        var backLoopShade = mixRGB(th.ribSoft, th.wrapLo, 0.25);
+        [-1, 1].forEach(function (side) {
           fCtx.save();
           traceBackLoop(fCtx, side);
-          const bl0 = w2b(side * 10, -64), bl1 = w2b(side * 72, -72);
-          const blG = fCtx.createLinearGradient(bl0[0], bl0[1], bl1[0], bl1[1]);
-          blG.addColorStop(0.0, rgbStr(th.ribShade));
+          var blG = fCtx.createLinearGradient(w2b(side * 10, -64)[0], w2b(side * 10, -64)[1], w2b(side * 72, -72)[0], w2b(side * 72, -72)[1]);
+          blG.addColorStop(0.0, rgbStr(backLoopShade));
           blG.addColorStop(0.65, rgbStr(th.ribSoft));
-          blG.addColorStop(1.0, rgbStr(th.ribShade));
+          blG.addColorStop(1.0, rgbStr(backLoopShade));
           fCtx.fillStyle = blG;
           fCtx.fill();
-          fCtx.strokeStyle = rgbStr(th.ribEdge, 0.38);
+          fCtx.strokeStyle = rgbStr(th.ribEdge, 0.42);
           fCtx.lineWidth = 0.8;
           fCtx.stroke();
           fCtx.restore();
 
-          fillEmbeddedGlyphs(
-            fCtx, (c) => traceBackLoop(c, side), atlas.rib,
-            { x0: w2b(side < 0 ? -76 : 6, 0)[0], y0: w2b(0, -40)[1], x1: w2b(side < 0 ? -6 : 76, 0)[0], y1: w2b(0, -90)[1] },
-            11, 4.4, 0.18, RIB_SHADES - 4, side * 0.12
-          );
+          fillEmbeddedGlyphs(fCtx, function (c) { traceBackLoop(c, side); }, atlas.rib, { x0: w2b(side < 0 ? -76 : 6, 0)[0], y0: w2b(0, -40)[1], x1: w2b(side < 0 ? -6 : 76, 0)[0], y1: w2b(0, -90)[1] }, 11, 4.4, 0.18, RIB_SHADES - 4, side * 0.12);
         });
 
-        // 3) Draped silk satin tails with longitudinal sheen & crisp V-cut swallowtail tips
-        const drawTailSheen = (traceFn, x0, y0, x1, y1, ridgeX0, ridgeX1) => {
+        // Two flowing S-curved swallowtail V-cut ribbon tails
+        function drawTail(traceFn, x0, y0, x1, y1, rx0, rx1) {
           fCtx.save();
           traceFn(fCtx);
-          const tg = fCtx.createLinearGradient(w2b(x0, y0)[0], w2b(x0, y0)[1], w2b(x1, y1)[0], w2b(x1, y1)[1]);
+          var tg = fCtx.createLinearGradient(w2b(x0, y0)[0], w2b(x0, y0)[1], w2b(x1, y1)[0], w2b(x1, y1)[1]);
           tg.addColorStop(0.0, rgbStr(th.ribSoft));
           tg.addColorStop(0.38, rgbStr(th.ribCream));
           tg.addColorStop(0.76, rgbStr(th.ribEdge));
@@ -1652,126 +1519,95 @@
           fCtx.fillStyle = tg;
           fCtx.fill();
 
-          // Subtle longitudinal silk cylinder highlight ridge
           fCtx.save();
           traceFn(fCtx);
           fCtx.clip();
-          fCtx.strokeStyle = rgbStr(th.ribEdge, 0.42);
-          fCtx.lineWidth = 5.5;
+          fCtx.strokeStyle = rgbStr(th.ribEdge, 0.44);
+          fCtx.lineWidth = 5.0;
           fCtx.beginPath();
-          const r0 = w2b(ridgeX0, -76), r1 = w2b(ridgeX1, -168);
-          fCtx.moveTo(r0[0], r0[1]);
-          fCtx.lineTo(r1[0], r1[1]);
+          fCtx.moveTo(w2b(rx0, -76)[0], w2b(rx0, -76)[1]);
+          fCtx.lineTo(w2b(rx1, -176)[0], w2b(rx1, -176)[1]);
           fCtx.stroke();
           fCtx.restore();
 
-          fCtx.strokeStyle = rgbStr(th.ribEdge, 0.72);
+          fCtx.strokeStyle = rgbStr(th.ribEdge, 0.78);
           fCtx.lineWidth = 0.9;
           fCtx.stroke();
           fCtx.restore();
-        };
+        }
+        drawTail(traceLeftTail, -10, -72, -46, -182, -9, -40);
+        fillEmbeddedGlyphs(fCtx, traceLeftTail, atlas.rib, { x0: w2b(-62, 0)[0], y0: w2b(0, -70)[1], x1: w2b(2, 0)[0], y1: w2b(0, -186)[1] }, 11, 4.4, 0.22, RIB_SHADES - 2, -0.22);
 
-        drawTailSheen(traceLeftTail, -10, -72, -46, -172, -9, -40);
-        fillEmbeddedGlyphs(fCtx, traceLeftTail, atlas.rib, { x0: w2b(-62, 0)[0], y0: w2b(0, -70)[1], x1: w2b(2, 0)[0], y1: w2b(0, -178)[1] }, 11, 4.4, 0.22, RIB_SHADES - 2, -0.22);
+        drawTail(traceRightTail, 10, -72, 48, -180, 9, 44);
+        fillEmbeddedGlyphs(fCtx, traceRightTail, atlas.rib, { x0: w2b(-2, 0)[0], y0: w2b(0, -70)[1], x1: w2b(66, 0)[0], y1: w2b(0, -184)[1] }, 11, 4.4, 0.22, RIB_SHADES - 2, 0.22);
 
-        drawTailSheen(traceRightTail, 10, -72, 48, -170, 9, 44);
-        fillEmbeddedGlyphs(fCtx, traceRightTail, atlas.rib, { x0: w2b(-2, 0)[0], y0: w2b(0, -70)[1], x1: w2b(68, 0)[0], y1: w2b(0, -176)[1] }, 11, 4.4, 0.22, RIB_SHADES - 2, 0.22);
-
-        // 4) Front plump arched butterfly loops (continuous Bézier path + gathered folds)
-        [-1, 1].forEach((side) => {
+        // Two plump front butterfly loops
+        [-1, 1].forEach(function (side) {
           fCtx.save();
           traceFrontLoop(fCtx, side);
-          const fl0 = w2b(side * 8, -68), fl1 = w2b(side * 76, -50);
-          const flG = fCtx.createLinearGradient(fl0[0], fl0[1], fl1[0], fl1[1]);
+          var flG = fCtx.createLinearGradient(w2b(side * 8, -68)[0], w2b(side * 8, -68)[1], w2b(side * 76, -50)[0], w2b(side * 76, -50)[1]);
           flG.addColorStop(0.0, rgbStr(th.ribSoft));
-          flG.addColorStop(0.36, rgbStr(th.ribCream));
-          flG.addColorStop(0.72, rgbStr(th.ribEdge));
+          flG.addColorStop(0.38, rgbStr(th.ribCream));
+          flG.addColorStop(0.74, rgbStr(th.ribEdge));
           flG.addColorStop(1.0, rgbStr(th.ribSoft));
           fCtx.fillStyle = flG;
           fCtx.fill();
 
-          // 3 taut gathered fold lines fanning outward from the knot
           fCtx.save();
           traceFrontLoop(fCtx, side);
           fCtx.clip();
-          [-10, 0, 10].forEach((dy) => {
-            const p0 = w2b(side * 6, -65 + dy * 0.2);
-            const pC = w2b(side * 38, -61 + dy * 0.85);
-            const p1 = w2b(side * 72, -62 + dy * 1.15);
-            fCtx.strokeStyle = rgbStr(th.ribShade, 0.34);
-            fCtx.lineWidth = 1.6;
-            fCtx.beginPath(); fCtx.moveTo(p0[0], p0[1]); fCtx.quadraticCurveTo(pC[0], pC[1], p1[0], p1[1]); fCtx.stroke();
-            fCtx.strokeStyle = rgbStr(th.ribEdge, 0.42);
-            fCtx.lineWidth = 1.1;
-            fCtx.beginPath(); fCtx.moveTo(p0[0], p0[1] - 1.5); fCtx.quadraticCurveTo(pC[0], pC[1] - 1.5, p1[0], p1[1] - 1.5); fCtx.stroke();
+          [-10, 0, 10].forEach(function (dy) {
+            fCtx.strokeStyle = rgbStr(backLoopShade, 0.36);
+            fCtx.lineWidth = 1.5;
+            fCtx.beginPath();
+            fCtx.moveTo(w2b(side * 6, -65 + dy * 0.2)[0], w2b(side * 6, -65 + dy * 0.2)[1]);
+            fCtx.quadraticCurveTo(w2b(side * 38, -61 + dy * 0.85)[0], w2b(side * 38, -61 + dy * 0.85)[1], w2b(side * 72, -62 + dy * 1.15)[0], w2b(side * 72, -62 + dy * 1.15)[1]);
+            fCtx.stroke();
           });
           fCtx.restore();
 
-          fCtx.strokeStyle = rgbStr(th.ribEdge, 0.65);
+          fCtx.strokeStyle = rgbStr(th.ribEdge, 0.72);
           fCtx.lineWidth = 1.0;
           fCtx.stroke();
           fCtx.restore();
 
-          fillEmbeddedGlyphs(
-            fCtx, (c) => traceFrontLoop(c, side), atlas.rib,
-            { x0: w2b(side < 0 ? -84 : 4, 0)[0], y0: w2b(0, -34)[1], x1: w2b(side < 0 ? -4 : 84, 0)[0], y1: w2b(0, -90)[1] },
-            11, 4.4, 0.22, RIB_SHADES - 2, side * -0.10
-          );
+          fillEmbeddedGlyphs(fCtx, function (c) { traceFrontLoop(c, side); }, atlas.rib, { x0: w2b(side < 0 ? -84 : 4, 0)[0], y0: w2b(0, -34)[1], x1: w2b(side < 0 ? -4 : 84, 0)[0], y1: w2b(0, -90)[1] }, 11, 4.4, 0.22, RIB_SHADES - 2, side * -0.10);
         });
 
-        // 5) Gathered pillowy center knot
+        // Pillowy central knot
         fCtx.save();
         traceCenterKnot(fCtx);
-        const kA = w2b(-10, -56), kB = w2b(12, -76);
-        const kGrad = fCtx.createLinearGradient(kA[0], kA[1], kB[0], kB[1]);
+        var kGrad = fCtx.createLinearGradient(w2b(-10, -56)[0], w2b(-10, -56)[1], w2b(12, -76)[0], w2b(12, -76)[1]);
         kGrad.addColorStop(0.0, rgbStr(th.ribEdge));
         kGrad.addColorStop(0.42, rgbStr(th.ribCream));
-        kGrad.addColorStop(0.80, rgbStr(th.ribSoft));
-        kGrad.addColorStop(1.0, rgbStr(th.ribShade));
+        kGrad.addColorStop(1.0, rgbStr(th.ribSoft));
         fCtx.fillStyle = kGrad;
         fCtx.fill();
-
-        // 2 subtle diagonal tension creases
-        fCtx.save();
-        traceCenterKnot(fCtx);
-        fCtx.clip();
-        fCtx.strokeStyle = rgbStr(th.ribShade, 0.34);
-        fCtx.lineWidth = 1.2;
-        fCtx.beginPath();
-        fCtx.moveTo(w2b(-10, -61)[0], w2b(-10, -61)[1]); fCtx.lineTo(w2b(8, -69)[0], w2b(8, -69)[1]);
-        fCtx.moveTo(w2b(-8, -70)[0], w2b(-8, -70)[1]); fCtx.lineTo(w2b(10, -62)[0], w2b(10, -62)[1]);
-        fCtx.stroke();
-        fCtx.restore();
-
-        fCtx.strokeStyle = rgbStr(th.ribEdge, 0.72);
+        fCtx.strokeStyle = rgbStr(th.ribEdge, 0.78);
         fCtx.lineWidth = 0.9;
         fCtx.stroke();
         fCtx.restore();
 
         fillEmbeddedGlyphs(fCtx, traceCenterKnot, atlas.rib, { x0: w2b(-15, 0)[0], y0: w2b(0, -52)[1], x1: w2b(15, 0)[0], y1: w2b(0, -80)[1] }, 8, 4.2, 0.24, RIB_SHADES - 1, 0);
 
-        return { cBack, cFront, dustParticles };
+        return { cBack: cBack, cFront: cFront, dustParticles: dustParticles };
       }
 
       // ================================================================
-      // 6. FLOATING 'Ý' CURVED PETALS & RISING BOKEH MOTES
+      // 6. FLOATING 'Ý' PETALS & BOKEH ORBS (NO ctx.filter!)
       // ================================================================
-      let petalFilterSupported = true;
-
       function bakeFloatingPetalSprite(seed, isSoft) {
-        const sz = 92;
-        const c = document.createElement('canvas');
-        c.width = sz; c.height = sz;
-        const ctx = c.getContext('2d');
-        const th = THEMES[CONFIG.THEME];
-        const rng = createRng(seed);
-        const cx = sz * 0.5, cy = sz * 0.52;
-        const wMax = 20 + rng() * 6, hMax = 26 + rng() * 6, skew = (rng() - 0.5) * 6;
-        const hasFilter = typeof ctx.filter === 'string';
-        if (isSoft && !hasFilter) petalFilterSupported = false;
+        var sz = 92;
+        var c = document.createElement('canvas');
+        c.width = sz;
+        c.height = sz;
+        var ctx = c.getContext('2d');
+        var th = THEMES[CONFIG.THEME];
+        var rng = createRng(seed);
+        var cx = sz * 0.5, cy = sz * 0.52;
+        var wMax = 20 + rng() * 6, hMax = 26 + rng() * 6, skew = (rng() - 0.5) * 6;
 
         ctx.save();
-        if (isSoft && hasFilter) ctx.filter = 'blur(3.4px)';
         ctx.beginPath();
         ctx.moveTo(cx, cy + hMax * 0.45);
         ctx.bezierCurveTo(cx - wMax * 1.1, cy + hMax * 0.08, cx - wMax * 1.0 + skew, cy - hMax * 0.52, cx - wMax * 0.25 + skew, cy - hMax * 0.46);
@@ -1779,22 +1615,22 @@
         ctx.bezierCurveTo(cx + wMax * 1.04 + skew, cy - hMax * 0.50, cx + wMax * 1.08, cy + hMax * 0.12, cx, cy + hMax * 0.45);
         ctx.closePath();
 
-        const g = ctx.createLinearGradient(cx, cy + hMax * 0.45, cx + skew, cy - hMax * 0.5);
-        g.addColorStop(0.0, rgbStr(th.shadow, isSoft ? 0.56 : 0.90));
-        g.addColorStop(0.55, rgbStr(th.core, isSoft ? 0.62 : 0.90));
-        g.addColorStop(1.0, rgbStr(th.mid, isSoft ? 0.52 : 0.88));
+        var g = ctx.createLinearGradient(cx, cy + hMax * 0.45, cx + skew, cy - hMax * 0.5);
+        g.addColorStop(0.0, rgbStr(th.shadow, isSoft ? 0.34 : 0.90));
+        g.addColorStop(0.55, rgbStr(th.core, isSoft ? 0.40 : 0.90));
+        g.addColorStop(1.0, rgbStr(th.mid, isSoft ? 0.32 : 0.88));
         ctx.fillStyle = g;
         ctx.fill();
 
-        const rows = isSoft ? 3 : 4;
-        for (let vi = 0; vi < rows; vi++) {
-          const v = 0.22 + (vi / (rows - 1)) * 0.68;
-          const cols = vi === 0 ? 2 : vi === rows - 1 ? 3 : 4;
-          for (let ui = 0; ui < cols; ui++) {
-            const u = cols === 1 ? 0 : (ui / (cols - 1)) * 2 - 1;
-            const px = cx + skew * v + u * wMax * 0.52 * Math.pow(Math.sin(v * Math.PI * 0.88), 0.7);
-            const py = cy + hMax * (0.40 - v * 0.84);
-            stampGlyph(ctx, atlas.rose, clamp(Math.round((0.44 + v * 0.48) * (ROSE_SHADES - 1)), 0, ROSE_SHADES - 1), isSoft ? 5.8 : 6.4, px, py, (rng() - 0.5) * 0.4, isSoft ? 0.44 : 0.56);
+        var rows = isSoft ? 3 : 4;
+        for (var vi = 0; vi < rows; vi++) {
+          var v = 0.22 + (vi / (rows - 1)) * 0.68;
+          var cols = vi === 0 ? 2 : vi === rows - 1 ? 3 : 4;
+          for (var ui = 0; ui < cols; ui++) {
+            var u = cols === 1 ? 0 : (ui / (cols - 1)) * 2 - 1;
+            var px = cx + skew * v + u * wMax * 0.52 * Math.pow(Math.sin(v * Math.PI * 0.88), 0.7);
+            var py = cy + hMax * (0.40 - v * 0.84);
+            stampGlyph(ctx, atlas.rose, clamp(Math.round((0.44 + v * 0.48) * (ROSE_SHADES - 1)), 0, ROSE_SHADES - 1), isSoft ? 5.8 : 6.4, px, py, (rng() - 0.5) * 0.4, isSoft ? 0.28 : 0.56);
           }
         }
         ctx.restore();
@@ -1802,10 +1638,10 @@
       }
 
       function buildFloatingPetals() {
-        const rng = createRng(9124);
-        const list = [];
-        for (let i = 0; i < 14; i++) {
-          const side = i % 2 === 0 ? -1 : 1;
+        var rng = createRng(9124);
+        var list = [];
+        for (var i = 0; i < 14; i++) {
+          var side = i % 2 === 0 ? -1 : 1;
           list.push({
             baseX: side * (152 + rng() * 88),
             baseY: -210 + rng() * 440,
@@ -1815,54 +1651,48 @@
             phase: rng() * Math.PI * 2,
             scale: 0.72 + rng() * 0.62,
             spriteIdx: i % 4,
-            soft: i < 5,
+            soft: i < 5
           });
         }
         return list;
       }
 
-      const BOKEH_ORBS = [
+      var BOKEH_ORBS = [
         { x: -162, y: -110, r: 13, sp: 9, ph: 0.2 },
         { x:  166, y:  -30, r: 17, sp: 7, ph: 1.8 },
         { x: -134, y:  145, r: 11, sp: 8, ph: 3.1 },
         { x:  148, y:  170, r: 13, sp: 6, ph: 4.5 },
-        { x:  -90, y:  218, r: 15, sp: 7, ph: 2.6 },
+        { x:  -90, y:  218, r: 15, sp: 7, ph: 2.6 }
       ];
 
       // ================================================================
-      // 7. DYNAMIC SCROLLING DARK CODE PANEL (BOTTOM 32%)
+      // 7. DYNAMIC SCROLLING TERMINAL CODE PANEL (BOTTOM 32%)
       // ================================================================
-      let TERMINAL_LINES = [];
+      var TERMINAL_LINES = [];
 
       function buildTerminalLines() {
-        const th = THEMES[CONFIG.THEME];
-        const fmtRgb = (c) => `rgb(${String(c[0]).padStart(3, ' ')}, ${String(c[1]).padStart(3, ' ')}, ${String(c[2]).padStart(3, ' ')})`;
+        function fmt(c) {
+          return 'rgb(' + String(c[0]).padStart(3, ' ') + ', ' + String(c[1]).padStart(3, ' ') + ', ' + String(c[2]).padStart(3, ' ') + ')';
+        }
         TERMINAL_LINES = [
           { t: '# Bouquet Configuration', c: 'com' },
-          { t: `RECIPIENT_NAME = "${CONFIG.TAG_TEXT}"`, c: 'var' },
-          { t: `SURFACE_CHAR   = "${CONFIG.SURFACE_CHAR}"`, c: 'acc' },
-          { t: `AUDIO_SRC      = "${CONFIG.AUDIO_SRC}"`, c: 'str' },
-          { t: `ACCENT_THEME   = "${CONFIG.THEME}"`, c: 'var' },
+          { t: 'RECIPIENT_NAME = "' + CONFIG.TAG_TEXT + '"', c: 'var' },
+          { t: 'SURFACE_CHAR   = "' + CONFIG.SURFACE_CHAR + '"', c: 'acc' },
+          { t: 'AUDIO_SRC      = "' + CONFIG.AUDIO_SRC + '"', c: 'str' },
+          { t: 'AUTOPLAY_MUSIC = True', c: 'str' },
+          { t: 'ACCENT_THEME   = "' + CONFIG.THEME + '"', c: 'var' },
           { t: '', c: 'dim' },
-          { t: '# Unified Styling & 3-Tier Geometry', c: 'com' },
+          { t: '# Unified Bouquet Geometry', c: 'com' },
           { t: 'TIER_LAYOUT    = "3-2-3 + 2 buds"', c: 'acc' },
           { t: 'LEAF_COUNT     = 34', c: 'str' },
           { t: 'WRAP_STYLE     = "korean_layered_matte"', c: 'str' },
           { t: 'SKIRT_OPAQUE   = True', c: 'str' },
           { t: 'BOW_STYLE      = "continuous_silk_satin"', c: 'str' },
           { t: '', c: 'dim' },
-          { t: '# Active Theme Palette', c: 'com' },
-          { t: `THEME = "${CONFIG.THEME}"  # {`, c: 'acc' },
-          { t: `  "shadow":     ${fmtRgb(th.shadow)},`, c: 'dim' },
-          { t: `  "core":       ${fmtRgb(th.core)},`, c: 'dim' },
-          { t: `  "mid":        ${fmtRgb(th.mid)},`, c: 'dim' },
-          { t: `  "outer":      ${fmtRgb(th.outer)},`, c: 'dim' },
-          { t: `  "wrap_hi":    ${fmtRgb(th.wrapHi)},`, c: 'dim' },
-          { t: `  "wrap_mid":   ${fmtRgb(th.wrapMid)},`, c: 'dim' },
-          { t: `  "wrap_lo":    ${fmtRgb(th.wrapLo)},`, c: 'dim' },
-          { t: `  "stem_dark":  ${fmtRgb(th.stemDark)},`, c: 'dim' },
-          { t: `  "stem_light": ${fmtRgb(th.stemLight)},`, c: 'dim' },
-          { t: '}', c: 'dim' },
+          { t: '# Theme RGB Palettes', c: 'com' },
+          { t: '"pink":  { core: ' + fmt(THEMES.pink.core) + ', wrapHi: ' + fmt(THEMES.pink.wrapHi) + ' }', c: 'dim' },
+          { t: '"red":   { core: ' + fmt(THEMES.red.core) + ', wrapHi: ' + fmt(THEMES.red.wrapHi) + ' }', c: 'dim' },
+          { t: '"white": { core: ' + fmt(THEMES.white.core) + ', wrapHi: ' + fmt(THEMES.white.wrapHi) + ' }', c: 'dim' },
           { t: '', c: 'dim' },
           { t: '# Timeline Sequence (15.0s + 2.5s hold)', c: 'com' },
           { t: 't=0.00..1.85s : Macro hero rose pull-back', c: 'str' },
@@ -1870,80 +1700,72 @@
           { t: 't=1.65..2.35s : Hanging gift tag fades in', c: 'var' },
           { t: 't=3.10..10.3s : Sequential 3-tier blooming', c: 'acc' },
           { t: 't=9.00..15.0s : Soft aura & dual-pass bloom', c: 'acc' },
-          { t: 'return renderFrame(ctx, bloomTight, bloomWide);', c: 'var' },
+          { t: 'return renderFrame(ctx, bloomTight, bloomWide);', c: 'var' }
         ];
       }
 
       // ================================================================
-      // 8. INIT, BLOOM CANVASES (/5, /10) & 3-STAGE PRE-BAKE
+      // 8. CANVAS INIT, BAKE & PAUSE-SAFE RENDER LOOP
       // ================================================================
-      const viewport = document.getElementById('viewport');
-      const canvas = document.getElementById('scene');
-      const ctx = canvas.getContext('2d', { alpha: false });
-      const errBar = document.getElementById('errBar');
+      var viewport = document.getElementById('viewport');
+      var canvas = document.getElementById('scene');
+      var ctx = canvas.getContext('2d');
 
-      function showErr(label, err) {
-        if (errBar) {
-          errBar.textContent = `${label}: ${err && err.message ? err.message : String(err)}`;
-          errBar.style.display = 'block';
-        }
-      }
+      var bloomTight = document.createElement('canvas');
+      var btCtx = bloomTight.getContext('2d');
+      var bloomWide = document.createElement('canvas');
+      var bwCtx = bloomWide.getContext('2d');
 
-      const bloomTight = document.createElement('canvas');
-      const btCtx = bloomTight.getContext('2d');
-      const bloomWide = document.createElement('canvas');
-      const bwCtx = bloomWide.getContext('2d');
+      var bakedRoses = [];
+      var bakedOuterBuds = [];
+      var bakedBody = null;
+      var petalSprites = [];
+      var softPetalSprites = [];
+      var floatingPetals = buildFloatingPetals();
 
-      let bakedRoses = [];
-      let bakedOuterBuds = [];
-      let bakedBody = null;
-      let petalSprites = [];
-      let softPetalSprites = [];
-      const floatingPetals = buildFloatingPetals();
+      var cssW = 390, cssH = 844, dpr = 1;
+      var startTime = performance.now();
+      var paused = false;
+      var pausedAt = 0;
+      var needsDraw = true;
+      var rafId = null;
 
       function bakeAll() {
         try {
           buildAtlas();
           buildTerminalLines();
-          petalFilterSupported = true;
-          bakedRoses = ROSE_SPECS.map((sp, i) => {
-            const seed = 100 + i * 47;
+          bakedRoses = ROSE_SPECS.map(function (sp, i) {
+            var seed = 100 + i * 47;
             if (sp.hero) {
-              return { spec: sp, stages: [bakeRoseSprite(sp, seed, 720, 1.0)] };
+              return { spec: sp, stages: [bakeRoseSprite(sp, seed, 640, 1.0)] };
             }
             return {
               spec: sp,
               stages: [
-                bakeRoseSprite(sp, seed, 360, 0.0),
-                bakeRoseSprite(sp, seed, 360, 0.5),
-                bakeRoseSprite(sp, seed, 360, 1.0),
-              ],
+                bakeRoseSprite(sp, seed, 340, 0.0),
+                bakeRoseSprite(sp, seed, 340, 0.5),
+                bakeRoseSprite(sp, seed, 340, 1.0)
+              ]
             };
           });
-          bakedOuterBuds = OUTER_BUDS.map((b, i) => ({
-            spec: { ...b, bright: 0.78 },
-            canvas: bakeRoseSprite({ ...b, petals: 24, bright: 0.78 }, 520 + i * 61, 220, 0.35),
-          }));
+          bakedOuterBuds = OUTER_BUDS.map(function (b, i) {
+            return {
+              spec: { x: b.x, y: b.y, z: b.z, r: b.r, rx: b.rx, ry: b.ry, rz: b.rz, spawn: b.spawn, dur: b.dur, bright: 0.78 },
+              canvas: bakeRoseSprite({ x: b.x, y: b.y, z: b.z, r: b.r, rx: b.rx, ry: b.ry, rz: b.rz, petals: 24, bright: 0.78 }, 520 + i * 61, 200, 0.35)
+            };
+          });
           bakedBody = bakeBouquetBody();
-          petalSprites = [0, 1, 2, 3].map((k) => bakeFloatingPetalSprite(800 + k * 71, false));
-          softPetalSprites = [0, 1, 2, 3].map((k) => bakeFloatingPetalSprite(800 + k * 71, true));
+          petalSprites = [0, 1, 2, 3].map(function (k) { return bakeFloatingPetalSprite(800 + k * 71, false); });
+          softPetalSprites = [0, 1, 2, 3].map(function (k) { return bakeFloatingPetalSprite(800 + k * 71, true); });
         } catch (err) {
-          showErr('bakeAll', err);
-          if (window.console && console.error) console.error('bakeAll error:', err);
+          reportError('Bake Error: ' + (err && err.message ? err.message : String(err)));
         }
       }
 
-      let cssW = 540, cssH = 960, dpr = 2;
-      let startTime = performance.now();
-      let paused = false;
-      let pausedAt = 0;
-      let needsDraw = false;
-      let rafId = null;
-
       function resize() {
-        const rect = viewport.getBoundingClientRect();
-        cssW = Math.max(240, rect.width || window.innerWidth);
-        cssH = Math.max(360, rect.height || window.innerHeight);
+        var rect = viewport.getBoundingClientRect();
+        cssW = Math.max(240, rect.width || window.innerWidth || 390);
+        cssH = Math.max(360, rect.height || window.innerHeight || 844);
         dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         canvas.width = Math.round(cssW * dpr);
         canvas.height = Math.round(cssH * dpr);
@@ -1951,313 +1773,59 @@
         bloomTight.height = Math.max(72, Math.round(cssH / 5));
         bloomWide.width = Math.max(24, Math.round(cssW / 10));
         bloomWide.height = Math.max(36, Math.round(cssH / 10));
-      }
-
-      window.addEventListener('resize', () => {
-        resize();
         needsDraw = true;
         if (paused) renderFrame(pausedAt);
-      });
+      }
 
-      resize();
-      bakeAll();
-
-      // ================================================================
-      // 9. 60 FPS PAUSE-SAFE RENDER LOOP + SMOOTH LOOP FADE
-      // ================================================================
+      // Multi-step downsample/upsample bloom (ZERO ctx.filter!)
       function applyDualBloom(stageH, finaleBoost) {
-        const srcH = Math.round(canvas.height * (stageH / cssH));
-        const hasBtFilter = typeof btCtx.filter === 'string';
-        const hasBwFilter = typeof bwCtx.filter === 'string';
+        var srcH = Math.max(1, Math.round(canvas.height * (stageH / cssH)));
+        var tw = bloomTight.width;
+        var th = Math.max(1, Math.round(bloomTight.height * (stageH / cssH)));
+        var ww = bloomWide.width;
+        var wh = Math.max(1, Math.round(bloomWide.height * (stageH / cssH)));
 
-        const tw = bloomTight.width;
-        const th = Math.max(1, Math.round(bloomTight.height * (stageH / cssH)));
         btCtx.clearRect(0, 0, tw, bloomTight.height);
-        if (hasBtFilter) btCtx.filter = 'blur(4px)';
         btCtx.drawImage(canvas, 0, 0, canvas.width, srcH, 0, 0, tw, th);
-        if (hasBtFilter) btCtx.filter = 'none';
 
-        const ww = bloomWide.width;
-        const wh = Math.max(1, Math.round(bloomWide.height * (stageH / cssH)));
         bwCtx.clearRect(0, 0, ww, bloomWide.height);
-        if (hasBwFilter) bwCtx.filter = 'blur(8px)';
         bwCtx.drawImage(bloomTight, 0, 0, tw, th, 0, 0, ww, wh);
-        if (hasBwFilter) bwCtx.filter = 'none';
 
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = 0.22 + 0.12 * finaleBoost;
+        ctx.globalAlpha = 0.24 + 0.14 * finaleBoost;
         ctx.drawImage(bloomTight, 0, 0, tw, th, 0, 0, cssW, stageH);
-        ctx.globalAlpha = 0.14 + 0.08 * finaleBoost;
+        ctx.globalAlpha = 0.16 + 0.10 * finaleBoost;
         ctx.drawImage(bloomWide, 0, 0, ww, wh, 0, 0, cssW, stageH);
         ctx.restore();
       }
 
-      function renderFrame(rawSec) {
-        try {
-          if (!bakedBody) return;
-          needsDraw = false;
-          const totalCycle = CONFIG.DURATION + CONFIG.HOLD_TAIL;
-          const t = ((rawSec % totalCycle) + totalCycle) % totalCycle;
-
-          const stageH = CONFIG.SHOW_CODE_PANEL ? Math.round(cssH * CONFIG.TOP_RATIO) : cssH;
-          const botH = cssH - stageH;
-          const th = THEMES[CONFIG.THEME];
-
-          const baseScale = Math.min(cssW / 424, stageH / 506);
-          const macroScale = (cssW * 0.72) / (ROSE_SPECS[0].r * 2.0);
-          const zoomP = easeInOutCubic(smoothstep(0.0, 1.85, t));
-          const curScale = lerp(macroScale, baseScale, zoomP);
-
-          const sway = Math.sin(t * 0.55) * 0.014 * zoomP;
-          const breath = 1.0 + Math.sin(t * 1.05) * 0.008 * zoomP;
-          const targetY = lerp(ROSE_SPECS[0].y, 26, zoomP);
-          const cx = cssW * 0.5;
-          const cy = stageH * 0.50;
-
-          const toScreen = (wx, wy) => {
-            const rx = wx * Math.cos(sway) - (wy - targetY) * Math.sin(sway);
-            const ry = wx * Math.sin(sway) + (wy - targetY) * Math.cos(sway);
-            return {
-              x: cx + rx * curScale * breath,
-              y: cy - ry * curScale * breath,
-              s: curScale * breath,
-            };
-          };
-
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-          ctx.fillStyle = '#000000';
-          ctx.fillRect(0, 0, cssW, cssH);
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(0, 0, cssW, stageH);
-          ctx.clip();
-
-          // Soft ambient radial aura behind bouquet dome
-          const finaleBoost = smoothstep(9.0, 15.0, t);
-          const auraCenter = toScreen(0, lerp(88, 128, zoomP));
-          const auraR = Math.min(cssW, stageH) * lerp(0.54, 0.62 + 0.14 * finaleBoost, zoomP);
-          const auraAlpha = lerp(0.34, 0.32 + 0.20 * finaleBoost, zoomP) + 0.025 * Math.sin(t * 2.0);
-          const bgGrad = ctx.createRadialGradient(auraCenter.x, auraCenter.y, auraR * 0.06, auraCenter.x, auraCenter.y, auraR);
-          bgGrad.addColorStop(0.0, rgbStr(th.aura, clamp(auraAlpha, 0, 0.54)));
-          bgGrad.addColorStop(0.48, rgbStr(th.aura, clamp(auraAlpha * 0.30, 0, 0.24)));
-          bgGrad.addColorStop(1.0, 'rgba(0,0,0,0)');
-          ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, 0, cssW, stageH);
-
-          // Swirling 'Ý' dust gathers into bouquet cradle & wrap (0.55s -> 2.0s)
-          const bodyFade = smoothstep(1.15, 2.05, t);
-          const dustP = smoothstep(0.55, 2.00, t);
-          if (dustP > 0.01 && bodyFade < 0.99) {
-            const scatter = 1 - easeOutCubic(dustP);
-            const dAlpha = (1 - bodyFade * 0.85) * smoothstep(0.55, 0.95, t);
-            const arr = bakedBody.dustParticles;
-            for (let i = 0; i < arr.length; i++) {
-              const pt = arr[i];
-              const ang = i * GOLDEN_ANGLE + scatter * 2.3;
-              const dist = scatter * (86 + (i % 8) * 26);
-              const sc = toScreen(pt.x + Math.cos(ang) * dist, pt.y + Math.sin(ang) * dist * 0.7 - scatter * 36);
-              const grp = pt.grp === 'leaf' ? atlas.leaf : pt.grp === 'rib' ? atlas.rib : atlas.wrap;
-              stampGlyph(ctx, grp, Math.round(pt.sh * (grp.length - 1)), Math.max(4.4, 5.6 * sc.s), sc.x, sc.y, scatter * 1.3, dAlpha * 0.82);
-            }
-            ctx.globalAlpha = 1;
-          }
-
-          // 1) Back layered Korean paper wings + inner tissue + stems + 34-leaf wreath
-          if (bodyFade > 0.01) {
-            const orig = toScreen(0, 0);
-            const k = orig.s / BODY_SCALE;
-            ctx.save();
-            ctx.translate(orig.x, orig.y);
-            ctx.rotate(-sway);
-            ctx.globalAlpha = bodyFade;
-            ctx.drawImage(bakedBody.cBack, -BODY_CX * k, -BODY_CY * k, BODY_W * k, BODY_H * k);
-            ctx.restore();
-          }
-
-          // 2 small outer buds peeking softly behind upper shoulders
-          const drawMult = 1 / ROSE_PROJECTION_RATIO;
-          for (let i = 0; i < bakedOuterBuds.length; i++) {
-            const { spec, canvas: bCanvas } = bakedOuterBuds[i];
-            if (t < spec.spawn) continue;
-            const rawB = clamp((t - spec.spawn) / spec.dur, 0, 1);
-            const p = toScreen(spec.x, spec.y);
-            const drawSize = spec.r * drawMult * p.s * clamp(easeOutBack(rawB), 0.1, 1.04);
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(-sway + (1 - rawB) * -0.2);
-            ctx.globalAlpha = rawB * 0.90;
-            ctx.drawImage(bCanvas, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
-            ctx.restore();
-          }
-
-          // 2) 3-TIERED ROSES strictly sorted back-to-front by Z with soft dark-velvet AO halos
-          const roseOrder = bakedRoses.slice().sort((a, b) => a.spec.z - b.spec.z);
-          for (let i = 0; i < roseOrder.length; i++) {
-            const { spec, stages } = roseOrder[i];
-            if (!spec.hero && t < spec.spawn) continue;
-
-            const rawB = spec.hero ? 1 : clamp((t - spec.spawn) / spec.dur, 0, 1);
-            const visAlpha = spec.hero ? 1.0 : smoothstep(0.0, 0.28, rawB);
-            const p = toScreen(spec.x, spec.y);
-
-            if (visAlpha > 0.02) {
-              const aoCenter = toScreen(spec.x, spec.y + 4);
-              const aoR = spec.r * 1.38 * p.s;
-              const aoGrad = ctx.createRadialGradient(aoCenter.x, aoCenter.y, aoR * 0.18, aoCenter.x, aoCenter.y, aoR);
-              const shadowWeight = spec.tier === 1 ? 1.0 : spec.tier === 2 ? 0.85 : 0.60;
-              aoGrad.addColorStop(0.0, `rgba(14, 1, 8, ${(0.78 * visAlpha * shadowWeight).toFixed(3)})`);
-              aoGrad.addColorStop(0.55, `rgba(28, 2, 16, ${(0.42 * visAlpha * shadowWeight).toFixed(3)})`);
-              aoGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
-              ctx.fillStyle = aoGrad;
-              ctx.beginPath();
-              ctx.arc(aoCenter.x, aoCenter.y, aoR, 0, Math.PI * 2);
-              ctx.fill();
-            }
-
-            if (spec.hero) {
-              const drawSize = spec.r * drawMult * p.s;
-              ctx.save();
-              ctx.translate(p.x, p.y);
-              ctx.rotate(-sway);
-              ctx.globalAlpha = 1.0;
-              ctx.drawImage(stages[0], -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
-              ctx.restore();
-            } else {
-              const scaleIn = clamp(easeOutBack(clamp(rawB * 1.24, 0, 1)), 0.08, 1.03);
-              const drawSize = spec.r * drawMult * p.s * scaleIn;
-              const rot = -sway + (1 - rawB) * -0.18;
-
-              ctx.save();
-              ctx.translate(p.x, p.y);
-              ctx.rotate(rot);
-              if (rawB < 0.5) {
-                const f = rawB * 2.0;
-                ctx.globalAlpha = 1 - f * 0.85;
-                ctx.drawImage(stages[0], -drawSize * 0.44, -drawSize * 0.44, drawSize * 0.88, drawSize * 0.88);
-                ctx.globalAlpha = f;
-                ctx.drawImage(stages[1], -drawSize * 0.48, -drawSize * 0.48, drawSize * 0.96, drawSize * 0.96);
-              } else {
-                const f = (rawB - 0.5) * 2.0;
-                ctx.globalAlpha = 1 - f * 0.85;
-                ctx.drawImage(stages[1], -drawSize * 0.48, -drawSize * 0.48, drawSize * 0.96, drawSize * 0.96);
-                ctx.globalAlpha = f;
-                ctx.drawImage(stages[2], -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
-              }
-              ctx.restore();
-            }
-          }
-          ctx.globalAlpha = 1;
-
-          // 3) Realistic multi-layered Korean cross-wrap + opaque flared skirt + seamless silk satin bow
-          if (bodyFade > 0.01) {
-            const orig = toScreen(0, 0);
-            const k = orig.s / BODY_SCALE;
-            ctx.save();
-            ctx.translate(orig.x, orig.y);
-            ctx.rotate(-sway);
-            ctx.globalAlpha = bodyFade;
-            ctx.drawImage(bakedBody.cFront, -BODY_CX * k, -BODY_CY * k, BODY_W * k, BODY_H * k);
-            ctx.restore();
-
-            // Small tasteful 4-point pearl glint right off top-left of the knot
-            const knot = toScreen(-3, CONFIG.WAIST_Y + 4);
-            const pulse = 0.62 + 0.22 * Math.sin(t * 2.1) + 0.12 * finaleBoost;
-            const glintR = 12 * knot.s * pulse;
-            ctx.save();
-            ctx.translate(knot.x, knot.y);
-            ctx.globalAlpha = bodyFade * clamp(0.68 * pulse, 0, 0.84);
-
-            const hG = ctx.createLinearGradient(-glintR, 0, glintR, 0);
-            hG.addColorStop(0, 'rgba(255,251,246,0)');
-            hG.addColorStop(0.5, rgbStr(th.ribEdge, 0.92));
-            hG.addColorStop(1, 'rgba(255,251,246,0)');
-            ctx.strokeStyle = hG;
-            ctx.lineWidth = Math.max(0.75, 1.0 * knot.s);
-            ctx.beginPath(); ctx.moveTo(-glintR, 0); ctx.lineTo(glintR, 0); ctx.stroke();
-
-            const vG = ctx.createLinearGradient(0, -glintR * 0.85, 0, glintR * 0.85);
-            vG.addColorStop(0, 'rgba(255,251,246,0)');
-            vG.addColorStop(0.5, rgbStr(th.ribEdge, 0.86));
-            vG.addColorStop(1, 'rgba(255,251,246,0)');
-            ctx.strokeStyle = vG;
-            ctx.beginPath(); ctx.moveTo(0, -glintR * 0.85); ctx.lineTo(0, glintR * 0.85); ctx.stroke();
-            ctx.restore();
-          }
-
-          // 4) Dual-pass additive screen bloom strictly on top 68% stage
-          applyDualBloom(stageH, finaleBoost);
-
-          // 5) Hanging gift tag ('for my destiny') tethered to right of bow knot
-          const tagAppear = smoothstep(1.65, 2.35, t);
-          if (tagAppear > 0.01) drawHangingTag(ctx, toScreen, t, tagAppear, th);
-
-          // 6) Floating curved 'Ý' petals & rising bokeh motes
-          drawFloatingPetalsAndBokeh(ctx, toScreen, t, cssW, stageH, th);
-
-          // Smooth fade-to-black during final 0.6s of cycle
-          if (t > totalCycle - 0.6) {
-            const fadeOut = smoothstep(totalCycle - 0.6, totalCycle, t);
-            ctx.fillStyle = `rgba(0,0,0,${fadeOut.toFixed(3)})`;
-            ctx.fillRect(0, 0, cssW, stageH);
-          }
-
-          ctx.restore();
-
-          // 7) Crisp scrolling bottom 32% dark code panel (no bloom applied)
-          if (CONFIG.SHOW_CODE_PANEL && botH > 20) {
-            drawTerminalPanel(ctx, t, cssW, stageH, botH, th);
-          }
-        } catch (err) {
-          showErr('render', err);
-          if (window.console && console.error) console.error('renderFrame error:', err);
-        }
-      }
-
-      function render(now) {
-        if (paused) {
-          if (needsDraw) renderFrame(pausedAt);
-          rafId = null;
-          return;
-        }
-        renderFrame((now - startTime) * 0.001);
-        rafId = requestAnimationFrame(render);
-      }
-
-      function startLoop() {
-        if (rafId !== null) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(render);
-      }
-
-      function drawHangingTag(ctx, toScreen, t, appear, th) {
-        const tagSway = Math.sin(t * 1.35) * 0.022;
-        const pStart = toScreen(14, CONFIG.WAIST_Y - 2);
-        const pCtrl  = toScreen(40, CONFIG.WAIST_Y - 12);
-        const pHole  = toScreen(52, CONFIG.WAIST_Y - 28);
+      function drawHangingTag(toScreen, t, appear, th) {
+        var tagSway = Math.sin(t * 1.35) * 0.022;
+        var pStart = toScreen(14, CONFIG.WAIST_Y - 2);
+        var pCtrl  = toScreen(40, CONFIG.WAIST_Y - 12);
+        var pHole  = toScreen(52, CONFIG.WAIST_Y - 28);
 
         ctx.save();
         ctx.globalAlpha = appear;
-        ctx.strokeStyle = rgbStr(th.ribCream, 0.86);
+        ctx.strokeStyle = rgbStr(th.ribCream, 0.82);
         ctx.lineWidth = Math.max(0.8, 1.0 * pHole.s);
         ctx.beginPath();
         ctx.moveTo(pStart.x, pStart.y);
         ctx.quadraticCurveTo(pCtrl.x, pCtrl.y, pHole.x, pHole.y);
         ctx.stroke();
 
-        const tagH = 24 * pHole.s;
-        const fontSize = Math.max(8.2, 9.8 * pHole.s);
-        ctx.font = `500 ${fontSize}px 'Consolas', 'Courier New', monospace`;
-        const padLeft = tagH * 0.68;
-        const tagW = Math.max(86 * pHole.s, padLeft + ctx.measureText(CONFIG.TAG_TEXT).width + tagH * 0.40);
-        const rr = tagH * 0.14;
+        var tagH = 24 * pHole.s;
+        var fontSize = Math.max(8.2, 9.8 * pHole.s);
+        ctx.font = '500 ' + fontSize + "px 'Consolas', 'Courier New', monospace";
+        var padLeft = tagH * 0.68;
+        var tagW = Math.max(86 * pHole.s, padLeft + ctx.measureText(CONFIG.TAG_TEXT).width + tagH * 0.40);
+        var rr = tagH * 0.14;
 
         ctx.translate(pHole.x, pHole.y);
         ctx.rotate(0.40 + tagSway);
 
-        ctx.fillStyle = '#0c090e';
+        ctx.fillStyle = 'rgba(12, 9, 14, 0.92)';
         drawRoundedRect(ctx, 0, -tagH * 0.5, tagW, tagH, rr);
         ctx.fill();
 
@@ -2265,10 +1833,9 @@
         ctx.lineWidth = Math.max(0.8, 1.0 * pHole.s);
         ctx.stroke();
 
-        ctx.strokeStyle = rgbStr(th.wrapLo, 0.44);
+        ctx.strokeStyle = rgbStr(th.wrapLo, 0.42);
         ctx.lineWidth = Math.max(0.45, 0.6 * pHole.s);
-        drawRoundedRect(ctx, rr * 0.85, -tagH * 0.5 + rr * 0.85, tagW - rr * 1.7, tagH - rr * 1.7, rr * 0.5);
-        ctx.stroke();
+        ctx.strokeRect(rr * 0.85, -tagH * 0.5 + rr * 0.85, tagW - rr * 1.7, tagH - rr * 1.7);
 
         ctx.strokeStyle = rgbStr(th.ribCream, 0.94);
         ctx.lineWidth = Math.max(0.8, 1.0 * pHole.s);
@@ -2283,13 +1850,13 @@
         ctx.restore();
       }
 
-      function drawFloatingPetalsAndBokeh(ctx, toScreen, t, cssW, stageH, th) {
-        for (let i = 0; i < BOKEH_ORBS.length; i++) {
-          const orb = BOKEH_ORBS[i];
-          const wy = ((orb.y + 220 + t * orb.sp) % 440) - 220;
-          const p = toScreen(orb.x + Math.sin(t * 0.6 + orb.ph) * 10, wy);
-          const rr = orb.r * p.s;
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr);
+      function drawFloatingPetalsAndBokeh(toScreen, t, stageH, th) {
+        for (var i = 0; i < BOKEH_ORBS.length; i++) {
+          var orb = BOKEH_ORBS[i];
+          var wy = ((orb.y + 220 + t * orb.sp) % 440) - 220;
+          var p = toScreen(orb.x + Math.sin(t * 0.6 + orb.ph) * 10, wy);
+          var rr = orb.r * p.s;
+          var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr);
           g.addColorStop(0.0, rgbStr(th.mid, 0.22));
           g.addColorStop(0.55, rgbStr(th.core, 0.08));
           g.addColorStop(1.0, 'rgba(0,0,0,0)');
@@ -2299,36 +1866,29 @@
           ctx.fill();
         }
 
-        for (let i = 0; i < floatingPetals.length; i++) {
-          const fp = floatingPetals[i];
-          const wy = ((fp.baseY + 230 - t * fp.speedY) % 460 + 460) % 460 - 230;
-          const wx = fp.baseX + Math.sin(t * fp.freq + fp.phase) * fp.driftX;
-          const p = toScreen(wx, wy);
-          if (p.x < -50 || p.x > cssW + 50 || p.y < -50 || p.y > stageH + 50) continue;
+        for (var j = 0; j < floatingPetals.length; j++) {
+          var fp = floatingPetals[j];
+          var fwy = ((fp.baseY + 230 - t * fp.speedY) % 460 + 460) % 460 - 230;
+          var fwx = fp.baseX + Math.sin(t * fp.freq + fp.phase) * fp.driftX;
+          var fpSc = toScreen(fwx, fwy);
+          if (fpSc.x < -50 || fpSc.x > cssW + 50 || fpSc.y < -50 || fpSc.y > stageH + 50) continue;
 
-          const rot = t * (0.40 + (i % 3) * 0.16) + fp.phase;
-          const flipX = 0.54 + 0.46 * Math.abs(Math.cos(t * 0.72 + fp.phase));
-          const drawW = 28 * fp.scale * p.s * flipX;
-          const drawH = 28 * fp.scale * p.s;
+          var rot = t * (0.40 + (j % 3) * 0.16) + fp.phase;
+          var flipX = 0.54 + 0.46 * Math.abs(Math.cos(t * 0.72 + fp.phase));
+          var dw = 28 * fp.scale * fpSc.s * flipX;
+          var dh = 28 * fp.scale * fpSc.s;
           ctx.save();
-          ctx.translate(p.x, p.y);
+          ctx.translate(fpSc.x, fpSc.y);
           ctx.rotate(rot);
-          if (fp.soft && !petalFilterSupported) {
-            ctx.globalAlpha = 0.22;
-            ctx.drawImage(softPetalSprites[fp.spriteIdx], -drawW * 0.58, -drawH * 0.58, drawW * 1.16, drawH * 1.16);
-            ctx.globalAlpha = 0.30;
-            ctx.drawImage(softPetalSprites[fp.spriteIdx], -drawW * 0.48, -drawH * 0.48, drawW * 0.96, drawH * 0.96);
-          } else {
-            ctx.globalAlpha = fp.soft ? 0.48 : 0.90;
-            ctx.drawImage(fp.soft ? softPetalSprites[fp.spriteIdx] : petalSprites[fp.spriteIdx], -drawW * 0.5, -drawH * 0.5, drawW, drawH);
-          }
+          ctx.globalAlpha = fp.soft ? 0.36 : 0.90;
+          ctx.drawImage(fp.soft ? softPetalSprites[fp.spriteIdx] : petalSprites[fp.spriteIdx], -dw * 0.5, -dh * 0.5, dw, dh);
           ctx.restore();
         }
         ctx.globalAlpha = 1;
       }
 
-      function drawTerminalPanel(ctx, t, cssW, stageH, botH, th) {
-        const sc = stageH / 1306;
+      function drawTerminalPanel(t, stageH, botH, th) {
+        var sc = stageH / 1306;
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, stageH, cssW, botH);
@@ -2337,27 +1897,27 @@
         ctx.fillStyle = '#000000';
         ctx.fillRect(0, stageH, cssW, botH);
 
-        const padX = Math.max(14, 34 * sc);
-        const headerH = Math.max(10, 18 * sc);
-        const codeTop = stageH + headerH;
-        const codeH = botH - headerH;
-        const lineH = Math.max(11, 20.5 * sc);
-        const codeFontSz = Math.max(8, Math.round(14.5 * sc));
-        const scrollY = (Math.min(t, CONFIG.DURATION) / CONFIG.DURATION) * Math.max(0, TERMINAL_LINES.length * lineH - codeH * 0.72);
+        var padX = Math.max(14, 34 * sc);
+        var headerH = Math.max(10, 18 * sc);
+        var codeTop = stageH + headerH;
+        var codeH = botH - headerH;
+        var lineH = Math.max(11, 20.5 * sc);
+        var codeFontSz = Math.max(8, Math.round(14.5 * sc));
+        var scrollY = (Math.min(t, CONFIG.DURATION) / CONFIG.DURATION) * Math.max(0, TERMINAL_LINES.length * lineH - codeH * 0.72);
 
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, codeTop, cssW, codeH);
         ctx.clip();
 
-        ctx.font = `400 ${codeFontSz}px 'Consolas', 'Courier New', monospace`;
-        const textX = padX + Math.max(22, 42 * sc);
-        const firstLine = Math.max(0, Math.floor(scrollY / lineH) - 1);
-        const lastLine = Math.min(TERMINAL_LINES.length - 1, firstLine + Math.ceil(codeH / lineH) + 3);
+        ctx.font = '400 ' + codeFontSz + "px 'Consolas', 'Courier New', monospace";
+        var textX = padX + Math.max(22, 42 * sc);
+        var firstLine = Math.max(0, Math.floor(scrollY / lineH) - 1);
+        var lastLine = Math.min(TERMINAL_LINES.length - 1, firstLine + Math.ceil(codeH / lineH) + 3);
 
-        for (let i = firstLine; i <= lastLine; i++) {
-          const y = codeTop + 10 + i * lineH - scrollY;
-          const line = TERMINAL_LINES[i];
+        for (var i = firstLine; i <= lastLine; i++) {
+          var y = codeTop + 10 + i * lineH - scrollY;
+          var line = TERMINAL_LINES[i];
           ctx.fillStyle = 'rgba(118, 118, 128, 0.48)';
           ctx.textAlign = 'right';
           ctx.fillText(String(i + 1), textX - Math.max(6, 14 * sc), y);
@@ -2373,13 +1933,13 @@
         }
         ctx.restore();
 
-        const fadeTop = ctx.createLinearGradient(0, codeTop, 0, codeTop + lineH * 1.1);
+        var fadeTop = ctx.createLinearGradient(0, codeTop, 0, codeTop + lineH * 1.1);
         fadeTop.addColorStop(0, 'rgba(0,0,0,0.92)');
         fadeTop.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = fadeTop;
         ctx.fillRect(0, codeTop, cssW, lineH * 1.1);
 
-        const fadeBot = ctx.createLinearGradient(0, cssH - lineH * 2.0, 0, cssH);
+        var fadeBot = ctx.createLinearGradient(0, cssH - lineH * 2.0, 0, cssH);
         fadeBot.addColorStop(0, 'rgba(0,0,0,0)');
         fadeBot.addColorStop(1, 'rgba(0,0,0,0.95)');
         ctx.fillStyle = fadeBot;
@@ -2387,119 +1947,496 @@
         ctx.restore();
       }
 
-      // ================================================================
-      // 10. AUDIO PLAYER & CONTROLS
-      // ================================================================
-      const bgAudio = document.getElementById('bgAudio');
-      const audioHint = document.getElementById('audioHint');
-      const audioFileInput = document.getElementById('audioFileInput');
-      const btnMute = document.getElementById('btnMute');
-      const btnPause = document.getElementById('btnPause');
-      const controls = document.getElementById('controls');
+      function renderFrame(rawSec) {
+        try {
+          var totalCycle = CONFIG.DURATION + CONFIG.HOLD_TAIL;
+          var t = ((rawSec % totalCycle) + totalCycle) % totalCycle;
 
-      let wakeTimer = null;
-      const wakeControls = () => {
+          var stageH = CONFIG.SHOW_CODE_PANEL ? Math.round(cssH * CONFIG.TOP_RATIO) : cssH;
+          var botH = cssH - stageH;
+          var th = THEMES[CONFIG.THEME];
+
+          var baseScale = Math.min(cssW / 420, stageH / 500);
+          var macroScale = (cssW * 0.72) / (ROSE_SPECS[0].r * 2.0);
+          var zoomP = easeInOutCubic(smoothstep(0.0, 1.85, t));
+          var curScale = lerp(macroScale, baseScale, zoomP);
+
+          var sway = Math.sin(t * 0.55) * 0.014 * zoomP;
+          var breath = 1.0 + Math.sin(t * 1.05) * 0.008 * zoomP;
+          var targetY = lerp(ROSE_SPECS[0].y, 30, zoomP);
+          var cx = cssW * 0.5;
+          var cy = stageH * 0.50;
+
+          function toScreen(wx, wy) {
+            var rx = wx * Math.cos(sway) - (wy - targetY) * Math.sin(sway);
+            var ry = wx * Math.sin(sway) + (wy - targetY) * Math.cos(sway);
+            return {
+              x: cx + rx * curScale * breath,
+              y: cy - ry * curScale * breath,
+              s: curScale * breath
+            };
+          }
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, cssW, cssH);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, cssW, stageH);
+          ctx.clip();
+
+          var finaleBoost = smoothstep(9.0, 15.0, t);
+          var auraCenter = toScreen(0, lerp(88, 128, zoomP));
+          var auraR = Math.min(cssW, stageH) * lerp(0.54, 0.62 + 0.14 * finaleBoost, zoomP);
+          var auraAlpha = lerp(0.36, 0.34 + 0.22 * finaleBoost, zoomP) + 0.025 * Math.sin(t * 2.0);
+          var bgGrad = ctx.createRadialGradient(auraCenter.x, auraCenter.y, auraR * 0.06, auraCenter.x, auraCenter.y, auraR);
+          bgGrad.addColorStop(0.0, rgbStr(th.aura, clamp(auraAlpha, 0, 0.58)));
+          bgGrad.addColorStop(0.48, rgbStr(th.aura, clamp(auraAlpha * 0.30, 0, 0.26)));
+          bgGrad.addColorStop(1.0, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, cssW, stageH);
+
+          var bodyFade = smoothstep(1.15, 2.05, t);
+          var dustP = smoothstep(0.55, 2.00, t);
+          if (dustP > 0.01 && bodyFade < 0.99 && bakedBody) {
+            var scatter = 1 - easeOutCubic(dustP);
+            var dAlpha = (1 - bodyFade * 0.85) * smoothstep(0.55, 0.95, t);
+            var arr = bakedBody.dustParticles;
+            for (var di = 0; di < arr.length; di++) {
+              var dp = arr[di];
+              var dang = di * GOLDEN_ANGLE + scatter * 2.3;
+              var dist = scatter * (86 + (di % 8) * 26);
+              var dsc = toScreen(dp.x + Math.cos(dang) * dist, dp.y + Math.sin(dang) * dist * 0.7 - scatter * 36);
+              var grp = dp.grp === 'leaf' ? atlas.leaf : dp.grp === 'rib' ? atlas.rib : atlas.wrap;
+              stampGlyph(ctx, grp, Math.round(dp.sh * (grp.length - 1)), Math.max(4.4, 5.6 * dsc.s), dsc.x, dsc.y, scatter * 1.3, dAlpha * 0.84);
+            }
+            ctx.globalAlpha = 1;
+          }
+
+          // 1) Back tissue wings, stems, 34-leaf single ring & baby's breath
+          if (bodyFade > 0.01 && bakedBody) {
+            var origB = toScreen(0, 0);
+            var kB = origB.s / BODY_SCALE;
+            ctx.save();
+            ctx.translate(origB.x, origB.y);
+            ctx.rotate(-sway);
+            ctx.globalAlpha = bodyFade;
+            ctx.drawImage(bakedBody.cBack, -BODY_CX * kB, -BODY_CY * kB, BODY_W * kB, BODY_H * kB);
+            ctx.restore();
+          }
+
+          var drawMult = 1 / ROSE_PROJECTION_RATIO;
+          for (var bi = 0; bi < bakedOuterBuds.length; bi++) {
+            var bud = bakedOuterBuds[bi];
+            if (t < bud.spec.spawn) continue;
+            var rawBud = clamp((t - bud.spec.spawn) / bud.spec.dur, 0, 1);
+            var bp = toScreen(bud.spec.x, bud.spec.y);
+            var bSz = bud.spec.r * drawMult * bp.s * clamp(easeOutBack(rawBud), 0.1, 1.04);
+            ctx.save();
+            ctx.translate(bp.x, bp.y);
+            ctx.rotate(-sway + (1 - rawBud) * -0.2);
+            ctx.globalAlpha = rawBud * 0.90;
+            ctx.drawImage(bud.canvas, -bSz * 0.5, -bSz * 0.5, bSz, bSz);
+            ctx.restore();
+          }
+
+          // 2) 3-tiered roses sorted back-to-front with dark-velvet AO contact shadows
+          var roseOrder = bakedRoses.slice().sort(function (a, b) { return a.spec.z - b.spec.z; });
+          for (var ri = 0; ri < roseOrder.length; ri++) {
+            var rs = roseOrder[ri];
+            var spec = rs.spec;
+            var stages = rs.stages;
+            if (!spec.hero && t < spec.spawn) continue;
+
+            var rawB = spec.hero ? 1 : clamp((t - spec.spawn) / spec.dur, 0, 1);
+            var visAlpha = spec.hero ? 1.0 : smoothstep(0.0, 0.28, rawB);
+            var rp = toScreen(spec.x, spec.y);
+
+            if (visAlpha > 0.02) {
+              var aoCenter = toScreen(spec.x, spec.y + 4);
+              var aoR = spec.r * 1.38 * rp.s;
+              var aoGrad = ctx.createRadialGradient(aoCenter.x, aoCenter.y, aoR * 0.18, aoCenter.x, aoCenter.y, aoR);
+              var sw = spec.tier === 1 ? 1.0 : spec.tier === 2 ? 0.85 : 0.60;
+              aoGrad.addColorStop(0.0, 'rgba(14, 1, 8, ' + (0.78 * visAlpha * sw).toFixed(3) + ')');
+              aoGrad.addColorStop(0.55, 'rgba(28, 2, 16, ' + (0.42 * visAlpha * sw).toFixed(3) + ')');
+              aoGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = aoGrad;
+              ctx.beginPath();
+              ctx.arc(aoCenter.x, aoCenter.y, aoR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            if (spec.hero) {
+              var hSz = spec.r * drawMult * rp.s;
+              ctx.save();
+              ctx.translate(rp.x, rp.y);
+              ctx.rotate(-sway);
+              ctx.globalAlpha = 1.0;
+              ctx.drawImage(stages[0], -hSz * 0.5, -hSz * 0.5, hSz, hSz);
+              ctx.restore();
+            } else {
+              var scaleIn = clamp(easeOutBack(clamp(rawB * 1.24, 0, 1)), 0.08, 1.03);
+              var dSz = spec.r * drawMult * rp.s * scaleIn;
+              ctx.save();
+              ctx.translate(rp.x, rp.y);
+              ctx.rotate(-sway + (1 - rawB) * -0.18);
+              if (rawB < 0.5) {
+                var f1 = rawB * 2.0;
+                ctx.globalAlpha = 1 - f1 * 0.85;
+                ctx.drawImage(stages[0], -dSz * 0.44, -dSz * 0.44, dSz * 0.88, dSz * 0.88);
+                ctx.globalAlpha = f1;
+                ctx.drawImage(stages[1], -dSz * 0.48, -dSz * 0.48, dSz * 0.96, dSz * 0.96);
+              } else {
+                var f2 = (rawB - 0.5) * 2.0;
+                ctx.globalAlpha = 1 - f2 * 0.85;
+                ctx.drawImage(stages[1], -dSz * 0.48, -dSz * 0.48, dSz * 0.96, dSz * 0.96);
+                ctx.globalAlpha = f2;
+                ctx.drawImage(stages[2], -dSz * 0.5, -dSz * 0.5, dSz, dSz);
+              }
+              ctx.restore();
+            }
+          }
+          ctx.globalAlpha = 1;
+
+          // 3) Luminous Korean layered wrap + seamless silk satin bow
+          if (bodyFade > 0.01 && bakedBody) {
+            var origF = toScreen(0, 0);
+            var kF = origF.s / BODY_SCALE;
+            ctx.save();
+            ctx.translate(origF.x, origF.y);
+            ctx.rotate(-sway);
+            ctx.globalAlpha = bodyFade;
+            ctx.drawImage(bakedBody.cFront, -BODY_CX * kF, -BODY_CY * kF, BODY_W * kF, BODY_H * kF);
+            ctx.restore();
+
+            // Restrained pulsing 4-point pearl lens glint on bow knot
+            var knot = toScreen(0, CONFIG.WAIST_Y + 1);
+            var pulse = 0.74 + 0.26 * Math.sin(t * 2.2) + 0.14 * finaleBoost;
+            var glintR = 17 * knot.s * pulse;
+            ctx.save();
+            ctx.translate(knot.x, knot.y);
+            ctx.globalAlpha = bodyFade * clamp(0.68 * pulse, 0, 0.88);
+            var hG = ctx.createLinearGradient(-glintR, 0, glintR, 0);
+            hG.addColorStop(0, 'rgba(255,250,245,0)');
+            hG.addColorStop(0.5, 'rgba(255,250,245,0.92)');
+            hG.addColorStop(1, 'rgba(255,250,245,0)');
+            ctx.strokeStyle = hG;
+            ctx.lineWidth = Math.max(0.8, 1.1 * knot.s);
+            ctx.beginPath(); ctx.moveTo(-glintR, 0); ctx.lineTo(glintR, 0); ctx.stroke();
+
+            var vG = ctx.createLinearGradient(0, -glintR * 0.85, 0, glintR * 0.85);
+            vG.addColorStop(0, 'rgba(255,250,245,0)');
+            vG.addColorStop(0.5, 'rgba(255,250,245,0.88)');
+            vG.addColorStop(1, 'rgba(255,250,245,0)');
+            ctx.strokeStyle = vG;
+            ctx.beginPath(); ctx.moveTo(0, -glintR * 0.85); ctx.lineTo(0, glintR * 0.85); ctx.stroke();
+            ctx.restore();
+          }
+
+          // 4) Dual-pass additive screen bloom (no ctx.filter)
+          applyDualBloom(stageH, finaleBoost);
+
+          // 5) Hanging gift tag ('for my destiny')
+          var tagAppear = smoothstep(1.65, 2.35, t);
+          if (tagAppear > 0.01) drawHangingTag(toScreen, t, tagAppear, th);
+
+          // 6) Floating petals & bokeh
+          drawFloatingPetalsAndBokeh(toScreen, t, stageH, th);
+
+          // 7) Smooth 0.6s fade-to-black at very end of HOLD_TAIL before looping
+          if (t > totalCycle - 0.6) {
+            var fadeOut = smoothstep(totalCycle - 0.6, totalCycle, t);
+            ctx.fillStyle = 'rgba(0,0,0,' + fadeOut.toFixed(3) + ')';
+            ctx.fillRect(0, 0, cssW, stageH);
+          }
+
+          ctx.restore();
+
+          // 8) Crisp bottom 32% terminal code panel
+          if (CONFIG.SHOW_CODE_PANEL && botH > 20) {
+            drawTerminalPanel(t, stageH, botH, th);
+          }
+          needsDraw = false;
+        } catch (err) {
+          reportError('Render Error: ' + (err && err.message ? err.message : String(err)));
+        }
+      }
+
+      function loop(now) {
+        rafId = null;
+        if (paused) {
+          if (needsDraw) renderFrame(pausedAt);
+          return;
+        }
+        renderFrame((now - startTime) * 0.001);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function startLoop() {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      bakeAll();
+      renderFrame(0.0);
+      startLoop();
+
+      // ================================================================
+      // 9. MULTI-STAGE AUTOPLAY MUSIC ENGINE & CONTROLS
+      // ================================================================
+      var bgAudio = document.getElementById('bgAudio');
+      var audioHint = document.getElementById('audioHint');
+      var audioFileInput = document.getElementById('audioFileInput');
+      var btnMute = document.getElementById('btnMute');
+      var btnPause = document.getElementById('btnPause');
+      var btnReplay = document.getElementById('btnReplay');
+      var btnPickAudio = document.getElementById('btnPickAudio');
+      var btnCode = document.getElementById('btnCode');
+      var controls = document.getElementById('controls');
+
+      try {
+        if (CONFIG.AUDIO_SRC && CONFIG.AUDIO_SRC !== 'music.mp3') {
+          bgAudio.src = CONFIG.AUDIO_SRC;
+        }
+      } catch (e) {}
+
+      var wakeTimer = null;
+      function wakeControls() {
         controls.classList.add('awake');
         clearTimeout(wakeTimer);
-        wakeTimer = setTimeout(() => controls.classList.remove('awake'), 4000);
-      };
+        wakeTimer = setTimeout(function () { controls.classList.remove('awake'); }, 4000);
+      }
       controls.addEventListener('touchstart', wakeControls, { passive: true });
       controls.addEventListener('click', wakeControls);
 
-      let audioState = 'loading';
-      let activeObjectUrl = null;
+      var audioState = 'loading';
+      var userMuted = false;
+      var audioUnlocked = false;
+      var activeObjectUrl = null;
+      var UNLOCK_EVENTS = ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'];
 
-      const updateHint = () => {
-        const playing = !bgAudio.paused && !bgAudio.ended;
-        if (playing || paused) {
+      function isControlTarget(target) {
+        if (!target || typeof target.closest !== 'function') return false;
+        return Boolean(target.closest('#controls') || target.closest('#audioHint'));
+      }
+
+      function detachUnlockListeners() {
+        for (var i = 0; i < UNLOCK_EVENTS.length; i++) {
+          window.removeEventListener(UNLOCK_EVENTS[i], onFirstGesture, true);
+        }
+      }
+
+      function attachUnlockListeners() {
+        for (var i = 0; i < UNLOCK_EVENTS.length; i++) {
+          window.addEventListener(UNLOCK_EVENTS[i], onFirstGesture, { capture: true, passive: true });
+        }
+      }
+
+      function updateHint() {
+        var playingUnmuted = !bgAudio.paused && !bgAudio.ended && !bgAudio.muted;
+        if (playingUnmuted) {
+          audioUnlocked = true;
+          detachUnlockListeners();
+        }
+        if (playingUnmuted || paused || userMuted) {
           audioHint.classList.add('hidden');
           audioHint.classList.remove('waiting');
-        } else if (audioState === 'missing') {
+          return;
+        }
+        if (audioState === 'missing') {
           audioHint.textContent = '♪+';
-          audioHint.title = 'Chưa có music.mp3 — nhấn để chọn file nhạc';
+          audioHint.title = 'Chọn file nhạc';
+          audioHint.classList.add('icon-only');
           audioHint.classList.remove('hidden', 'waiting');
-        } else if (audioState === 'ready') {
-          audioHint.textContent = '♪';
-          audioHint.title = 'Chạm để bật nhạc';
-          audioHint.classList.remove('hidden');
-          audioHint.classList.add('waiting');
         } else {
-          audioHint.textContent = '♪';
-          audioHint.title = 'Đang tải nhạc...';
-          audioHint.classList.remove('hidden', 'waiting');
+          audioHint.textContent = '♪ Chạm để bật nhạc';
+          audioHint.title = 'Chạm để bật nhạc';
+          audioHint.classList.remove('hidden', 'icon-only');
+          audioHint.classList.add('waiting');
         }
-      };
+      }
 
-      const tryPlayAudio = () => {
-        if (audioState === 'missing' || paused) return;
-        const p = bgAudio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => {
-            audioState = 'ready';
+      function attemptDirectUnmutedPlay() {
+        if (audioState === 'missing' || paused || userMuted) return;
+        try {
+          bgAudio.muted = false;
+          bgAudio.volume = 1.0;
+          var p = bgAudio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              audioState = 'ready';
+              if (!bgAudio.muted && !bgAudio.paused) {
+                audioUnlocked = true;
+                detachUnlockListeners();
+              }
+              updateHint();
+            }).catch(updateHint);
+          } else {
             updateHint();
-          }).catch(updateHint);
+          }
+        } catch (e) {
+          updateHint();
         }
-      };
+      }
 
-      bgAudio.addEventListener('canplay', () => {
+      function tryPlayAudio() {
+        if (audioState === 'missing' || paused) return;
+        if (userMuted) {
+          try { bgAudio.muted = true; } catch (e) {}
+          updateHint();
+          return;
+        }
+        try {
+          bgAudio.muted = false;
+          bgAudio.volume = 1.0;
+          var p = bgAudio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              audioState = 'ready';
+              if (!bgAudio.muted && !bgAudio.paused) {
+                audioUnlocked = true;
+                detachUnlockListeners();
+              }
+              updateHint();
+            }).catch(function () {
+              if (!userMuted && !paused && audioState !== 'missing') {
+                try {
+                  bgAudio.muted = true;
+                  var mp = bgAudio.play();
+                  if (mp && typeof mp.then === 'function') mp.then(updateHint).catch(updateHint);
+                  else updateHint();
+                } catch (e2) {
+                  updateHint();
+                }
+              } else {
+                updateHint();
+              }
+            });
+          } else {
+            updateHint();
+          }
+        } catch (e) {
+          updateHint();
+        }
+      }
+
+      function onFirstGesture(e) {
+        if (isControlTarget(e && e.target)) return;
+        if (audioState === 'missing' || paused || userMuted) return;
+        attemptDirectUnmutedPlay();
+      }
+
+      bgAudio.addEventListener('loadeddata', function () {
+        if (audioState === 'loading') audioState = 'ready';
+        if (!paused && !userMuted && (!audioUnlocked || bgAudio.paused || bgAudio.muted)) tryPlayAudio();
+      });
+      bgAudio.addEventListener('canplay', function () {
         audioState = 'ready';
-        if (!paused) tryPlayAudio();
+        if (!paused && !userMuted && (!audioUnlocked || bgAudio.paused || bgAudio.muted)) tryPlayAudio();
         else updateHint();
+      });
+      bgAudio.addEventListener('canplaythrough', function () {
+        audioState = 'ready';
+        if (!paused && !userMuted && (!audioUnlocked || bgAudio.paused || bgAudio.muted)) tryPlayAudio();
+      });
+      bgAudio.addEventListener('playing', function () {
+        audioState = 'ready';
+        if (!bgAudio.muted && !bgAudio.paused) {
+          audioUnlocked = true;
+          detachUnlockListeners();
+        }
+        updateHint();
       });
       bgAudio.addEventListener('play', updateHint);
       bgAudio.addEventListener('pause', updateHint);
-      bgAudio.addEventListener('error', () => {
+      bgAudio.addEventListener('error', function () {
         audioState = 'missing';
+        detachUnlockListeners();
         updateHint();
       });
-      bgAudio.load();
 
-      audioHint.addEventListener('click', (e) => {
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!paused && !userMuted && audioState !== 'missing') tryPlayAudio();
+      });
+      window.addEventListener('load', function () {
+        if (!paused && !userMuted && audioState !== 'missing') tryPlayAudio();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && !paused && !userMuted && audioState !== 'missing') tryPlayAudio();
+      });
+      window.addEventListener('pageshow', function () {
+        if (!paused && !userMuted && audioState !== 'missing') tryPlayAudio();
+      });
+
+      attachUnlockListeners();
+      try { bgAudio.load(); } catch (e) {}
+      tryPlayAudio();
+      updateHint();
+
+      audioHint.addEventListener('click', function (e) {
         e.stopPropagation();
-        if (audioState === 'missing') audioFileInput.click();
-        else tryPlayAudio();
+        if (audioState === 'missing') {
+          audioFileInput.click();
+        } else {
+          userMuted = false;
+          btnMute.textContent = '🔊';
+          attemptDirectUnmutedPlay();
+        }
       });
 
-      const unlockOnce = () => {
-        if (audioState === 'ready' && bgAudio.paused && !paused) tryPlayAudio();
-        viewport.removeEventListener('click', unlockOnce);
-        viewport.removeEventListener('touchstart', unlockOnce);
-      };
-      viewport.addEventListener('click', unlockOnce);
-      viewport.addEventListener('touchstart', unlockOnce, { passive: true });
-
-      document.getElementById('btnPickAudio').addEventListener('click', () => audioFileInput.click());
-      audioFileInput.addEventListener('change', (e) => {
-        const f = e.target.files && e.target.files[0];
+      btnPickAudio.addEventListener('click', function () { audioFileInput.click(); });
+      audioFileInput.addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
         if (!f) return;
-        if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
-        activeObjectUrl = URL.createObjectURL(f);
-        audioState = 'loading';
-        bgAudio.src = activeObjectUrl;
-        bgAudio.currentTime = 0;
-        bgAudio.load();
-        if (!paused) bgAudio.play().then(() => { audioState = 'ready'; updateHint(); }).catch(updateHint);
-        else updateHint();
+        try {
+          if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
+          activeObjectUrl = URL.createObjectURL(f);
+          audioState = 'loading';
+          userMuted = false;
+          paused = false;
+          audioUnlocked = false;
+          btnMute.textContent = '🔊';
+          btnPause.textContent = '⏸ Pause';
+          bgAudio.src = activeObjectUrl;
+          bgAudio.muted = false;
+          bgAudio.volume = 1.0;
+          if (bgAudio.readyState >= 1) bgAudio.currentTime = 0;
+          bgAudio.load();
+          attachUnlockListeners();
+          attemptDirectUnmutedPlay();
+        } catch (err) {
+          reportError('Audio Error: ' + (err && err.message ? err.message : String(err)));
+        }
       });
 
-      btnMute.addEventListener('click', () => {
-        bgAudio.muted = !bgAudio.muted;
-        btnMute.textContent = bgAudio.muted ? '🔇' : '🔊';
+      btnMute.addEventListener('click', function () {
+        userMuted = !userMuted;
+        try { bgAudio.muted = userMuted; } catch (e) {}
+        btnMute.textContent = userMuted ? '🔇' : '🔊';
+        if (!userMuted && !paused && audioState !== 'missing') attemptDirectUnmutedPlay();
+        updateHint();
       });
 
-      document.getElementById('btnReplay').addEventListener('click', () => {
+      btnReplay.addEventListener('click', function () {
         paused = false;
         pausedAt = 0;
         startTime = performance.now();
+        needsDraw = true;
         btnPause.textContent = '⏸ Pause';
         if (audioState !== 'missing') {
-          try { bgAudio.currentTime = 0; } catch {}
-          tryPlayAudio();
+          try {
+            if (bgAudio.readyState >= 1) bgAudio.currentTime = 0;
+          } catch (e) {}
+          if (!userMuted) tryPlayAudio();
         }
         startLoop();
       });
 
-      btnPause.addEventListener('click', () => {
+      btnPause.addEventListener('click', function () {
         if (!paused) {
           paused = true;
           pausedAt = (performance.now() - startTime) * 0.001;
@@ -2508,44 +2445,47 @@
             cancelAnimationFrame(rafId);
             rafId = null;
           }
-          bgAudio.pause();
+          try { bgAudio.pause(); } catch (e) {}
         } else {
           paused = false;
           startTime = performance.now() - pausedAt * 1000;
           btnPause.textContent = '⏸ Pause';
-          tryPlayAudio();
+          if (!userMuted && audioState !== 'missing') tryPlayAudio();
           startLoop();
         }
         updateHint();
       });
 
-      document.getElementById('btnCode').addEventListener('click', (e) => {
+      btnCode.addEventListener('click', function (e) {
         CONFIG.SHOW_CODE_PANEL = !CONFIG.SHOW_CODE_PANEL;
-        e.target.classList.toggle('active', CONFIG.SHOW_CODE_PANEL);
+        e.currentTarget.classList.toggle('active', CONFIG.SHOW_CODE_PANEL);
         needsDraw = true;
         if (paused) renderFrame(pausedAt);
       });
 
-      document.querySelectorAll('[data-theme]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          CONFIG.THEME = btn.dataset.theme;
-          document.querySelectorAll('[data-theme]').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
+      var themeButtons = document.querySelectorAll('[data-theme]');
+      for (var tb2 = 0; tb2 < themeButtons.length; tb2++) {
+        themeButtons[tb2].addEventListener('click', function (ev) {
+          var el = ev.currentTarget;
+          CONFIG.THEME = el.getAttribute('data-theme');
+          for (var j = 0; j < themeButtons.length; j++) themeButtons[j].classList.remove('active');
+          el.classList.add('active');
           bakeAll();
           needsDraw = true;
           if (paused) renderFrame(pausedAt);
         });
-      });
+      }
 
-      let charTimer = null;
-      document.getElementById('charInput').addEventListener('input', (e) => {
+      var charTimer = null;
+      document.getElementById('charInput').addEventListener('input', function (e) {
         clearTimeout(charTimer);
-        charTimer = setTimeout(() => {
-          const v = (e.target.value || '').trim();
-          if (v.length > 0) {
-            const first = Array.from(v)[0];
-            if (first) {
-              CONFIG.SURFACE_CHAR = first;
+        var val = e.target.value;
+        charTimer = setTimeout(function () {
+          var trimmed = (val || '').trim();
+          if (trimmed.length > 0) {
+            var ch = Array.from(trimmed)[0];
+            if (ch) {
+              CONFIG.SURFACE_CHAR = ch;
               bakeAll();
               needsDraw = true;
               if (paused) renderFrame(pausedAt);
@@ -2553,10 +2493,6 @@
           }
         }, 120);
       });
-
-      updateHint();
-      renderFrame(0.0);
-      startLoop();
     })();
   </script>
 </body>
